@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-06
+
 ### Fixed
 
 - Leap-day icons use the correct weekday in years 1 to 99. December 9999 month pages draw their grid and skip the next-month inset.
