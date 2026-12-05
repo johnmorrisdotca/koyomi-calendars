@@ -5,11 +5,17 @@ import { japaneseHoliday, japaneseHolidaysOf, oldCalendarDate, rokuyoOf, ROKUYO 
 const names = (year: number): string[] => [...(japaneseHolidaysOf(year) ?? [])].map(([date, name]) => `${date.slice(5)} ${name.ja}`).sort();
 
 // National Astronomical Observatory of Japan: https://www.nao.ac.jp/faq/a0301.html
-test("computed equinox days match the Observatory's dates, 2020 to 2030", () => {
-  const vernal = [20, 20, 21, 21, 20, 20, 20, 21, 20, 20, 20];
-  const autumnal = [22, 23, 23, 23, 22, 23, 23, 23, 22, 23, 23];
-  vernal.forEach((d, i) => assert.equal(japaneseHoliday(2020 + i, 3, d)?.ja, "春分の日", `${2020 + i}-03-${d}`));
-  autumnal.forEach((d, i) => assert.equal(japaneseHoliday(2020 + i, 9, d)?.ja, "秋分の日", `${2020 + i}-09-${d}`));
+test("computed equinox days match the Observatory's dates, 2020 to 2050", () => {
+  const dates = [
+    [20, 22], [20, 23], [21, 23], [21, 23], [20, 22], [20, 23], [20, 23], [21, 23], [20, 22], [20, 23],
+    [20, 23], [21, 23], [20, 22], [20, 23], [20, 23], [21, 23], [20, 22], [20, 23], [20, 23], [21, 23],
+    [20, 22], [20, 23], [20, 23], [21, 23], [20, 22], [20, 22], [20, 23], [21, 23], [20, 22], [20, 22], [20, 23],
+  ] as const;
+  dates.forEach(([vernal, autumnal], i) => {
+    const year = 2020 + i;
+    assert.equal(japaneseHoliday(year, 3, vernal)?.ja, "春分の日", `${year}-03-${vernal}`);
+    assert.equal(japaneseHoliday(year, 9, autumnal)?.ja, "秋分の日", `${year}-09-${autumnal}`);
+  });
 });
 
 // Cabinet Office: https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html
@@ -49,7 +55,7 @@ test("the Happy Monday and the Sunday rules before 2007: 2000 to 2006", () => {
   assert.equal(japaneseHoliday(2007, 4, 29)?.ja, "昭和の日");
 });
 
-test("the old calendar's new year and leap months match the published tables", () => {
+test("the old calendar numbers New Year and leap months", () => {
   const newYear: [number, number, number][] = [[2020, 1, 25], [2021, 2, 12], [2022, 2, 1], [2023, 1, 22], [2024, 2, 10], [2025, 1, 29], [2026, 2, 17], [2029, 2, 13], [2030, 2, 3], [2000, 2, 5]];
   for (const [y, m, d] of newYear) {
     assert.deepEqual(oldCalendarDate(y, m, d), { month: 1, day: 1, leap: false }, `${y}-${m}-${d}`);
@@ -62,16 +68,21 @@ test("the old calendar's new year and leap months match the published tables", (
   assert.deepEqual(oldCalendarDate(2023, 3, 22), { month: 2, day: 1, leap: true });
   assert.deepEqual(oldCalendarDate(2025, 7, 25), { month: 6, day: 1, leap: true });
   assert.deepEqual(oldCalendarDate(2025, 7, 24), { month: 6, day: 30, leap: false });
-  // The seventh day of the seventh month (Tanabata of the old calendar).
+  assert.deepEqual(oldCalendarDate(2000, 1, 1), { month: 11, day: 25, leap: false });
+});
+
+// National Astronomical Observatory of Japan: https://www.nao.ac.jp/faq/a0310.html
+test("selected traditional Tanabata dates fall on the seventh day of the seventh month", () => {
   assert.deepEqual(oldCalendarDate(2023, 8, 22), { month: 7, day: 7, leap: false });
   assert.deepEqual(oldCalendarDate(2024, 8, 10), { month: 7, day: 7, leap: false });
   assert.deepEqual(oldCalendarDate(2025, 8, 29), { month: 7, day: 7, leap: false });
   assert.deepEqual(oldCalendarDate(2026, 8, 19), { month: 7, day: 7, leap: false });
-  assert.deepEqual(oldCalendarDate(2000, 1, 1), { month: 11, day: 25, leap: false });
+  assert.deepEqual(oldCalendarDate(2044, 7, 31), { month: 7, day: 7, leap: false });
 });
 
-test("a new moon within half an hour of midnight in Japan leaves the date empty, not guessed", () => {
-  // The new moon of 2028-01-26 is at 15:12 UTC, 00:12 on the 27th in Japan (it was the 26th in China).
+test("a new moon within half an hour of midnight in Japan leaves the date empty", () => {
+  // The Observatory's long-term lunar phases put the new moon at 00:13 JST on 27 January 2028.
+  // https://eco.mtk.nao.ac.jp/cgi-bin/koyomi/cande/phenomena_py.cgi?year=2028
   assert.equal(oldCalendarDate(2028, 1, 26), null);
   assert.equal(oldCalendarDate(2028, 1, 27), null);
   assert.equal(oldCalendarDate(2028, 1, 25)?.month, 12);
@@ -84,6 +95,8 @@ test("invalid Gregorian dates have no old calendar date or rokuyō", () => {
   assert.equal(oldCalendarDate(2026, 2.5, 2), null);
   assert.equal(oldCalendarDate(2026, 2, 2.5), null);
   assert.equal(rokuyoOf(2026, 2, 2.5), null);
+  assert.equal(oldCalendarDate(2026, 1, 366), null);
+  assert.equal(rokuyoOf(2026, 1, 366), null);
 });
 
 test("the ambiguous leap month in 2033 has no old calendar date or rokuyō", () => {
@@ -119,6 +132,7 @@ test("over two centuries the new year falls between 21 January and 20 February a
   assert.ok(rate > 0.31 && rate < 0.43, `${leapYears} of ${years} years show a leap month`);
 });
 
+// National Diet Library: https://www.ndl.go.jp/koyomi/chapter3/s3.html
 test("rokuyō is (old month + old day) mod 6, the first of each month in order", () => {
   assert.deepEqual(ROKUYO.map((r) => r.ja), ["大安", "赤口", "先勝", "友引", "先負", "仏滅"]);
   assert.equal(rokuyoOf(2023, 1, 22)?.ja, "先勝");

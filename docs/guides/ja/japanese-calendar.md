@@ -54,6 +54,8 @@ console.log(svg.includes("文化の日"));
 
 天文計算で日付や月番号を確定できない場合は`null`を返します。たとえば、2033年の冬至前後の旧暦の月には、従来の規則で複数の付け方があります。国立天文台の[旧暦2033年問題の解説](https://www.nao.ac.jp/news/blog/2023/20230829-koyomi.html)に、各案が示されています。
 
+新月が真夜中に近い場合も`null`を返すことがあります。たとえば、2028年1月27日の新月は日本標準時の午前0時13分なので、この計算では1月26日と27日の旧暦の日付を確定しません。国立天文台の[2028年の朔・弦・望の予測](https://eco.mtk.nao.ac.jp/cgi-bin/koyomi/cande/phenomena_py.cgi?year=2028)を参照してください。
+
 ```js
 import { OLD_CALENDAR_YEARS, oldCalendarDate } from "@johnmorrisdotca/koyomi-calendars/japanese";
 
@@ -68,6 +70,8 @@ console.log(oldCalendarDate(1850, 1, 1));
 ## 六曜
 
 `rokuyoOf(year, month, day)`は、六曜（`ROKUYO`に6つとも並んでいます）のうち、その日の名前を`{ ja, reading, en }`として返します。旧暦の日付から求めるので、旧暦が求められない場合は`null`です。
+
+六曜の初日は旧暦の月によって決まります。たとえば、旧暦の1月と7月の1日は先勝です。順序や一般的な読み方は、国立国会図書館の[六曜の解説](https://www.ndl.go.jp/koyomi/chapter3/s3.html)を参照してください。
 
 ```js
 import { ROKUYO, rokuyoOf } from "@johnmorrisdotca/koyomi-calendars/japanese";
