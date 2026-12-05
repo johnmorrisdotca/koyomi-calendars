@@ -4,6 +4,7 @@ import "@johnmorrisdotca/kazoku-ui/embed-panel/define";
 import type { EmbedChangeDetail, EmbedPanelElement } from "@johnmorrisdotca/kazoku-ui/embed-panel/element";
 import { CALENDAR_FLIP_LABELS, CALENDAR_FLIPS, flipCalendar, nextDay, previousDay } from "../src/animate.ts";
 import type { CalendarFlip, FlipDate } from "../src/animate.ts";
+import { utc } from "../src/date.ts";
 import { CALENDAR_PRESETS, CALENDAR_THEME_LABELS, CALENDAR_THEMES, calendarIcon, calendarPresetOf } from "../src/index.ts";
 import type { CalendarIconOptions, CalendarTheme } from "../src/index.ts";
 import { MONTH_DESIGN_LABELS, MONTH_DESIGNS, monthCalendar } from "../src/month.ts";
@@ -20,8 +21,7 @@ function parse(text: string | null): FlipDate | null {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(text ?? "");
   if (!m) return null;
   const d = { year: Number(m[1]), month: Number(m[2]), day: Number(m[3]) };
-  const real = new Date(Date.UTC(2000, d.month - 1, d.day));
-  real.setUTCFullYear(d.year);
+  const real = utc(d.year, d.month, d.day);
   return real.getUTCMonth() === d.month - 1 && real.getUTCDate() === d.day && d.year >= 1 ? d : null;
 }
 const today = (): FlipDate => {
@@ -98,16 +98,29 @@ function pressed(): void {
 // ----- the stage -----
 const stage = $("stage");
 const dateField = $<HTMLInputElement>("date");
+const previous = $<HTMLButtonElement>("prev");
+const next = $<HTMLButtonElement>("next");
+const firstDate = "0001-01-01";
+const lastDate = "9999-12-31";
+dateField.min = firstDate;
+dateField.max = lastDate;
 let busy: Promise<unknown> = Promise.resolve();
+function syncDateControls(): void {
+  const date = iso(shown);
+  dateField.value = date;
+  previous.disabled = date === firstDate;
+  next.disabled = date === lastDate;
+}
 function drawStage(): void {
   stage.innerHTML = calendarIcon(options(shown, theme()));
-  dateField.value = iso(shown);
+  stage.dataset.shown = iso(shown);
+  syncDateControls();
 }
 function turnTo(to: FlipDate): void {
   const from = shown;
   shown = to;
   address.set("date", iso(to) === iso(today()) ? null : iso(to));
-  dateField.value = iso(to);
+  syncDateControls();
   const t = theme();
   busy = flipCalendar(stage, { render: (d) => calendarIcon(options(d, t)), from, to, animation: flip(), motion: "auto" });
   void busy.then(() => { stage.dataset.shown = iso(shown); });
@@ -115,8 +128,8 @@ function turnTo(to: FlipDate): void {
   drawGallery();
   drawMonths();
 }
-$("prev").addEventListener("click", () => turnTo(previousDay(shown)));
-$("next").addEventListener("click", () => turnTo(nextDay(shown)));
+previous.addEventListener("click", () => turnTo(previousDay(shown)));
+next.addEventListener("click", () => turnTo(nextDay(shown)));
 dateField.addEventListener("change", () => {
   const d = parse(dateField.value);
   if (d) turnTo(d);
@@ -146,17 +159,19 @@ const choice = (size: number): IconChoice => {
   const l = look();
   return { theme: theme(), ...shown, scheme: scheme(), size, ...(lang === "ja" ? { locale: "ja" as const } : {}), ...(l.housing ? { housing: l.housing } : {}), ...(l.rings ? { rings: true } : {}), ...(l.turn ? { turn: l.turn } : {}) };
 };
-function turnCode(): string {
-  const l = look();
-  const extra = [l.housing ? `housing: "circle"` : "", l.rings ? "rings: true" : "", l.turn ? `turn: ${l.turn}` : ""].filter(Boolean);
-  const to = nextDay(shown);
-  return `import { flipCalendar, nextDay } from "@johnmorrisdotca/koyomi-calendars/animate";\nimport { calendarIcon } from "@johnmorrisdotca/koyomi-calendars/themes/${theme()}";\n\nconst from = { year: ${shown.year}, month: ${shown.month}, day: ${shown.day} };\nawait flipCalendar(element, {\n  render: (d) => calendarIcon({ ...d${extra.length ? `, ${extra.join(", ")}` : ""} }),\n  from,\n  to: nextDay(from), // ${iso(to)}\n  animation: "${flip()}",\n});`;
+function turnCode(size: number): string {
+  const c = choice(size);
+  const extra = [`scheme: "${c.scheme}"`, `size: ${c.size}`, c.locale ? 'locale: "ja"' : "", c.housing ? 'housing: "circle"' : "", c.rings ? "rings: true" : "", c.turn ? `turn: ${c.turn}` : ""].filter(Boolean);
+  const last = iso(shown) === lastDate;
+  const step = last ? "previousDay" : "nextDay";
+  const to = last ? previousDay(shown) : nextDay(shown);
+  return `import { flipCalendar, ${step} } from "@johnmorrisdotca/koyomi-calendars/animate";\nimport { calendarIcon } from "@johnmorrisdotca/koyomi-calendars/themes/${c.theme}";\n\nconst from = { year: ${c.year}, month: ${c.month}, day: ${c.day} };\nawait flipCalendar(element, {\n  render: (d) => calendarIcon({ ...d, ${extra.join(", ")} }),\n  from,\n  to: ${step}(from), // ${iso(to)}\n  animation: "${flip()}",\n});`;
 }
 panel.kinds = ["module", "turn", "html", "react", "vue", "angular", "svelte", "iframe"];
 panel.labels = { module: say.drawCode, turn: say.turnCode };
 panel.docsHref = lang === "ja" ? "../docs/ja/index.html" : "docs/index.html";
 panel.generate = ({ kind, size, preview }) => {
-  if (kind === "turn") return turnCode();
+  if (kind === "turn") return turnCode(size);
   if (kind === "iframe") return frameCode(iconQuery(choice(size), true), say.title, size, preview, root);
   return embedCode(kind, iconDraw(choice(size), true)) ?? "";
 };
@@ -218,4 +233,3 @@ new MutationObserver(() => { drawStage(); everything(); }).observe(document.docu
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { drawStage(); everything(); });
 drawStage();
 everything();
-stage.dataset.shown = iso(shown);
