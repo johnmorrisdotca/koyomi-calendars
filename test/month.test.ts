@@ -74,10 +74,9 @@ test("every design draws every day of the month once, in both week starts, light
           assert.match(svg, /^<svg [^>]*viewBox="0 0 \d+ \d+"/);
           const days = [...svg.matchAll(/<g data-part="day"><text[^>]*>(\d+)<\/text><\/g>/g)].map((m) => Number(m[1]));
           const g = monthGrid(year, month, weekStart);
-          const inMonth = days.slice(0, 0);
-          void inMonth;
-          const shown = design === "wall" || design === "desk" ? g.weeks.flat().length : g.daysInMonth;
-          assert.equal(days.length, shown, `${design} ${year}-${month} ${weekStart}`);
+          const outside = design === "wall" || design === "desk";
+          const shown = g.weeks.flat().filter((d) => outside || d.inMonth).map((d) => d.day);
+          assert.deepEqual(days, shown, `${design} ${year}-${month} ${weekStart}`);
         }
       }
     }
@@ -131,4 +130,13 @@ test("the next month is the mini calendar, across a year end", () => {
   assert.match(svg, />JAN</);
   assert.ok(!monthCalendar({ year: 2026, month: 12, design: "poster", mini: false }).includes('data-part="mini"'));
   assert.ok(monthCalendar({ year: 2026, month: 12, design: "board", mini: true }).includes('data-part="mini"'));
+});
+
+test("December of the last supported year has a grid and no next-month inset", () => {
+  for (const design of ["poster", "board"] as const) {
+    const svg = monthCalendar({ year: 9999, month: 12, design, mini: true });
+    assert.match(svg, /aria-label="December 9999"/);
+    assert.doesNotMatch(svg, /data-part="mini"/);
+  }
+  assert.match(monthCalendar({ year: 9999, month: 12 }), /aria-label="December 9999"/);
 });

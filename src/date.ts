@@ -47,8 +47,8 @@ export function calendarWeekend(year: number, month: number, day: number): { sat
 }
 
 export function utc(year: number, month: number, day: number): Date {
-  const date = new Date(Date.UTC(2000, month - 1, day));
-  date.setUTCFullYear(year);
+  const date = new Date(0);
+  date.setUTCFullYear(year, month - 1, day);
   return date;
 }
 
@@ -90,12 +90,8 @@ export function localeOf(value: string | undefined): string {
 }
 
 export function dateParts(month: number, day: number, year: number | undefined, locale: string): Parts {
-  const first = new Date(Date.UTC(year ?? 2000, month - 1, 1));
-  const date = new Date(Date.UTC(year ?? 2000, month - 1, day));
-  if (year !== undefined && year < 100) {
-    first.setUTCFullYear(year);
-    date.setUTCFullYear(year);
-  }
+  const first = utc(year ?? 2000, month, 1);
+  const date = utc(year ?? 2000, month, day);
   const fmt = (when: Date, o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(locale, { ...o, timeZone: "UTC" }).format(when);
   const monthLong = fmt(first, { month: "long" });
   const monthShort = fmt(first, { month: "short" });

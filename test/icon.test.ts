@@ -1,6 +1,11 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { CALENDAR_THEME_ALIASES, CALENDAR_THEME_LABELS, CALENDAR_THEMES, CALENDAR_YEAR_MIN, calendarIcon, calendarLayout, calendarMoon, calendarThemeOf, calendarWeekend } from "../src/index.ts";
+
+test("leap-day weekday labels use the given year below 100", () => {
+  assert.match(calendarIcon({ year: 4, month: 2, day: 29 }), /aria-label="Sunday Feb 29 4"/);
+  assert.match(calendarIcon({ year: 3, month: 2, day: 29 }), /aria-label="Feb 29 3"/);
+});
 import type { CalendarTheme } from "../src/index.ts";
 
 const FORBIDDEN = /google|apple|microsoft|android|ios|material|fluent|samsung|icons8|flaticon|shutterstock/i;
