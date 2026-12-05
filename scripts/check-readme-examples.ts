@@ -17,8 +17,10 @@ mkdirSync(work, { recursive: true });
 
 const pages: Array<[string, string]> = [["README.md", readFileSync(join(root, "README.md"), "utf8")]];
 for (const name of readdirSync(join(root, "docs")).filter((n) => n.endsWith(".md"))) pages.push([`docs/${name}`, readFileSync(join(root, "docs", name), "utf8")]);
-// The guides, in English: their Japanese twins (docs/guides/ja) hold the same code, which `pnpm docs:check` compares block for block.
-for (const name of readdirSync(join(root, "docs", "guides")).filter((n) => n.endsWith(".md"))) pages.push([`docs/guides/${name}`, readFileSync(join(root, "docs", "guides", name), "utf8")]);
+// Check both languages, including examples whose code or expected output is localized.
+for (const dir of ["docs/guides", "docs/guides/ja"]) {
+  for (const name of readdirSync(join(root, dir)).filter((n) => n.endsWith(".md"))) pages.push([`${dir}/${name}`, readFileSync(join(root, dir, name), "utf8")]);
+}
 
 let failed = 0;
 let ran = 0;

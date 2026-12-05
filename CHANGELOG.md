@@ -5,6 +5,11 @@
 ### Fixed
 
 - Leap-day icons use the correct weekday in years 1 to 99. December 9999 month pages draw their grid and skip the next-month inset.
+- The old Japanese calendar and six-day cycle return `null` for fractional days instead of treating them as whole days.
+
+### Documentation
+
+- Cite the published Japanese holiday and equinox dates, explain ambiguous old-calendar dates, and show how to turn a year's Japanese holidays into month notes in English and Japanese.
 
 ## [0.3.0] - 2026-11-04
 

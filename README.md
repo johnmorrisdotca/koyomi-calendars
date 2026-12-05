@@ -224,7 +224,7 @@ console.log(compareDays({ year: 2026, month: 1, day: 1 }, { year: 2026, month: 1
 
 ## The Japanese calendar
 
-The Japanese public holidays (2000 to 2099), the old calendar (1900 to 2100) and the six-day cycle are computed, never looked up, and a date the method cannot settle gives `null`. They are functions in the main import and in `/japanese`, and the tear-off designs `sun`, `roll` and `plain` can write them in their side columns with `japanese: true`.
+The main import and `/japanese` compute Japanese public holidays (2000 to 2099), the old calendar (1900 to 2100) and the six-day cycle. An uncertain date gives `null`. With `japanese: true`, `sun` and `roll` can show all three in the side columns of a single-date page. `plain` shows the holiday below the weekday.
 
 ```js
 import { japaneseHoliday, oldCalendarDate, rokuyoOf } from "@johnmorrisdotca/koyomi-calendars/japanese";
@@ -363,7 +363,14 @@ Each part is its own import; a design is one file that imports only the shared k
 
 ## The API in a list
 
-Main import: `calendarIcon`, `calendarLayout`, `CALENDAR_THEMES`, `CALENDAR_THEME_LABELS`, `CALENDAR_THEME_ALIASES`, `calendarThemeOf`, `CALENDAR_YEAR_MIN`, `CALENDAR_YEAR_CLEAR`, `calendarWeekend`, `calendarMoon`, `CALENDAR_HOUSINGS`, `CALENDAR_TURN_MAX`, `CALENDAR_PRESETS`, `calendarPresetOf`, and the Japanese calendar functions `japaneseHoliday`, `japaneseHolidaysOf`, `JAPANESE_HOLIDAY_YEARS`, `oldCalendarDate`, `OLD_CALENDAR_YEARS`, `ROKUYO` and `rokuyoOf`. Each design alone: `themes/<name>` exports `calendarIcon`. `/animate`: `flipCalendar`, `nextDay`, `previousDay`, `addDays`, `compareDays`, `CALENDAR_FLIPS`. `/month`: `monthCalendar`, `monthGrid`, `daysInMonth`, `MONTH_DESIGNS`. Every export of every import, with its signature, is in the generated [API reference](https://github.com/johnmorrisdotca/koyomi-calendars/blob/main/docs/API.md).
+- The main import draws icons (`calendarIcon`, `calendarLayout`, `calendarWeekend`, `calendarMoon`) and frames them (`CALENDAR_HOUSINGS`, `CALENDAR_TURN_MAX`, `CALENDAR_PRESETS`, `calendarPresetOf`).
+- The main import and `/names` export `CALENDAR_THEMES`, `CALENDAR_THEME_LABELS`, `CALENDAR_THEME_ALIASES`, `calendarThemeOf`, `CALENDAR_YEAR_MIN` and `CALENDAR_YEAR_CLEAR`.
+- The main import and `/japanese` export `japaneseHoliday`, `japaneseHolidaysOf`, `JAPANESE_HOLIDAY_YEARS`, `oldCalendarDate`, `OLD_CALENDAR_YEARS`, `ROKUYO` and `rokuyoOf`.
+- Each `themes/<name>` exports `calendarIcon` and its drawing definition, `theme`.
+- `/month` exports `monthCalendar`, `monthGrid`, `daysInMonth`, `MONTH_DESIGNS` and `MONTH_DESIGN_LABELS`.
+- `/animate` exports `flipCalendar`, `nextDay`, `previousDay`, `addDays`, `compareDays`, `CALENDAR_FLIPS`, `CALENDAR_FLIP_LABELS`, `FLIP_KEYFRAMES` and `reducedMotion`.
+
+See the generated [API reference](https://github.com/johnmorrisdotca/koyomi-calendars/blob/main/docs/API.md) for the signatures and exported types.
 
 ## Documentation
 

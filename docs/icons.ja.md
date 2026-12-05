@@ -78,7 +78,7 @@ console.log(svg.startsWith("<svg")); // true
 
 ## 言語
 
-`locale`には`en`か、`Intl`が受け付けるロケールを指定します。`ja`なら、年・月・曜日を日本語の書き方で描きます。日めくりの`sun`、`roll`、`plain`では、土曜と日曜を1枚に並べる（`weekend: "split"`）ことや、祝日・旧暦・六曜（`japanese: true`）も描けます。これらは表から引かず、すべて計算で求めます。
+`locale`には`en`か、`Intl`が受け付けるロケールを指定します。`ja`なら、年・月・曜日を日本語の書き方で描きます。`sun`と`roll`は土曜と日曜を1枚に描けます（`weekend: "split"`）。1日分のページには、祝日・旧暦・六曜を表示できます（`japanese: true`）。`plain`では曜日の下に祝日を表示できます。
 
 ```js
 import { calendarIcon, japaneseHoliday } from "@johnmorrisdotca/koyomi-calendars";
