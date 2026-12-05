@@ -308,7 +308,8 @@ export function oldCalendarDate(year: number, month: number, dayOfMonth: number)
   if (!Number.isInteger(year) || year < OLD_CALENDAR_YEARS[0] || year > OLD_CALENDAR_YEARS[1]) return null;
   if (!Number.isInteger(month) || !Number.isInteger(dayOfMonth)) return null;
   const target = day(year, month, dayOfMonth);
-  if (!Number.isFinite(target) || new Date(target * 86400000).getUTCMonth() !== month - 1) return null;
+  const gregorian = new Date(target * 86400000);
+  if (gregorian.getUTCMonth() !== month - 1 || gregorian.getUTCDate() !== dayOfMonth) return null;
   // The winter solstice on or before the date: this year's or last year's.
   const solstice = (y: number): Moment => termJst(270, 2451545 + (y - 2000 + 0.97) * 365.2425 - 0.0);
   let w0 = solstice(year);

@@ -54,6 +54,8 @@ console.log(svg.includes("Culture"));
 
 The result is `null` when the astronomical calculation cannot settle a date or month number. For example, traditional rules give multiple ways to number the months around the winter solstice of 2033. The National Astronomical Observatory of Japan describes the alternatives in its [account of the 2033 problem](https://www.nao.ac.jp/news/blog/2023/20230829-koyomi.html).
 
+A new moon close to midnight can also give `null`. The calculation leaves January 26 and 27, 2028 unresolved because the new moon falls at 00:13 on January 27 in Japan Standard Time. See the [Observatory's lunar phase predictions for 2028](https://eco.mtk.nao.ac.jp/cgi-bin/koyomi/cande/phenomena_py.cgi?year=2028).
+
 ```js
 import { OLD_CALENDAR_YEARS, oldCalendarDate } from "@johnmorrisdotca/koyomi-calendars/japanese";
 
@@ -68,6 +70,8 @@ console.log(oldCalendarDate(1850, 1, 1));
 ## The six-day cycle
 
 `rokuyoOf(year, month, day)` gives the day's name in the cycle of six (`ROKUYO` lists them) as `{ ja, reading, en }`, worked out from the old calendar date, or `null` where that cannot be settled.
+
+The starting day of the cycle depends on the old-calendar month. For example, the first day of the first or seventh month is Senshō. See the [National Diet Library's guide to rokuyō](https://www.ndl.go.jp/koyomi/chapter3/s3.html) for the order and common readings.
 
 ```js
 import { ROKUYO, rokuyoOf } from "@johnmorrisdotca/koyomi-calendars/japanese";

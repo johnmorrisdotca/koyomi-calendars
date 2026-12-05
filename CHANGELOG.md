@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- The old Japanese calendar and six-day cycle return `null` for invalid day numbers that roll over into the same month of another year.
+
+### Documentation
+
+- Cite the Japanese calendar's time conversion and six-day cycle, explain the January 2028 new moon in both guides, and check equinox and traditional Tanabata dates against the National Astronomical Observatory of Japan.
+
 ## [0.4.1] - 2026-12-06
 
 ### Fixed
