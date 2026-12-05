@@ -4,14 +4,16 @@ import { japaneseHoliday, japaneseHolidaysOf, oldCalendarDate, rokuyoOf, ROKUYO 
 
 const names = (year: number): string[] => [...(japaneseHolidaysOf(year) ?? [])].map(([date, name]) => `${date.slice(5)} ${name.ja}`).sort();
 
-test("equinox days follow the Observatory's formula, 2020 to 2030", () => {
+// National Astronomical Observatory of Japan: https://www.nao.ac.jp/faq/a0301.html
+test("computed equinox days match the Observatory's dates, 2020 to 2030", () => {
   const vernal = [20, 20, 21, 21, 20, 20, 20, 21, 20, 20, 20];
   const autumnal = [22, 23, 23, 23, 22, 23, 23, 23, 22, 23, 23];
   vernal.forEach((d, i) => assert.equal(japaneseHoliday(2020 + i, 3, d)?.ja, "春分の日", `${2020 + i}-03-${d}`));
   autumnal.forEach((d, i) => assert.equal(japaneseHoliday(2020 + i, 9, d)?.ja, "秋分の日", `${2020 + i}-09-${d}`));
 });
 
-test("the holidays of 2019 to 2026 are the Cabinet Office's lists, with the moves and the substitutes", () => {
+// Cabinet Office: https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html
+test("selected years from 2019 to 2026 match the Cabinet Office's holiday dates", () => {
   assert.deepEqual(names(2019), ["01-01 元日", "01-14 成人の日", "02-11 建国記念の日", "03-21 春分の日", "04-29 昭和の日", "04-30 国民の休日", "05-01 天皇の即位の日", "05-02 国民の休日",
     "05-03 憲法記念日", "05-04 みどりの日", "05-05 こどもの日", "05-06 振替休日", "07-15 海の日", "08-11 山の日", "08-12 振替休日", "09-16 敬老の日", "09-23 秋分の日",
     "10-14 体育の日", "10-22 即位礼正殿の儀の行われる日", "11-03 文化の日", "11-04 振替休日", "11-23 勤労感謝の日"].sort());
@@ -76,6 +78,18 @@ test("a new moon within half an hour of midnight in Japan leaves the date empty,
   assert.equal(oldCalendarDate(1899, 12, 31), null);
   assert.equal(oldCalendarDate(2101, 1, 1), null);
   assert.equal(oldCalendarDate(2026, 2, 30), null);
+});
+
+test("invalid Gregorian dates have no old calendar date or rokuyō", () => {
+  assert.equal(oldCalendarDate(2026, 2.5, 2), null);
+  assert.equal(oldCalendarDate(2026, 2, 2.5), null);
+  assert.equal(rokuyoOf(2026, 2, 2.5), null);
+});
+
+test("the ambiguous leap month in 2033 has no old calendar date or rokuyō", () => {
+  // National Astronomical Observatory of Japan: https://www.nao.ac.jp/news/blog/2023/20230829-koyomi.html
+  assert.equal(oldCalendarDate(2033, 12, 22), null);
+  assert.equal(rokuyoOf(2033, 12, 22), null);
 });
 
 test("over two centuries the new year falls between 21 January and 20 February and about seven years in nineteen have a leap month", () => {

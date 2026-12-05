@@ -64,6 +64,21 @@ test("the code to copy matches the choices, and Copy answers", async ({ page, co
   await expect(page.locator("#embed-panel .status")).toContainText(testInfo.project.name.startsWith("webkit") ? /Copied|copy it by hand/ : "Copied");
 });
 
+test("the copied turn uses the size, language and scheme of the Japanese demo", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.goto("/ja/?date=9999-12-31&embed=turn&size=160");
+  await expect(page.getByTestId("next")).toBeDisabled();
+  await expect(page.getByTestId("prev")).toBeEnabled();
+  const code = page.locator('#embed-panel [part="code"]');
+  await expect(code).toContainText('scheme: "dark", size: 160, locale: "ja"');
+  await expect(code).toContainText('to: previousDay(from), // 9999-12-30');
+  await page.getByTestId("prev").click();
+  await expect(page.getByTestId("next")).toBeEnabled();
+  await page.goto("/?date=0001-01-01");
+  await expect(page.getByTestId("prev")).toBeDisabled();
+  await expect(page.getByTestId("next")).toBeEnabled();
+});
+
 test("nothing the code section had is gone: Draw it and Turn it, six more ways, four sizes, a picture, Copy, the embed page, the docs and the credit", async ({ page }) => {
   await page.goto("/?date=2026-07-17&theme=squircle&housing=circle&turn=-8");
   const panel = page.locator("#embed-panel");

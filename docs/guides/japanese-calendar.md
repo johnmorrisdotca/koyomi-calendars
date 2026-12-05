@@ -7,13 +7,13 @@ description: Japanese public holidays, old calendar dates and the six-day cycle,
 
 [日本語](ja/japanese-calendar.md)
 
-The package computes three things of the Japanese calendar and never looks them up in a table: the public holidays (`国民の祝日`), the old calendar date (`旧暦`) and the day of the six-day cycle (`六曜`, rokuyō). They are plain functions in the main import and in `@johnmorrisdotca/koyomi-calendars/japanese`, and the tear-off designs `sun`, `roll` and `plain` can write them in their side columns.
+The package computes Japanese public holidays (`国民の祝日`), old calendar dates (`旧暦`) and the six-day cycle (`六曜`, rokuyō). The functions are available from the main import and `@johnmorrisdotca/koyomi-calendars/japanese`. The `sun` and `roll` designs can show all three, and `plain` can show the holiday.
 
 ![The tear-off designs in Japanese: sun and roll with the holiday, the old date and the six-day cycle in their columns, and plain with the holiday](../images/japanese-pages.png)
 
 ## Public holidays
 
-`japaneseHoliday(year, month, day)` gives the holiday of a date, or `null`. It follows the Act on National Holidays as amended: the fixed days, the Monday holidays, the equinox days (from the formula the National Astronomical Observatory publishes, so a far year is its prediction), the substitute holiday and the citizens' holiday between two holidays. The years it covers are `JAPANESE_HOLIDAY_YEARS`; outside them it gives `null`, because no answer is better than a wrong one.
+`japaneseHoliday(year, month, day)` gives the holiday of a date, or `null` outside `JAPANESE_HOLIDAY_YEARS` and on days without holidays. It follows the Act on National Holidays as amended, including the fixed days, the Monday holidays, equinox days, substitute holidays and citizens' holidays. The package estimates the equinox dates. The National Astronomical Observatory of Japan publishes the official dates in February of the previous year. See [NOTICE.md](../../NOTICE.md) for sources.
 
 ```js
 import { JAPANESE_HOLIDAY_YEARS, japaneseHoliday, japaneseHolidaysOf } from "@johnmorrisdotca/koyomi-calendars/japanese";
@@ -35,11 +35,24 @@ console.log(holidays?.get("2026-05-06")?.en);
 // Substitute Holiday
 ```
 
-`japaneseHolidaysOf(year)` gives the whole year as a `Map` from `YYYY-MM-DD` to a holiday with an `en` and a `ja` name, or `null` outside the covered years. It is what to pass to a month page as notes.
+`japaneseHolidaysOf(year)` gives the whole year as a `Map` from `YYYY-MM-DD` to a holiday with an `en` and a `ja` name, or `null` outside the covered years. To display the holidays as month notes, select a name for each date and turn the entries into an object.
+
+```js
+import { japaneseHolidaysOf } from "@johnmorrisdotca/koyomi-calendars/japanese";
+import { monthCalendar } from "@johnmorrisdotca/koyomi-calendars/month";
+
+const year = 2026;
+const notes = Object.fromEntries([...(japaneseHolidaysOf(year) ?? [])].map(([date, holiday]) => [date, holiday.en]));
+const svg = monthCalendar({ year, month: 11, notes });
+console.log(svg.includes("Culture"));
+// true
+```
 
 ## The old calendar
 
 `oldCalendarDate(year, month, day)` gives the date in the old lunisolar calendar, as `{ month, day, leap }`, for 1900 to 2100 (`OLD_CALENDAR_YEARS`), or `null`.
+
+The result is `null` when the astronomical calculation cannot settle a date or month number. For example, traditional rules give multiple ways to number the months around the winter solstice of 2033. The National Astronomical Observatory of Japan describes the alternatives in its [account of the 2033 problem](https://www.nao.ac.jp/news/blog/2023/20230829-koyomi.html).
 
 ```js
 import { OLD_CALENDAR_YEARS, oldCalendarDate } from "@johnmorrisdotca/koyomi-calendars/japanese";
@@ -71,7 +84,7 @@ console.log(ROKUYO.map((item) => item.reading).join(" "));
 
 ## On the tear-off pages
 
-`japanese: true` writes all three in the side columns of `sun` and `roll`; an object picks some: `{ holidays: true, oldDate: false, rokuyo: true }`. A cell the method cannot settle is left empty. It is off by default, so a page drawn without it is as before. With `locale: "ja"` the words are Japanese.
+`japanese: true` adds all three to the side columns of single-date `sun` and `roll` pages. An object such as `{ holidays: true, oldDate: false, rokuyo: true }` selects individual fields. Weekend splits show holiday names in their side columns, and `plain` puts the holiday below the weekday. An uncertain cell stays empty. Set `locale: "ja"` for Japanese words.
 
 ```js
 import { calendarIcon } from "@johnmorrisdotca/koyomi-calendars";

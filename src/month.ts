@@ -88,7 +88,7 @@ export interface MonthCalendarOptions {
   tint?: boolean;
   /** The days of the months either side, faint, in the first and last row. Default true for `wall` and `desk`, false for the others. */
   outside?: boolean;
-  /** A small calendar of the next month (`poster` and `board`). Default true for `poster`. */
+  /** A small calendar of the next month (`poster` and `board`). Default true for `poster`. Skipped in December 9999. */
   mini?: boolean;
 }
 
@@ -214,7 +214,7 @@ function words(year: number, month: number, weekStart: WeekStart, locale: string
   const language = new Intl.Locale(locale).language;
   const ja = language === "ja";
   const yearFirst = YEAR_FIRST.has(language);
-  const fmt = (o: Intl.DateTimeFormatOptions, d: Date) => new Intl.DateTimeFormat(locale, { ...o, timeZone: "UTC" }).format(d);
+  const fmt = (o: Intl.DateTimeFormatOptions, d: Date) => new Intl.DateTimeFormat(locale, { ...o, calendar: "gregory", timeZone: "UTC" }).format(d);
   const m = at(year, month, 1);
   const up = (s: string) => s.toLocaleUpperCase(locale);
   const monthShort = up(fmt({ month: "short" }, m));
@@ -423,8 +423,8 @@ export function monthCalendar(options: MonthCalendarOptions): string {
   if (design === "poster") {
     const word = w.ja ? `${g.month}月` : w.monthShort;
     const s = fit(word, 200, 360, w.ja ? 0.62 : 0.8);
-    const showMini = options.mini ?? true;
     const [ny, nm] = nextMonth(g.year, g.month);
+    const showMini = (options.mini ?? true) && ny <= 9999;
     body =
       rect(0, 0, vw, vh, 0, c.paper) +
       wire(30, 28, 540, 60, dark, uid) +
@@ -435,8 +435,8 @@ export function monthCalendar(options: MonthCalendarOptions): string {
   } else if (design === "board") {
     const word = w.ja ? `${g.month}月` : w.monthShort;
     const s = fit(word, 190, 400, w.ja ? 0.62 : 0.8);
-    const showMini = options.mini ?? false;
     const [ny, nm] = nextMonth(g.year, g.month);
+    const showMini = options.mini && ny <= 9999;
     body =
       rect(0, 0, vw, vh, 22, c.paper) +
       part("year", tx(44, 64, w.ja ? `${g.year}年` : String(g.year), 24, c.muted, 700, { anchor: "start", spacing: 2 })) +

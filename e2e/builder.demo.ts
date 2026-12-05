@@ -34,6 +34,12 @@ test("the Japanese page is Japanese, and the setup in the address opens on it", 
   await expect(page.getByRole("heading", { name: "作って、コードをコピー" })).toBeVisible();
   expect(await page.locator("main").innerText()).not.toMatch(/Build it, then copy the code/);
   await expect(code).toContainText('design: "desk"');
+  await expect(code).toContainText('"歯医者 14:00"');
+  await expect(code).toContainText('"誕生日"');
+  await expect(page.locator('#embed-panel [part="preview"] [data-part="note"]')).toHaveCount(4);
+  await page.locator('#controls [data-key="notes"] [data-value="0"]').click();
+  await expect(code).not.toContainText('notes:');
+  await expect(page.locator('#embed-panel [part="preview"] [data-part="note"]')).toHaveCount(0);
 });
 
 test("nothing the builder's code section had is gone: A page, One design alone, A file on a server, six more ways, four sizes, a picture, Copy, the embed page, the docs and the credit", async ({ page }) => {

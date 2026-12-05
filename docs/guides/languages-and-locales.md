@@ -29,6 +29,8 @@ console.log(ja.includes("2026"), ja !== en);
 
 The words change in the picture, in its `title` and in its `aria-label`, so a screen reader reads the date in the same language. A `ja` icon writes the year, month and weekday the Japanese way. Month pages do the same, and for Japanese, Chinese and Korean put the year before the month.
 
+The dates and their labels use the Gregorian calendar, even when a locale specifies another calendar.
+
 ## A locale that is not known
 
 A locale `Intl` does not know falls back to English rather than throwing, so a mistaken setting draws an English page, not a broken one. Check the locale yourself if you need to know:

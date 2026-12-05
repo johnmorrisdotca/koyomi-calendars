@@ -105,7 +105,7 @@ const monthNotes = (): Record<string, string> => {
 
 function drawStage(): void {
   $("stage").innerHTML = is("what", "month")
-    ? monthCalendar({ year: date.year, month: date.month, design: get("design") as never, weekStart: get("week") === "monday" ? "monday" : "sunday", locale: get("locale"), scheme: scheme(), size: 320, notes: monthNotes() })
+    ? monthCalendar({ ...monthChoice(), size: 320 })
     : calendarIcon(iconOptions());
 }
 
@@ -116,11 +116,11 @@ const iconChoice = (): IconChoice => {
 const monthChoice = (): MonthChoice => ({
   year: date.year,
   month: date.month,
-  design: get("design"),
+  design: MONTH_DESIGNS.find((design) => design === get("design")) ?? "poster",
   scheme: scheme(),
   ...(get("locale") === "ja" ? { locale: "ja" as const } : {}),
-  ...(get("week") === "monday" ? { monday: true } : {}),
-  ...(get("notes") !== "0" ? { note: { key: `${String(date.month).padStart(2, "0")}-07`, text: "Dentist 14:00" } } : {}),
+  ...(get("week") === "monday" ? { weekStart: "monday" } : {}),
+  notes: monthNotes(),
 });
 const draw = (): Draw => (is("what", "month") ? monthDraw(monthChoice()) : iconDraw(iconChoice(), false));
 
@@ -136,7 +136,7 @@ panel.preview = ({ kind }) => {
   if (kind === "iframe") return undefined;
   const box = document.createElement("div");
   box.style.cssText = `width: ${is("what", "month") ? 320 : panel.size}px; line-height: 0`;
-  box.innerHTML = is("what", "month") ? monthCalendar({ year: date.year, month: date.month, design: get("design") as never, weekStart: get("week") === "monday" ? "monday" : "sunday", locale: get("locale"), scheme: scheme(), size: 320, notes: monthNotes() }) : calendarIcon({ ...iconOptions(), size: panel.size });
+  box.innerHTML = is("what", "month") ? monthCalendar({ ...monthChoice(), size: 320 }) : calendarIcon({ ...iconOptions(), size: panel.size });
   box.querySelector("svg")?.setAttribute("style", "display: block; width: 100%; height: auto");
   return box;
 };

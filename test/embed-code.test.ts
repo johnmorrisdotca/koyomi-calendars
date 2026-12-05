@@ -6,7 +6,7 @@ import { monthCalendar } from "../src/month.ts";
 import { embedCode, fileCode, frameCode, iconDraw, iconQuery, monthDraw, monthQuery } from "../demo/embed-code.ts";
 
 const ICON = { theme: "squircle", year: 2026, month: 7, day: 17, scheme: "dark", size: 160, locale: "ja", housing: "circle", rings: true, turn: -8 } as const;
-const MONTH = { year: 2026, month: 7, design: "wall", scheme: "light", monday: true, locale: "ja", note: { key: "07-07", text: "Dentist 14:00" } } as const;
+const MONTH = { year: 2026, month: 7, design: "wall", scheme: "light", weekStart: "monday", locale: "ja", notes: { "07-07": "歯医者 14:00", "07-12": '"予約" <12:00>' } } as const;
 const KINDS = ["html", "module", "react", "vue", "angular", "svelte"];
 
 /** The text of the call a snippet shows, run for its drawing. */
@@ -39,7 +39,7 @@ test("each way writes the call that draws the icon, with every choice in it", ()
 });
 
 test("each way writes the call that draws the month, with every choice in it", () => {
-  const want = monthCalendar({ year: 2026, month: 7, design: "wall", scheme: "light", weekStart: "monday", locale: "ja", notes: { "07-07": "Dentist 14:00" } });
+  const want = monthCalendar(MONTH);
   for (const kind of KINDS) assert.equal(drawn(embedCode(kind, monthDraw(MONTH))!, "monthCalendar"), want, kind);
 });
 

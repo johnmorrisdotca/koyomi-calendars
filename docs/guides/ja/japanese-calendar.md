@@ -7,13 +7,13 @@ description: 日本の祝日、旧暦、六曜を、表から引かずに計算�
 
 [English](../japanese-calendar.md)
 
-このパッケージは、日本の暦に関する3つのものを、表から引くのではなく、計算して求めます。国民の祝日、旧暦、六曜です。メインのインポートにも`@johnmorrisdotca/koyomi-calendars/japanese`にも、ふつうの関数としてあり、日めくりのデザイン`sun`、`roll`、`plain`は、それらを横の列に書けます。
+このパッケージは、国民の祝日、旧暦の日付、六曜を計算します。関数はメインのインポートと`@johnmorrisdotca/koyomi-calendars/japanese`から使えます。`sun`と`roll`は3つすべてを、`plain`は祝日を表示できます。
 
 ![日本語の日めくりのデザイン。sunとrollは祝日、旧暦、六曜を列に表示し、plainは祝日を表示する](../../images/japanese-pages.png)
 
 ## 国民の祝日
 
-`japaneseHoliday(year, month, day)`は、その日の祝日を返し、祝日でなければ`null`を返します。国民の祝日に関する法律の改正に沿っており、固定の日、ハッピーマンデーの祝日、春分の日と秋分の日（国立天文台が公表する計算式に基づくため、先の年は予測値です）、振替休日、国民の休日を扱います。対象の年は`JAPANESE_HOLIDAY_YEARS`で、その外では、誤った答えを返すより答えなしのほうがよいので、`null`を返します。
+`japaneseHoliday(year, month, day)`は、その日の祝日を返します。`JAPANESE_HOLIDAY_YEARS`の範囲外や祝日のない日には`null`を返します。改正後の国民の祝日に関する法律に沿って、日付が固定の祝日、月曜の祝日、春分の日と秋分の日、振替休日、国民の休日を扱います。春分と秋分の日付は近似計算で求めます。正式な日付は国立天文台が前年の2月に公表します。出典は[NOTICE.md](../../../NOTICE.md)を参照してください。
 
 ```js
 import { JAPANESE_HOLIDAY_YEARS, japaneseHoliday, japaneseHolidaysOf } from "@johnmorrisdotca/koyomi-calendars/japanese";
@@ -35,11 +35,24 @@ console.log(holidays?.get("2026-05-06")?.en);
 // Substitute Holiday
 ```
 
-`japaneseHolidaysOf(year)`は、その年全体を`YYYY-MM-DD`から、`en`と`ja`の名前を持つ祝日への`Map`として返し、対象の年の外では`null`です。[月間カレンダー](month-pages.md)にメモとして渡すのに使えます。
+`japaneseHolidaysOf(year)`は、その年の祝日を、`YYYY-MM-DD`の日付をキーとし、`en`と`ja`の名前を持つ`Map`で返します。対象年の範囲外では`null`を返します。月間カレンダーのメモに表示するには、日付ごとに使う言語の名前を選び、オブジェクトに変換します。
+
+```js
+import { japaneseHolidaysOf } from "@johnmorrisdotca/koyomi-calendars/japanese";
+import { monthCalendar } from "@johnmorrisdotca/koyomi-calendars/month";
+
+const year = 2026;
+const notes = Object.fromEntries([...(japaneseHolidaysOf(year) ?? [])].map(([date, holiday]) => [date, holiday.ja]));
+const svg = monthCalendar({ year, month: 11, locale: "ja", notes });
+console.log(svg.includes("文化の日"));
+// true
+```
 
 ## 旧暦
 
 `oldCalendarDate(year, month, day)`は、旧暦（太陰太陽暦）の日付を`{ month, day, leap }`として返します。対象は1900年から2100年（`OLD_CALENDAR_YEARS`）で、それ以外は`null`です。
+
+天文計算で日付や月番号を確定できない場合は`null`を返します。たとえば、2033年の冬至前後の旧暦の月には、従来の規則で複数の付け方があります。国立天文台の[旧暦2033年問題の解説](https://www.nao.ac.jp/news/blog/2023/20230829-koyomi.html)に、各案が示されています。
 
 ```js
 import { OLD_CALENDAR_YEARS, oldCalendarDate } from "@johnmorrisdotca/koyomi-calendars/japanese";
@@ -71,7 +84,7 @@ console.log(ROKUYO.map((item) => item.reading).join(" "));
 
 ## 日めくりのページで
 
-`japanese: true`は、`sun`と`roll`の横の列に3つすべてを書きます。オブジェクトを渡せば、一部だけを選べます（例：`{ holidays: true, oldDate: false, rokuyo: true }`）。求められないマスは空のままになります。初期値ではオフなので、これを使わないで描いたページはこれまでと変わりません。`locale: "ja"`なら、言葉は日本語になります。
+`japanese: true`は、`sun`と`roll`の1日分のページの横の列に3つすべてを表示します。`{ holidays: true, oldDate: false, rokuyo: true }`のようなオブジェクトで、表示する項目を選べます。週末を1枚に描く場合は横の列に祝日名が入り、`plain`では曜日の下に祝日名が入ります。確定できない欄は空欄になります。日本語で表示するには`locale: "ja"`を指定します。
 
 ```js
 import { calendarIcon } from "@johnmorrisdotca/koyomi-calendars";

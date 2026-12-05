@@ -78,7 +78,7 @@ console.log(svg.startsWith("<svg")); // true
 
 ## Languages
 
-`locale` is `en` or any locale `Intl` accepts. A `ja` icon writes the year, month and weekday the Japanese way. The tear-off designs `sun`, `roll` and `plain` can also draw a Saturday and Sunday on one page (`weekend: "split"`), the Japanese holidays, old calendar dates and the six-day cycle (`japanese: true`), computed and never looked up.
+`locale` is `en` or any locale `Intl` accepts. A `ja` icon writes the year, month and weekday the Japanese way. `sun` and `roll` can draw Saturday and Sunday on one page (`weekend: "split"`) and show Japanese holidays, old calendar dates and the six-day cycle on single-date pages (`japanese: true`). `plain` can show Japanese holidays below the weekday.
 
 ```js
 import { calendarIcon, japaneseHoliday } from "@johnmorrisdotca/koyomi-calendars";

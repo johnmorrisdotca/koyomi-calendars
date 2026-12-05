@@ -31,16 +31,15 @@ export interface CalendarIconOptions {
   size?: number;
   /** `"split"` draws a Saturday and the Sunday after it on one page, cut by a diagonal (themes `sun` and `roll`, and only when a year is given and the day is a Saturday or a Sunday). Any other day keeps its own page. */
   weekend?: "split";
-  /** Holiday names for the side columns, by date (`"2027-01-01"`) or by day of every year (`"01-01"`): one string, or one per language. The library knows none itself; a date with no name leaves its cell empty. */
+  /** Caller-supplied holiday names for `sun`, `roll` and `plain`, by full date (`"2027-01-01"`) or recurring date (`"01-01"`). Accepts one string or one per language. */
   holidays?: Readonly<Record<string, string | { readonly en?: string; readonly ja?: string }>>;
   /** SVG shapes that replace the sun's red disc: drawn in a box from -100,-100 to 100,100 centred behind the day. Your own markup, written as given: no scripts, styles, event attributes or foreign objects. */
   mark?: string;
   /** The side columns of `sun` and `roll` (weekday, month, holiday). Default true. */
   columns?: boolean;
   /**
-   * What the side columns add from the Japanese calendar, computed (`src/japaneseCalendar.ts`), never looked up: `holidays` the day's public holiday (国民の祝日, 2000 to 2099; a name in
-   * `holidays` above wins), `oldDate` the old calendar date (旧暦, 1900 to 2100) and `rokuyo` the day of the six-day cycle (六曜). `true` is all three; a cell the method cannot settle is
-   * left empty. Off by default, so a page drawn without it is as before. A weekend page shows the holiday only.
+   * Computed Japanese calendar fields: `holidays` (2000 to 2099), `oldDate` (1900 to 2100) and `rokuyo` (the six-day cycle). `true` enables all three on single-date `sun` and `roll` pages.
+   * Weekend pages and `plain` show the holiday only. A caller-supplied holiday name takes precedence. Uncertain dates are left blank. Off by default.
    */
   japanese?: boolean | { readonly holidays?: boolean; readonly oldDate?: boolean; readonly rokuyo?: boolean };
   /** The moon phase on `plain`, drawn when a year is given. Default true. */

@@ -1,6 +1,7 @@
 // The text that puts a calendar in a page, for each way a page is made. The package draws SVG text, so every way ends in the same call: an import and `calendarIcon(...)` (or `monthCalendar(...)`).
 // The demo's two "Copy the code" panels (the stage and the builder) share this file; the tests run each snippet's call and compare its drawing with the package's own.
 import { embedSnippet } from "@johnmorrisdotca/kazoku-ui/embed-panel";
+import type { MonthCalendarOptions, MonthDesign } from "../src/month.ts";
 
 declare const __KOYOMI_VERSION__: string | undefined;
 
@@ -46,17 +47,24 @@ export function iconDraw(c: IconChoice, alone: boolean): Draw {
 export interface MonthChoice {
   year: number;
   month: number;
-  design: string;
+  design: MonthDesign;
   scheme: "light" | "dark";
   locale?: "ja";
-  monday?: boolean;
-  note?: { key: string; text: string };
+  weekStart?: MonthCalendarOptions["weekStart"];
+  notes?: MonthCalendarOptions["notes"];
 }
 
 /** The call for a month page. */
 export function monthDraw(c: MonthChoice): Draw {
-  const lines = [`year: ${c.year}`, `month: ${c.month}`, `design: "${c.design}"`, ...(c.monday ? [`weekStart: "monday"`] : []), ...(c.locale ? [`locale: "ja"`] : []), `scheme: "${c.scheme}"`, ...(c.note ? [`notes: { "${c.note.key}": "${c.note.text}" }`] : [])];
-  return { name: "monthCalendar", sub: "/month", call: `monthCalendar({ ${lines.join(", ")} })`, part: "Month" };
+  const notes = Object.entries(c.notes ?? {}).map(([date, text]) => `${JSON.stringify(date)}: ${JSON.stringify(text).replace(/</g, "\\u003c")}`);
+  const lines = [
+    `year: ${c.year}, month: ${c.month}, design: "${c.design}"`,
+    ...(c.weekStart === "monday" ? ['weekStart: "monday"'] : []),
+    ...(c.locale ? ['locale: "ja"'] : []),
+    `scheme: "${c.scheme}"`,
+    ...(notes.length ? [`notes: {\n    ${notes.join(",\n    ")},\n  }`] : []),
+  ];
+  return { name: "monthCalendar", sub: "/month", call: `monthCalendar({\n  ${lines.join(",\n  ")},\n})`, part: "Month" };
 }
 
 /** The address of the embed page for these choices: `embed.html?...` after `base`. */
@@ -80,7 +88,7 @@ export function iconQuery(c: IconChoice, withDate: boolean): string {
 /** The address of the embed page for a month page. */
 export function monthQuery(c: MonthChoice): string {
   const q = new URLSearchParams({ month: "1", date: `${String(c.year).padStart(4, "0")}-${String(c.month).padStart(2, "0")}-01`, design: c.design, scheme: c.scheme });
-  if (c.monday) q.set("week", "monday");
+  if (c.weekStart === "monday") q.set("week", "monday");
   if (c.locale) q.set("locale", c.locale);
   return q.toString();
 }

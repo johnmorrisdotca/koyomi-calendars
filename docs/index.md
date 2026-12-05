@@ -32,7 +32,7 @@ The library never reads the clock: you say the date. The result is an SVG string
 
 ## What it weighs
 
-Each import is its own file, so a page pays only for what it uses. One design alone is about 9 kB minified (4 kB gzipped). All 18 designs together are about 49 kB; the month pages are about 11 kB; the page turning is about 3 kB. The demo's table gives the figures of this build, and `pnpm check` fails when one grows past its budget.
+Each import is its own file, so a page pays only for what it uses. The single-design imports for pins and squircle are about 9 kB minified (4 kB gzipped), and sun is about 25 kB with the Japanese calendar functions. All 18 designs together are about 48 kB; the month pages are about 11 kB; the page turning is about 3 kB. The demo's table gives the figures of this build, and `pnpm check` fails when one grows past its budget.
 
 ## More to come
 

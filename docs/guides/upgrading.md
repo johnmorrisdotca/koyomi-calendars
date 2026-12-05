@@ -23,7 +23,7 @@ One design changed, for a reason of layout. With a year, the `squircle` icon's y
 
 ## From meigen-sports
 
-The calendar icons moved here from meigen-sports 0.19.2, with the same options and byte-identical output for the same inputs: a test compares 2,704 drawings with meigen-sports' own, by hash. To move:
+The calendar icons moved here from meigen-sports 0.19.2, with the same options and byte-identical output for the inputs in the golden test. The test compares 2,704 drawings with meigen-sports' own by hash.
 
 To move, replace the import of meigen-sports' calendar icons with an import of this package (`import { calendarIcon } from "@johnmorrisdotca/koyomi-calendars"`); nothing else in the call changes.
 

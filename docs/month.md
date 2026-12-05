@@ -32,7 +32,7 @@ console.log(svg.includes('aria-label="November 2026"')); // true
 | `notes` | a short note by date (`"2026-11-07"`) or for that day of every year (`"11-07"`); two lines fit |
 | `tint` | Saturday blue and Sunday red; on by default for Japanese only |
 | `outside` | the faint days of the months either side; on for `wall` and `desk` |
-| `mini` | the small next-month calendar of `poster` (on) and `board` (off) |
+| `mini` | small next-month calendar for `poster` (on by default) and `board` (off by default). Omitted in December 9999 |
 
 ## Notes
 

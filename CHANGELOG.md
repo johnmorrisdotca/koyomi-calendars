@@ -2,6 +2,18 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Leap-day icons use the correct weekday in years 1 to 99. December 9999 month pages draw their grid and skip the next-month inset.
+- The old Japanese calendar and six-day cycle return `null` for fractional days instead of treating them as whole days.
+- Page turns preserve the current icon if drawing or animation setup fails. Assistive technology reads the destination date during a turn.
+- The demo keeps previous and next within the supported dates and copies the selected size, language and scheme for a page turn. The builder includes every displayed month note on its own line in the copied code.
+- Localized month names follow the same Gregorian calendar as the day numbers and grids.
+
+### Documentation
+
+- Cite the published Japanese holiday and equinox dates, explain ambiguous old-calendar dates, and show how to turn a year's Japanese holidays into month notes in English and Japanese.
+
 ## [0.4.0] - 2026-12-06
 
 ### Added

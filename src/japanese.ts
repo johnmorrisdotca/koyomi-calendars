@@ -5,8 +5,8 @@
  *
  * Holidays: the Act on National Holidays (国民の祝日に関する法律, Act No. 178 of 1948) as amended through the Happy Monday changes of 2000 and 2003, the
  * Greenery and Showa Day change of 2007, Mountain Day (2016), the imperial succession of 2019, the Olympic moves of 2020 and 2021 and Sports Day (2020), for the years
- * 2000 to 2099. Equinox days (春分の日, 秋分の日) use the formula the National Astronomical Observatory of Japan (国立天文台) publishes for 1980 to 2099; the
- * Observatory announces each year's day in February of the year before, so a far year is its prediction. Substitute holidays (振替休日, the next day that is not a
+ * 2000 to 2099. Equinox days (春分の日, 秋分の日) use an approximation checked against National Astronomical Observatory of Japan (国立天文台) dates; the
+ * Observatory announces each year's dates in February of the year before. Substitute holidays (振替休日, the next day that is not a
  * holiday, since 2007; the Monday, before) and Citizens' Holidays (国民の休日, a day between two holidays) are derived by the Act's own rules. The law in force in
  * November 2026 is assumed for later years; an amendment changes this file, not a stored list.
  *
@@ -76,7 +76,7 @@ function nthMonday(year: number, month: number, n: number): number {
   return first + ((8 - weekday(first)) % 7) + (n - 1) * 7;
 }
 
-/** The equinox day of a year in March or September, by the Observatory's formula for 1980 to 2099. */
+/** Estimate the March or September equinox day in Japan for the supported holiday years. */
 function equinox(year: number, autumn: boolean): number {
   const k = year - 1980;
   return Math.floor((autumn ? 23.2488 : 20.8431) + 0.242194 * k - Math.floor(k / 4));
@@ -296,7 +296,7 @@ const CHUUKI_MONTH: Readonly<Record<number, number>> = { 330: 1, 0: 2, 30: 3, 60
  * @param year - Four-digit year.
  * @param month - Month 1 to 12.
  * @param dayOfMonth - Day of the month.
- * @returns The old month, day and whether the month is a leap month, or `null` when the date is outside 1900 to 2100 or a new moon or principal term falls too near midnight in Japan to be sure.
+ * @returns The old month, day and whether the month is a leap month, or `null` for an invalid date, a year outside 1900 to 2100, or an uncertain date or month number.
  * @example
  * ```ts
  * import { oldCalendarDate } from "@johnmorrisdotca/koyomi-calendars/japanese";
@@ -306,6 +306,7 @@ const CHUUKI_MONTH: Readonly<Record<number, number>> = { 330: 1, 0: 2, 30: 3, 60
  */
 export function oldCalendarDate(year: number, month: number, dayOfMonth: number): OldDate | null {
   if (!Number.isInteger(year) || year < OLD_CALENDAR_YEARS[0] || year > OLD_CALENDAR_YEARS[1]) return null;
+  if (!Number.isInteger(month) || !Number.isInteger(dayOfMonth)) return null;
   const target = day(year, month, dayOfMonth);
   if (!Number.isFinite(target) || new Date(target * 86400000).getUTCMonth() !== month - 1) return null;
   // The winter solstice on or before the date: this year's or last year's.
