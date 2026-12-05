@@ -2,14 +2,6 @@
 
 ## [Unreleased]
 
-### Fixed
-
-- The old Japanese calendar and six-day cycle return `null` for invalid day numbers that roll over into the same month of another year.
-
-### Documentation
-
-- Cite the Japanese calendar's time conversion and six-day cycle, explain the January 2028 new moon in both guides, and check equinox and traditional Tanabata dates against the National Astronomical Observatory of Japan.
-
 ## [0.4.1] - 2026-12-06
 
 ### Fixed
@@ -19,9 +11,11 @@
 - Page turns preserve the current icon if drawing or animation setup fails. Assistive technology reads the destination date during a turn.
 - The demo keeps previous and next within the supported dates and copies the selected size, language and scheme for a page turn. The builder includes every displayed month note on its own line in the copied code.
 - Localized month names follow the same Gregorian calendar as the day numbers and grids.
+- The old Japanese calendar and six-day cycle return `null` for invalid day numbers that roll over into the same month of another year.
 
 ### Documentation
 
+- Cite the Japanese calendar's time conversion and six-day cycle, explain the January 2028 new moon in both guides, and check equinox and traditional Tanabata dates against the National Astronomical Observatory of Japan.
 - Cite the published Japanese holiday and equinox dates, explain ambiguous old-calendar dates, and show how to turn a year's Japanese holidays into month notes in English and Japanese.
 
 ## [0.4.0] - 2026-12-06
