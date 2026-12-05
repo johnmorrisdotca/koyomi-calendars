@@ -97,6 +97,9 @@ test("words come from Intl: names in the locale, the year before the month in Ja
   assert.match(fr, />LUN\.</);
   const poster = monthCalendar({ year: 2026, month: 11, design: "poster", locale: "ja" });
   assert.match(poster, />11月</);
+  const gregorian = monthCalendar({ year: 2026, month: 11, design: "wall", locale: "en-u-ca-hebrew" });
+  assert.match(gregorian, /aria-label="November 2026"/);
+  assert.match(gregorian, />NOVEMBER</);
 });
 
 test("Saturday and Sunday are tinted for Japanese and not for English, unless asked", () => {

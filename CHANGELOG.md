@@ -8,6 +8,7 @@
 - The old Japanese calendar and six-day cycle return `null` for fractional days instead of treating them as whole days.
 - Page turns preserve the current icon if drawing or animation setup fails. Assistive technology reads the destination date during a turn.
 - The demo keeps previous and next within the supported dates and copies the selected size, language and scheme for a page turn. The builder includes every displayed month note in its copied code.
+- Localized month names follow the same Gregorian calendar as the day numbers and grids.
 
 ### Documentation
 

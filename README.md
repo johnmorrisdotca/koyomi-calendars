@@ -4,7 +4,7 @@
 
 # Koyomi Calendars <sub>暦</sub>
 
-**Calendar pages as SVG, in under 10 kB.** One day as an icon, in 18 original designs, light and dark. A whole month as a poster, a memo board, a wall page or a desk pad. And the page turning, from one day to the next and back.
+**Calendar pages as SVG.** One day as an icon, in 18 original designs, light and dark. A whole month as a poster, a memo board, a wall page or a desk pad. And the page turning, from one day to the next and back.
 
 <p align="center">
   <a href="https://github.com/johnmorrisdotca/koyomi-calendars/actions/workflows/pages.yml"><img alt="Pages" src="https://github.com/johnmorrisdotca/koyomi-calendars/actions/workflows/pages.yml/badge.svg"></a>
@@ -39,7 +39,7 @@ console.log(svg.startsWith("<svg")); // true
 ## Features
 
 - **18 designs, light and dark.** Every one is our own drawing: shapes, gradients and a stroke-drawn digit set. No image, no font file, no logo, no company's name.
-- **Small.** One design alone is about 9 kB minified (4 kB gzipped), and imports nothing else. Import a design from `@johnmorrisdotca/koyomi-calendars/themes/squircle` and the other 17 never reach the page. All 18 together are about 49 kB.
+- **Small imports.** `themes/pins` and `themes/squircle` are about 9 kB each minified (4 kB gzipped). A tear-off design such as `themes/sun` is about 25 kB minified, including the Japanese calendar functions. The main import contains all 18 designs and is about 48 kB minified.
 - **Housing, rings and a turn.** Set the icon on a disc, bind it with spiral rings, stand it a little askew like older macOS icons, or take a named preset: `flat`, `disc`, `ringed`, `tilted`, `disc-ringed`.
 - **Any language.** Month and weekday words come from `Intl`; Japanese, with the Japanese holidays, the old calendar and the six-day cycle, is computed, never looked up.
 - **Whole months.** `monthCalendar` draws four month designs for any month and year, with leap years, a Sunday or Monday week start, notes on days that are yours to give, and no holiday data of its own. A separate import (`/month`, about 11 kB).

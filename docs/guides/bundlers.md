@@ -67,4 +67,4 @@ This entry imports one design alone, `themes/squircle`, which is the way to keep
 
 ## What reached the bundle
 
-A design alone is about 9 kB minified (4 kB gzipped), the whole library about 49 kB, `/month` about 11 kB and `/animate` about 3 kB. [Sizes and bundles](sizes-and-bundles.md) has the table, and says how to check your own bundle. If a build is bigger than you expect, look for an import of the package root where one design would do.
+The squircle import is about 9 kB minified (4 kB gzipped), the main import about 48 kB, `/month` about 11 kB and `/animate` about 3 kB. [Sizes and bundles](sizes-and-bundles.md) has the table, and says how to check your own bundle. If a build is bigger than you expect, look for an import of the package root where one design would do.

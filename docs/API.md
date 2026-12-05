@@ -608,7 +608,7 @@ interface MonthCalendarOptions {
     tint?: boolean;
     /** The days of the months either side, faint, in the first and last row. Default true for `wall` and `desk`, false for the others. */
     outside?: boolean;
-    /** A small calendar of the next month (`poster` and `board`). Default true for `poster`. */
+    /** A small calendar of the next month (`poster` and `board`). Default true for `poster`. Skipped in December 9999. */
     mini?: boolean;
 }
 ```

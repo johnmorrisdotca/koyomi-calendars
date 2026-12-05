@@ -92,7 +92,7 @@ export function localeOf(value: string | undefined): string {
 export function dateParts(month: number, day: number, year: number | undefined, locale: string): Parts {
   const first = utc(year ?? 2000, month, 1);
   const date = utc(year ?? 2000, month, day);
-  const fmt = (when: Date, o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(locale, { ...o, timeZone: "UTC" }).format(when);
+  const fmt = (when: Date, o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(locale, { ...o, calendar: "gregory", timeZone: "UTC" }).format(when);
   const monthLong = fmt(first, { month: "long" });
   const monthShort = fmt(first, { month: "short" });
   // A day the month does not have (30 February) has no weekday.

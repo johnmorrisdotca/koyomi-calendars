@@ -31,7 +31,7 @@ A page with no bundler can import the package's ES modules straight from a CDN. 
 </html>
 ```
 
-`calendarIcon` returns text, and `innerHTML` is safe for what the library draws: note and holiday text is escaped. Your code reads the date, once, and passes it in; the library never reads the clock. This page imports all 18 designs, which is about 49 kB minified.
+`calendarIcon` returns text, and `innerHTML` is safe for what the library draws: note and holiday text is escaped. Your code reads the date, once, and passes it in; the library never reads the clock. This page imports all 18 designs, which is about 48 kB minified.
 
 ## One design alone, from unpkg
 
@@ -55,7 +55,7 @@ A page with no bundler can import the package's ES modules straight from a CDN. 
 </html>
 ```
 
-Import `dist/themes/<name>.js` and the other 17 designs never reach the page: one design is about 9 kB minified (4 kB gzipped). That file's `calendarIcon` has no `theme` option, because the design is the file.
+Import `dist/themes/<name>.js` and the other 17 designs never reach the page: the badge import is about 9 kB minified (4 kB gzipped). That file's `calendarIcon` has no `theme` option, because the design is the file.
 
 ## Turn the page from a button
 
