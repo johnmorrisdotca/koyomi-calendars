@@ -33,7 +33,7 @@ export function renderIcon(given: CalendarIconOptions, pick: (theme: string | un
   let label = parts.label;
   if (pair) {
     const one = (d: { year: number; month: number; day: number }) => dateParts(d.month, d.day, d.year, locale).label;
-    label = `${one(pair.saturday)}${ja ? "と" : " and "}${one(pair.sunday)}`;
+    label = ja ? `${one(pair.saturday)}と${one(pair.sunday)}` : new Intl.ListFormat(locale, { type: "conjunction" }).format([one(pair.saturday), one(pair.sunday)]);
   }
   const uid = pair ? `cal-${theme}-${pair.saturday.month}-${pair.saturday.day}-${pair.saturday.year}-${dark ? "d" : "l"}-w` : `cal-${theme}-${month}-${day}-${options.year ?? "x"}-${dark ? "d" : "l"}`;
   const [x, y, w, h] = def.box;

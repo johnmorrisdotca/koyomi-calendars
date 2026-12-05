@@ -25,7 +25,7 @@ export const CALENDAR_THEMES = ["pins", "loops", "shadow", "heavy", "cartoon", "
  */
 export type CalendarTheme = (typeof CALENDAR_THEMES)[number];
 /**
- * Each design's name for a picker, in English and in Japanese.
+ * Each design's name for a picker, in English, Japanese, French and Spanish.
  * @example
  * ```ts
  * import { CALENDAR_THEME_LABELS } from "@johnmorrisdotca/koyomi-calendars";
@@ -33,25 +33,25 @@ export type CalendarTheme = (typeof CALENDAR_THEMES)[number];
  * console.log(CALENDAR_THEME_LABELS.squircle.en);
  * ```
  */
-export const CALENDAR_THEME_LABELS: Record<CalendarTheme, { en: string; ja: string }> = {
-  pins: { en: "Pins", ja: "ピン留め" },
-  loops: { en: "Loops", ja: "リング綴じ" },
-  shadow: { en: "Long shadow", ja: "長い影" },
-  heavy: { en: "Heavy", ja: "極太" },
-  cartoon: { en: "Cartoon", ja: "マンガ風" },
-  flip: { en: "Flip", ja: "フリップ" },
-  stack: { en: "Stack", ja: "重ね" },
-  line: { en: "Line", ja: "線画" },
-  curl: { en: "Curl", ja: "角めくれ" },
-  soft: { en: "Soft", ja: "やわらか" },
-  desk: { en: "Desk", ja: "月間パッド" },
-  thin: { en: "Thin", ja: "細字" },
-  frame: { en: "Frame", ja: "四色枠" },
-  badge: { en: "Badge", ja: "バッジ" },
-  sun: { en: "Sun disc", ja: "日の丸" },
-  roll: { en: "Wall roll", ja: "壁掛け日めくり" },
-  plain: { en: "Plain", ja: "無地" },
-  squircle: { en: "Squircle", ja: "角丸タイル" },
+export const CALENDAR_THEME_LABELS: Record<CalendarTheme, { en: string; ja: string; fr: string; es: string }> = {
+  pins: { en: "Pins", ja: "ピン留め", fr: "Punaises", es: "Chinchetas" },
+  loops: { en: "Loops", ja: "リング綴じ", fr: "Anneaux", es: "Anillas" },
+  shadow: { en: "Long shadow", ja: "長い影", fr: "Ombre longue", es: "Sombra larga" },
+  heavy: { en: "Heavy", ja: "極太", fr: "Épais", es: "Grueso" },
+  cartoon: { en: "Cartoon", ja: "マンガ風", fr: "Bande dessinée", es: "Cómic" },
+  flip: { en: "Flip", ja: "フリップ", fr: "À rabat", es: "Abatible" },
+  stack: { en: "Stack", ja: "重ね", fr: "Pile", es: "Pila" },
+  line: { en: "Line", ja: "線画", fr: "Trait", es: "Trazo" },
+  curl: { en: "Curl", ja: "角めくれ", fr: "Coin corné", es: "Esquina doblada" },
+  soft: { en: "Soft", ja: "やわらか", fr: "Doux", es: "Suave" },
+  desk: { en: "Desk", ja: "月間パッド", fr: "Sous-main", es: "De escritorio" },
+  thin: { en: "Thin", ja: "細字", fr: "Fin", es: "Fino" },
+  frame: { en: "Frame", ja: "四色枠", fr: "Cadre", es: "Marco" },
+  badge: { en: "Badge", ja: "バッジ", fr: "Badge", es: "Insignia" },
+  sun: { en: "Sun disc", ja: "日の丸", fr: "Disque solaire", es: "Disco solar" },
+  roll: { en: "Wall roll", ja: "壁掛け日めくり", fr: "Éphéméride murale", es: "Taco de pared" },
+  plain: { en: "Plain", ja: "無地", fr: "Uni", es: "Liso" },
+  squircle: { en: "Squircle", ja: "角丸タイル", fr: "Carré arrondi", es: "Cuadrado redondeado" },
 };
 
 /**

@@ -52,7 +52,7 @@ description: 18種類のカレンダーデザイン、名前による選び方�
 
 ## 名前で選ぶ
 
-名前は`CALENDAR_THEMES`に、英語と日本語のラベルは`CALENDAR_THEME_LABELS`にあります。`calendarThemeOf`は、フォームやアドレスの文字列をデザインに変換し、対応するものがなければ`null`を返します。最初のリリースの10個の名前（`classic`、`outline`、`spiral`など）は`CALENDAR_THEME_ALIASES`にあり、それぞれ置き換わったデザインとして読み替えられます。
+名前は`CALENDAR_THEMES`に、英語、日本語、フランス語、スペイン語のラベルは`CALENDAR_THEME_LABELS`にあります。`calendarThemeOf`は、フォームやアドレスの文字列をデザインに変換し、対応するものがなければ`null`を返します。最初のリリースの10個の名前（`classic`、`outline`、`spiral`など）は`CALENDAR_THEME_ALIASES`にあり、それぞれ置き換わったデザインとして読み替えられます。
 
 ```js
 import { CALENDAR_THEME_ALIASES, CALENDAR_THEME_LABELS, calendarIcon, calendarThemeOf } from "@johnmorrisdotca/koyomi-calendars";

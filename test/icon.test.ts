@@ -39,14 +39,15 @@ function drawsDay(svg: string, day: number): boolean {
   return groups >= String(day).length;
 }
 
-test("seventeen generic themes, each with an English and a short Japanese name", () => {
+test("eighteen generic themes, each with an English, a short Japanese, a French and a Spanish name", () => {
   assert.equal(CALENDAR_THEMES.length, 18);
   assert.deepEqual([...CALENDAR_THEMES], ["pins", "loops", "shadow", "heavy", "cartoon", "flip", "stack", "line", "curl", "soft", "desk", "thin", "frame", "badge", "sun", "roll", "plain", "squircle"]);
   for (const theme of CALENDAR_THEMES) {
     assert.equal(calendarThemeOf(theme), theme);
     assert.equal(calendarThemeOf(theme.toUpperCase()), theme);
-    const { en, ja } = CALENDAR_THEME_LABELS[theme];
+    const { en, ja, fr, es } = CALENDAR_THEME_LABELS[theme];
     assert.ok(en.length >= 3 && en.length <= 12, en);
+    for (const name of [fr, es]) assert.ok(name.length >= 3 && name.length <= 20, name);
     assert.ok([...ja].length >= 2 && [...ja].length <= 12, ja);
     assert.ok(!FORBIDDEN.test(theme) && !FORBIDDEN.test(en) && !FORBIDDEN.test(ja));
   }
@@ -237,6 +238,8 @@ test("a weekend page draws both days, each in its own half, on `sun` and `roll` 
     assert.equal(calendarIcon({ theme, month: 11, day: 1, year: 2026, weekend: "split" }), calendarIcon({ theme, month: 10, day: 31, year: 2026, weekend: "split" }), "and it is the same picture, byte for byte");
     assert.equal(label(12, 31, 2022, "ja"), "2022年12月31日（土曜日）と2023年1月1日（日曜日）");
     assert.equal(label(1, 1, 2023), "Saturday Dec 31 2022 and Sunday Jan 1 2023");
+    assert.equal(label(10, 31, 2026, "fr"), "samedi oct. 31 2026 et dimanche nov. 1 2026");
+    assert.equal(label(10, 31, 2026, "es"), "sábado oct 31 2026 y domingo nov 1 2026");
     const monday = calendarIcon({ theme, month: 11, day: 2, year: 2026, weekend: "split" });
     assert.equal(monday, calendarIcon({ theme, month: 11, day: 2, year: 2026 }), "a Monday, a holiday or not, keeps its own page");
     assert.equal(calendarIcon({ theme, month: 10, day: 31, weekend: "split" }), calendarIcon({ theme, month: 10, day: 31 }), "no year, no weekend page");

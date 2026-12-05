@@ -56,12 +56,14 @@ const CALENDAR_THEME_ALIASES: Readonly<Record<string, CalendarTheme>>;
 
 ### CALENDAR_THEME_LABELS
 
-*constant*. Each design's name for a picker, in English and in Japanese.
+*constant*. Each design's name for a picker, in English, Japanese, French and Spanish.
 
 ```ts
 const CALENDAR_THEME_LABELS: Record<CalendarTheme, {
     en: string;
     ja: string;
+    fr: string;
+    es: string;
 }>;
 ```
 
@@ -485,12 +487,14 @@ const CALENDAR_THEME_ALIASES: Readonly<Record<string, CalendarTheme>>;
 
 ### CALENDAR_THEME_LABELS
 
-*constant*. Each design's name for a picker, in English and in Japanese.
+*constant*. Each design's name for a picker, in English, Japanese, French and Spanish.
 
 ```ts
 const CALENDAR_THEME_LABELS: Record<CalendarTheme, {
     en: string;
     ja: string;
+    fr: string;
+    es: string;
 }>;
 ```
 

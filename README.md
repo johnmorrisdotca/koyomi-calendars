@@ -132,6 +132,7 @@ console.log(page.includes('data-part="side"')); // true
 import { CALENDAR_THEME_LABELS, calendarThemeOf } from "@johnmorrisdotca/koyomi-calendars";
 
 console.log(CALENDAR_THEME_LABELS.sun.en); // Sun disc
+console.log(CALENDAR_THEME_LABELS.sun.fr, CALENDAR_THEME_LABELS.sun.es); // Disque solaire Disco solar
 console.log(calendarThemeOf("classic")); // pins
 ```
 

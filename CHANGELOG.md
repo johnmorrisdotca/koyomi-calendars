@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-06
+
+### Added
+
+- **`CALENDAR_THEME_LABELS` names each design in French and Spanish too** (`fr`, `es`), beside English and Japanese, for a picker in those languages. The icons themselves already write any language through `Intl`.
+
+### Fixed
+
+- **A weekend page's label joins its two days in the page's language**, through `Intl.ListFormat`: "samedi … et dimanche …", "sábado … y domingo …". It said " and " in every language but Japanese. English and Japanese are unchanged.
+
 ## [0.3.0] - 2026-11-04
 
 ### Changed

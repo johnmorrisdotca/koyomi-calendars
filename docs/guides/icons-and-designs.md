@@ -52,7 +52,7 @@ Every drawing is the package's own: shapes, gradients and a stroke-drawn digit s
 
 ## Choosing by name
 
-The names are in `CALENDAR_THEMES`, their labels in English and Japanese in `CALENDAR_THEME_LABELS`. `calendarThemeOf` turns text from a form or an address into a design, or `null`. The ten names of the first release (`classic`, `outline`, `spiral` and so on) are in `CALENDAR_THEME_ALIASES`, and each reads as the design that replaced it.
+The names are in `CALENDAR_THEMES`, their labels in English, Japanese, French and Spanish in `CALENDAR_THEME_LABELS`. `calendarThemeOf` turns text from a form or an address into a design, or `null`. The ten names of the first release (`classic`, `outline`, `spiral` and so on) are in `CALENDAR_THEME_ALIASES`, and each reads as the design that replaced it.
 
 ```js
 import { CALENDAR_THEME_ALIASES, CALENDAR_THEME_LABELS, calendarIcon, calendarThemeOf } from "@johnmorrisdotca/koyomi-calendars";
