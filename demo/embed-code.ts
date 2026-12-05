@@ -57,8 +57,14 @@ export interface MonthChoice {
 /** The call for a month page. */
 export function monthDraw(c: MonthChoice): Draw {
   const notes = Object.entries(c.notes ?? {}).map(([date, text]) => `${JSON.stringify(date)}: ${JSON.stringify(text).replace(/</g, "\\u003c")}`);
-  const lines = [`year: ${c.year}`, `month: ${c.month}`, `design: "${c.design}"`, ...(c.weekStart === "monday" ? [`weekStart: "monday"`] : []), ...(c.locale ? [`locale: "ja"`] : []), `scheme: "${c.scheme}"`, ...(notes.length ? [`notes: { ${notes.join(", ")} }`] : [])];
-  return { name: "monthCalendar", sub: "/month", call: `monthCalendar({ ${lines.join(", ")} })`, part: "Month" };
+  const lines = [
+    `year: ${c.year}, month: ${c.month}, design: "${c.design}"`,
+    ...(c.weekStart === "monday" ? ['weekStart: "monday"'] : []),
+    ...(c.locale ? ['locale: "ja"'] : []),
+    `scheme: "${c.scheme}"`,
+    ...(notes.length ? [`notes: {\n    ${notes.join(",\n    ")},\n  }`] : []),
+  ];
+  return { name: "monthCalendar", sub: "/month", call: `monthCalendar({\n  ${lines.join(",\n  ")},\n})`, part: "Month" };
 }
 
 /** The address of the embed page for these choices: `embed.html?...` after `base`. */
