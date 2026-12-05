@@ -30,7 +30,7 @@ const shown = await flipCalendar(element, {
 });
 ```
 
-The promise resolves with the date now shown. When it is done, the element holds one plain icon, as if you had drawn it yourself, so nothing is left behind to clean up. A second flip while one is running finishes the first at once.
+The promise resolves with the date now shown. While the two sheets turn, assistive technology reads the destination date. At the end, the element holds one plain icon. A second flip while one is running finishes the first at once.
 
 ## The four ways
 
@@ -91,9 +91,9 @@ When the reader's device asks for less motion (`prefers-reduced-motion`), the ne
 | `duration` | milliseconds; 650 by default |
 | `motion` | `"auto"` (default), `"never"` or `"always"` |
 
-## A daily page
+## Turn from a button
 
-A page that shows today and turns at midnight is a few lines. The date is yours to read, because the library never reads the clock:
+Use a button with the ID `tomorrow` to turn from the displayed date to the next day.
 
 ```js no-run
 import { flipCalendar, nextDay } from "@johnmorrisdotca/koyomi-calendars/animate";

@@ -91,9 +91,9 @@ console.log(compareDays({ year: 2026, month: 1, day: 1 }, { year: 2026, month: 1
 | `duration` | ミリ秒。初期値は650 |
 | `motion` | `"auto"`（初期値）、`"never"`、`"always"` |
 
-## 毎日のページ
+## ボタンでめくる
 
-今日を表示して、日付が変わったらめくるページは、数行で作れます。日付は自分のコードで読み取ります。ライブラリは時計を読みません。
+IDが`tomorrow`のボタンを押すと、表示中の日付から翌日へめくれます。
 
 ```js no-run
 import { flipCalendar, nextDay } from "@johnmorrisdotca/koyomi-calendars/animate";

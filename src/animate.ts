@@ -253,8 +253,8 @@ export async function flipCalendar(host: HTMLElement, options: FlipOptions): Pro
   const motion = options.motion ?? "auto";
   const still = direction === 0 || motion === "never" || (motion === "auto" && reducedMotion()) || typeof host.animate !== "function";
   const name = options.animation ?? "tear-down";
+  if (!Object.hasOwn(FLIP_KEYFRAMES, name)) throw new RangeError(`unknown flip: ${String(name)}`);
   const look = FLIP_KEYFRAMES[name];
-  if (!look) throw new RangeError(`unknown flip: ${String(name)}`);
   if (still) {
     host.innerHTML = render(to);
     return to;
@@ -267,26 +267,29 @@ export async function flipCalendar(host: HTMLElement, options: FlipOptions): Pro
     el.innerHTML = svg;
     return el;
   };
-  const saved = { position: host.style.position, perspective: host.style.perspective, display: host.style.display };
-  if (getComputedStyle(host).position === "static") host.style.position = "relative";
-  if (look.perspective) host.style.perspective = `${look.perspective}px`;
   // Forwards, the old sheet leaves and the new one lies under it; backwards, the old date lies there and the earlier sheet comes back on top.
   const forward = direction === 1;
-  const base = layer(render(forward ? to : from), false);
-  const sheet = layer(render(forward ? from : to), true);
+  const baseSvg = render(forward ? to : from);
+  const sheetSvg = render(forward ? from : to);
+  const base = layer(baseSvg, false);
+  const sheet = layer(sheetSvg, true);
+  (forward ? sheet : base).setAttribute("aria-hidden", "true");
   sheet.style.transformOrigin = look.origin;
-  host.replaceChildren(base, sheet);
+  const saved = { position: host.style.position, perspective: host.style.perspective };
+  const positioned = getComputedStyle(host).position !== "static";
   const duration = options.duration ?? 650;
   const animation = sheet.animate(look.frames as Keyframe[], { duration, easing: look.easing, fill: "both", direction: forward ? "normal" : "reverse" });
+  if (!positioned) host.style.position = "relative";
+  if (look.perspective) host.style.perspective = `${look.perspective}px`;
+  host.replaceChildren(base, sheet);
   let done = false;
   const end = () => {
     if (done) return;
     done = true;
     running.delete(host);
-    host.innerHTML = render(to);
+    host.innerHTML = forward ? baseSvg : sheetSvg;
     host.style.position = saved.position;
     host.style.perspective = saved.perspective;
-    host.style.display = saved.display;
   };
   running.set(host, { finish: () => { animation.cancel(); end(); } });
   try {

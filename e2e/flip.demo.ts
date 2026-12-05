@@ -45,8 +45,46 @@ test("the page really is in two layers while it turns, and in one when it has", 
   await page.getByTestId("next").click();
   await expect(page.locator("#stage [data-koyomi=sheet]")).toHaveCount(1);
   await expect(page.locator("#stage [data-koyomi=base]")).toHaveCount(1);
+  await expect(page.locator("#stage").getByRole("img")).toHaveCount(1);
+  await expect(page.locator("#stage").getByRole("img")).toHaveAccessibleName("Friday Jan 1 2027");
   await expect(page.locator("#stage")).toHaveAttribute("data-shown", "2027-01-01");
   await expect(page.locator("#stage [data-koyomi]")).toHaveCount(0);
+  await page.getByTestId("prev").click();
+  await expect(page.locator("#stage [data-koyomi=base]")).toHaveAttribute("aria-hidden", "true");
+  await expect(page.locator("#stage").getByRole("img")).toHaveAccessibleName("Thursday Dec 31 2026");
+  await expect(page.locator("#stage [data-koyomi]")).toHaveCount(0);
+});
+
+test("a failed turn leaves the current drawing and styles intact", async ({ page }) => {
+  await page.goto("/");
+  const result = await page.evaluate(async () => {
+    const path = "/animate.js";
+    const { flipCalendar } = (await import(path)) as typeof import("../src/animate.ts");
+    const host = document.createElement("div");
+    host.style.cssText = "position: static; perspective: 100px";
+    host.innerHTML = "<b>Current sheet</b>";
+    document.body.append(host);
+    const original = host.firstChild;
+    const style = host.style.cssText;
+    const from = { year: 2026, month: 11, day: 2 };
+    const to = { ...from, day: 3 };
+    const render = ({ day }: typeof from) => `<b>${day}</b>`;
+    const rejected: string[] = [];
+    for (const opts of [
+      { duration: -1, render },
+      { render: () => { throw new Error("Render failed"); } },
+    ]) {
+      try {
+        await flipCalendar(host, { ...opts, from, to, animation: "flip-down", motion: "always" });
+      } catch (error) {
+        rejected.push((error as Error).name);
+      }
+      if (host.firstChild !== original || host.style.cssText !== style) return { rejected, intact: false };
+    }
+    await flipCalendar(host, { render, from, to, motion: "never" });
+    return { rejected, intact: host.innerHTML === "<b>3</b>" };
+  });
+  expect(result).toEqual({ rejected: ["TypeError", "Error"], intact: true });
 });
 
 test("two quick taps still end on the right day", async ({ page }) => {
