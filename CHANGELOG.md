@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Changed
+
+- The API reference generator runs and is type-checked as TypeScript.
+
 ## [0.4.1] - 2026-12-06
 
 ### Fixed
