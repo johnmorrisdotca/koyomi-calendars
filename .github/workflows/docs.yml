@@ -4,9 +4,9 @@ name: Docs
 on:
   push:
     branches: [main]
-    paths: ['README.md', 'docs/**', 'src/**', 'scripts/docs.mjs', 'scripts/check-readme-examples.ts', 'package.json', 'pnpm-lock.yaml', 'CHANGELOG.md', '.github/workflows/docs.yml']
+    paths: ['README.md', 'docs/**', 'src/**', 'scripts/docs.ts', 'scripts/check-readme-examples.ts', 'package.json', 'pnpm-lock.yaml', 'CHANGELOG.md', '.github/workflows/docs.yml']
   pull_request:
-    paths: ['README.md', 'docs/**', 'src/**', 'scripts/docs.mjs', 'scripts/check-readme-examples.ts', 'package.json', 'pnpm-lock.yaml', 'CHANGELOG.md', '.github/workflows/docs.yml']
+    paths: ['README.md', 'docs/**', 'src/**', 'scripts/docs.ts', 'scripts/check-readme-examples.ts', 'package.json', 'pnpm-lock.yaml', 'CHANGELOG.md', '.github/workflows/docs.yml']
   workflow_dispatch:
 permissions:
   contents: read

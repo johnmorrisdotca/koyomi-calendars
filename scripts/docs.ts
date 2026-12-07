@@ -1,8 +1,8 @@
-// The documentation's two jobs, in `pnpm docs:api` and `pnpm docs:check` (the same file in every package of the family that has no generated site):
+// The API reference's two jobs, in `pnpm docs:api` and `pnpm docs:api:check`:
 //
-//   node scripts/docs.mjs api     write docs/API.md: every export of every entry point in package.json's `exports`, read from the built
+//   node scripts/docs.ts api      write docs/API.md: every export of every entry point in package.json's `exports`, read from the built
 //                                 declarations (dist/*.d.ts) with the TypeScript compiler: its kind, its declaration, and the summary of its doc comment.
-//   node scripts/docs.mjs check   write nothing and fail on anything that makes the documentation wrong or incomplete (after `pnpm build`):
+//   node scripts/docs.ts check    write nothing and fail on anything that makes the documentation wrong or incomplete (after `pnpm build`):
 //                                   - docs/API.md is not what `api` would write now (the code changed and the reference did not);
 //                                   - a guide in docs/guides/ has no front matter (title, section, description), or no Japanese twin in docs/guides/ja/ with the same
 //                                     file name, the same number of code blocks in the same languages, and Japanese text; or a Japanese page has none of its English one;
@@ -18,15 +18,22 @@ import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const read = (path) => readFileSync(join(root, path), 'utf8').replace(/\r\n/g, '\n');
-const pkg = JSON.parse(read('package.json'));
+const read = (path: string) => readFileSync(join(root, path), 'utf8').replace(/\r\n/g, '\n');
+const pkg = JSON.parse(read('package.json')) as {
+  name: string;
+  version: string;
+  exports?: Record<string, string | { types?: string }>;
+};
 const SECTIONS = ['tutorial', 'how-to', 'explanation', 'troubleshooting', 'upgrading'];
-const KIND = { [ts.SyntaxKind.FunctionDeclaration]: 'function', [ts.SyntaxKind.ClassDeclaration]: 'class', [ts.SyntaxKind.InterfaceDeclaration]: 'interface', [ts.SyntaxKind.TypeAliasDeclaration]: 'type', [ts.SyntaxKind.VariableDeclaration]: 'constant', [ts.SyntaxKind.EnumDeclaration]: 'enum' };
+const KIND: Partial<Record<ts.SyntaxKind, string>> = { [ts.SyntaxKind.FunctionDeclaration]: 'function', [ts.SyntaxKind.ClassDeclaration]: 'class', [ts.SyntaxKind.InterfaceDeclaration]: 'interface', [ts.SyntaxKind.TypeAliasDeclaration]: 'type', [ts.SyntaxKind.VariableDeclaration]: 'constant', [ts.SyntaxKind.EnumDeclaration]: 'enum' };
 
 /** The entry points that are code: [{ key, importPath, types }]. */
 function entries() {
   return Object.entries(pkg.exports ?? {})
-    .filter(([key, value]) => !key.includes('*') && typeof value === 'object' && typeof value.types === 'string')
+    .filter((entry): entry is [string, { types: string }] => {
+      const [key, value] = entry;
+      return !key.includes('*') && typeof value === 'object' && typeof value.types === 'string';
+    })
     .map(([key, value]) => ({ key, importPath: key === '.' ? pkg.name : `${pkg.name}/${key.slice(2)}`, types: resolve(root, value.types) }));
 }
 
@@ -69,18 +76,18 @@ export function apiText() {
   return `${out.join('\n').replace(/\n{3,}/g, '\n\n').trimEnd()}\n`;
 }
 
-const slug = (text) => text.toLowerCase().trim().replace(/<[^>]*>/g, '').replace(/[`*_]/g, '').replace(/[^\p{L}\p{N}\s_-]/gu, '').replace(/\s+/g, '-');
-const fences = (text) => [...text.matchAll(/^```(\S*)[^\n]*\n[\s\S]*?\n```$/gm)].map((match) => match[1]);
-const headings = (text) => new Set([...text.replace(/^```[\s\S]*?^```/gm, '').matchAll(/^#{1,6} (.+)$/gm)].map((match) => slug(match[1])));
-const frontMatter = (text) => {
+const slug = (text: string) => text.toLowerCase().trim().replace(/<[^>]*>/g, '').replace(/[`*_]/g, '').replace(/[^\p{L}\p{N}\s_-]/gu, '').replace(/\s+/g, '-');
+const fences = (text: string) => [...text.matchAll(/^```(\S*)[^\n]*\n[\s\S]*?\n```$/gm)].map((match) => match[1]);
+const headings = (text: string) => new Set([...text.replace(/^```[\s\S]*?^```/gm, '').matchAll(/^#{1,6} (.+)$/gm)].map((match) => slug(match[1])));
+const frontMatter = (text: string) => {
   const match = /^---\n([\s\S]*?)\n---\n/.exec(text);
   if (!match) return null;
   return Object.fromEntries(match[1].split('\n').map((line) => [line.slice(0, line.indexOf(':')).trim(), line.slice(line.indexOf(':') + 1).trim()]));
 };
 
 function check() {
-  const problems = [];
-  const bad = (message) => problems.push(message);
+  const problems: string[] = [];
+  const bad = (message: string) => problems.push(message);
   const api = existsSync(join(root, 'docs/API.md')) ? read('docs/API.md') : '';
   if (api !== apiText()) bad('docs/API.md is not what `pnpm docs:api` writes now: run it and commit the file');
   const readme = read('README.md');
@@ -132,4 +139,4 @@ else if (command === 'check') {
   const problems = check();
   if (problems.length) { console.error(problems.map((problem) => `FAIL ${problem}`).join('\n')); console.error(`${problems.length} problem${problems.length === 1 ? '' : 's'} in the documentation`); process.exit(1); }
   console.log('the documentation holds: the reference is current, every guide has its Japanese twin, every link and picture is there, every export is named');
-} else if (command) { console.error('usage: node scripts/docs.mjs api|check'); process.exit(2); }
+} else if (command) { console.error('usage: node scripts/docs.ts api|check'); process.exit(2); }
