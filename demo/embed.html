@@ -3,18 +3,20 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Koyomi Calendars embed</title>
+    <!--frame:head-->
     <meta name="robots" content="noindex" />
     <style>
       :root { color-scheme: light dark; }
       html, body { margin: 0; height: 100%; background: transparent; }
-      body { display: flex; align-items: center; justify-content: center; overflow: hidden; }
-      #frame { display: flex; align-items: center; justify-content: center; width: 100vw; height: 100vh; }
+      body { display: flex; flex-direction: column; align-items: center; overflow: hidden; }
+      #frame { display: flex; align-items: center; justify-content: center; flex: 1; min-height: 0; width: 100%; }
       #frame svg { display: block; width: 100%; height: 100%; }
+      kazoku-page-credits { max-width: 100%; text-align: center; }
     </style>
   </head>
   <body>
     <div id="frame" data-testid="frame"></div>
+    <!--frame:credits-->
     <script type="module" src="embed.js"></script>
   </body>
 </html>

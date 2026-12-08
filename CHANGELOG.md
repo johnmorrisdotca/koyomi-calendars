@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Changed
+
+- The demo and builder use the shared page header and credits, and the embed uses a compact credits link. The shared styles and documentation tools come from kazoku-ui 1.3.
+
 ## [0.4.1] - 2026-12-06
 
 ### Fixed

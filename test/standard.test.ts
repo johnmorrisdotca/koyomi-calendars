@@ -1,13 +1,15 @@
 // The family's must-have list for a package (spx-stats docs/package-work.md, "The must-have list"; kazoku-ui docs/package-standard.md), as a check that fails when an item is missing.
-// scripts/check-standard.mjs is kazoku-ui's templates/check-standard.mjs (kazoku-ui v0.15.1), copied unchanged and held to one recorded hash.
+// scripts/check-standard.mjs is kazoku-ui's templates/check-standard.mjs, copied unchanged and held to one recorded hash.
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
+import { pageProblems } from "@johnmorrisdotca/kazoku-ui/page-frame";
+import { renderBuilder, renderDemo, renderEmbed } from "../scripts/page.ts";
 
 const standard = (await import(new URL("../scripts/check-standard.mjs", import.meta.url).href)) as { STANDARD_VERSION: string; standardProblems(root: string): string[] };
 
-const RECORDED = { version: "2026-11-03", sha256: "f9197b71745fc6598e8bfb70c7265814b910a775fdf96c5b1b7ab2129772859f" };
+const RECORDED = { version: "2026-12-09", sha256: "77ac81c32432494aec041f817c4c67c7231d807c1106f4f64b5b240e2ba4ee1e" };
 
 test("the check is kazoku-ui's, byte for byte", () => {
   assert.equal(standard.STANDARD_VERSION, RECORDED.version);
@@ -16,4 +18,17 @@ test("the check is kazoku-ui's, byte for byte", () => {
 
 test("this package has every item of the family's must-have list", () => {
   assert.deepEqual(standard.standardProblems("."), []);
+});
+
+test("every rendered demo page has its frame and the embed has the compact credits", () => {
+  for (const [lang, root] of [["en", ""], ["ja", "../"]] as const) {
+    for (const page of [renderDemo(lang, ""), renderBuilder(lang)]) {
+      assert.deepEqual(pageProblems(page), []);
+      assert.match(page, /<kazoku-page-header [^>]*home="index\.html"/);
+      assert.ok(page.includes(`src="${root}kazoku-parts.js"`));
+    }
+  }
+  const embed = renderEmbed();
+  assert.deepEqual(pageProblems(embed, { embed: true }), []);
+  assert.doesNotMatch(embed, /<kazoku-page-header\b/);
 });

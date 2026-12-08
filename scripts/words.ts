@@ -2,6 +2,12 @@
 // The build puts each language's words into its own page; the demo's script reads the same table for what it writes while it runs.
 
 export type Lang = "en" | "ja";
+export const PACKAGE_NAME = "Koyomi Calendars 暦";
+
+export const EMBED_TEXTS = {
+  en: { name: PACKAGE_NAME, what: "Embedded calendar", description: "Display a daily icon or a full month in an iframe." },
+  ja: { name: PACKAGE_NAME, what: "埋め込み用カレンダー", description: "日付アイコンや月間カレンダーをiframeで表示します。" },
+};
 
 export const WORDS = {
   en: {
@@ -12,6 +18,7 @@ export const WORDS = {
     docs: "Docs",
     demoLink: "Demo",
     title: "Koyomi Calendars 暦: calendar icons, month pages and page turning",
+    demoFrameWhat: "calendar icons, month pages and page turning",
     description: "Calendar-page icons as SVG in 18 original designs, light and dark, whole-month pages, and a page-turning animation. No dependency.",
     heading: "Pick a design, then turn the page",
     intro: "Choose a date, a design, a housing, rings and a turn. Everything you set stays in the address. The Day before and Day after buttons turn the page to the day before or after.",
@@ -50,7 +57,7 @@ export const WORDS = {
     sizeGzip: "Gzip",
     docsHeading: "Read more",
     builderLink: "Builder",
-    builderTitle: "Koyomi Calendars 暦: build an icon or a month and copy the code",
+    builderFrameWhat: "build an icon or a month and copy the code",
     builderDescription: "Choose a design, a frame, rings, a turn or a month page, see it, and copy the code for your page, in English or Japanese.",
     builderHeading: "Build it, then copy the code",
     builderIntro: "Choose what to build, then set it. Everything you set stays in the address, so a link opens the same setup.",
@@ -65,7 +72,7 @@ export const WORDS = {
     fmtModule: "A page",
     fmtAlone: "One design alone",
     fmtFile: "A file on a server",
-    credit: "Koyomi Calendars 暦 by John Morris (MIT). Every drawing is our own: no logo, no image, no font file.",
+    credit: "Koyomi Calendars 暦 (MIT). Every drawing is our own: no logo, no image, no font file.",
     frameNoNotes: "The embed page does not draw the notes. Use a copy of the code above for a month page with notes.",
     langEn: "English",
     langJa: "Japanese",
@@ -79,6 +86,7 @@ export const WORDS = {
     docs: "ドキュメント",
     demoLink: "デモ",
     title: "Koyomi Calendars 暦：カレンダーアイコン、月間カレンダー、ページめくり",
+    demoFrameWhat: "カレンダーアイコン、月間カレンダー、ページめくり",
     description: "18種類のオリジナルデザインのカレンダーアイコン（ライト・ダーク対応）、月間カレンダー、ページめくりアニメーション。依存パッケージはありません。",
     heading: "デザインを選んで、ページをめくる",
     intro: "日付、デザイン、枠、リング、傾きを選べます。選んだ内容はURLに残ります。「前の日」「次の日」のボタンで、ページをめくって前後の日に移ります。",
@@ -117,7 +125,7 @@ export const WORDS = {
     sizeGzip: "gzip",
     docsHeading: "くわしく読む",
     builderLink: "ビルダー",
-    builderTitle: "Koyomi Calendars 暦：アイコンや月間カレンダーを作ってコードをコピー",
+    builderFrameWhat: "アイコンや月間カレンダーを作ってコードをコピー",
     builderDescription: "デザイン、枠、リング、傾き、月間カレンダーを選び、英語か日本語の表示を確かめて、ページに入れるコードをコピーできます。",
     builderHeading: "作って、コードをコピー",
     builderIntro: "作るものを選び、設定します。設定した内容はURLに残るので、リンクを開くと同じ設定になります。",
@@ -132,7 +140,7 @@ export const WORDS = {
     fmtModule: "ページ",
     fmtAlone: "デザイン1つだけ",
     fmtFile: "サーバー上のファイル",
-    credit: "Koyomi Calendars 暦、作者 John Morris (MIT)。絵はすべてオリジナルで、ロゴ・画像・フォントファイルは使っていません。",
+    credit: "Koyomi Calendars 暦（MIT）。絵はすべてオリジナルで、ロゴ・画像・フォントファイルは使っていません。",
     frameNoNotes: "埋め込みページにはメモが出ません。メモ入りの月間カレンダーは、ほかのタブのコードを使ってください。",
     langEn: "英語",
     langJa: "日本語",

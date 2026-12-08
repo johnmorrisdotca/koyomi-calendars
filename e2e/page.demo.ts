@@ -6,11 +6,13 @@ test("the English page is English and the Japanese page is Japanese, and the pic
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await expect(page.getByRole("heading", { name: "Pick a design, then turn the page" })).toBeVisible();
   expect(await page.locator("main").innerText()).not.toMatch(/デザインを選んで/);
+  await page.locator('header kazoku-menu [part="opener"]').click();
   await page.locator('kazoku-language-picker [data-v="ja"]').click();
   await expect(page).toHaveURL(/\/ja\/index\.html\?date=2026-07-17/);
   await expect(page.locator("html")).toHaveAttribute("lang", "ja");
   await expect(page.getByRole("heading", { name: "デザインを選んで、ページをめくる" })).toBeVisible();
   expect(await page.locator("#heading, #gallery-heading, #month-heading").allInnerTexts()).not.toContain("Pick a design, then turn the page");
+  await page.locator('header kazoku-menu [part="opener"]').click();
   await page.locator('kazoku-language-picker [data-v="en"]').click();
   await expect(page).toHaveURL(/127\.0\.0\.1:\d+\/index\.html\?date=2026-07-17$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
@@ -19,6 +21,7 @@ test("the English page is English and the Japanese page is Japanese, and the pic
 test("the theme switch changes the icon's colours with the page", async ({ page }) => {
   await page.goto("/?date=2026-07-17&theme=pins");
   const light = await page.locator("#stage svg").innerHTML();
+  await page.locator('header kazoku-menu [part="opener"]').click();
   await page.locator('kazoku-theme-switch [data-v="dark"]').click();
   await expect.poll(async () => page.locator("#stage svg").innerHTML()).not.toBe(light);
 });
