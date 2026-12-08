@@ -7,6 +7,9 @@
 //   &locale=ja &japanese=1             the words in a language, and the Japanese holidays, old date and six-day cycle on the designs that have side columns (sun, roll)
 //   &month=1                           a whole month instead of a day: &design=poster|board|wall|desk and &week=monday
 // It draws once, and nothing else on the page moves.
+import "@johnmorrisdotca/kazoku-ui/page-frame/define";
+import { applyPageMeta } from "@johnmorrisdotca/kazoku-ui/page-frame";
+import { EMBED_TEXTS } from "../scripts/words.ts";
 import { calendarIcon, calendarPresetOf, calendarThemeOf, CALENDAR_HOUSINGS, type CalendarIconOptions } from "../src/index.ts";
 import { monthCalendar, MONTH_DESIGNS, type MonthDesign } from "../src/month.ts";
 
@@ -20,6 +23,10 @@ const month = given ? Number(given[2]) : today.getMonth() + 1;
 const day = given ? Number(given[3]) : today.getDate();
 const scheme = query.get("scheme") === "dark" ? "dark" : "light";
 const locale = query.get("locale") ?? undefined;
+if (/^ja(?:-|$)/i.test(locale ?? "")) {
+  document.documentElement.lang = "ja";
+  applyPageMeta(document, EMBED_TEXTS, "ja");
+}
 const size = 480;
 
 try {

@@ -52,5 +52,5 @@ Calendar things as SVG: today the calendar-page icons (18 designs), the whole-mo
 
 - The first 17 designs came from meigen-sports 0.19.2 and are held byte-identical by `test/identical.test.ts`. Do not change their output without changing the golden file on purpose and saying so in the changelog.
 - A design is its own file under `src/themes/` and imports only the shared kit (`kit.ts`, `tear.ts` for tear-off pages). `scripts/check-bytes.ts` holds the size of each import to a budget.
-- `scripts/family-template.mjs` is the family's shared file with one addition: this package's row in the list. That addition is for the family sweep to adopt; until then the hash in `test/family.test.ts` is of this copy.
+- The demo and docs use the shared family files from kazoku-ui. `test/family.test.ts` checks this package's family entry and the generated README block.
 - No holiday data of any country other than what `src/japanese.ts` computes. A month page takes its notes from the caller.
