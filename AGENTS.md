@@ -41,7 +41,7 @@ This repo is one of the family of John Morris's npm packages. The rules every pa
 | Repo | `johnmorrisdotca/koyomi-calendars` |
 | Board | `modules` |
 | Title prefix and `--area` | `koyomi-calendars` |
-| Ports | 8000 to 8099: 8000 the demo and dev, 8001 the tests, 8002 the picture script, 8003 and up anything else |
+| Ports | 8000 to 8024: 8000 the demo and dev, 8001 the tests, 8002 the picture script, 8003 and up anything else |
 | Checks before a push | `pnpm check`, `pnpm test:readme`, `pnpm test:demo` |
 | Release | `release.yml` → `reusable-release.yml`; trusted publisher entry: `release.yml` |
 | Hand-off project | `koyomi-calendars` |

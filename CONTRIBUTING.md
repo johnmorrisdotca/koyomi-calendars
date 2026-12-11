@@ -13,7 +13,7 @@ Thank you for helping. Bug reports and ideas go in the [issues](https://github.c
 - **Docs pages are single-language.** One page per language: `<name>.md` is English and `<name>.ja.md` Japanese, each linking to the other in its first lines. `test/docs-language.test.ts` holds it. Whatever Japanese you write, have it read by someone who reads Japanese, and give the English beside it in your report.
 - **A README or docs example is run.** `pnpm test:readme` runs every `js` block of the README and the docs against the built package, and checks that the README names every export.
 - **Needs Node 22 or later** to use the package and **22.18 or later** to work on it: the tests, the scripts and the demo's server run TypeScript directly.
-- **Ports.** This package owns local ports 8000 to 8099 and nothing outside them: the demo's server is on 8000 (`scripts/dev.ts`), the tests' on 8001 (`playwright.config.ts`; `TEST_PORT` names another), the picture script on 8002, and any other server or worktree takes 8003 and up. Check with `lsof -iTCP:<port> -sTCP:LISTEN` first, and stop a server by its process id, never by name.
+- **Ports.** This package owns local ports 8000 to 8024 and nothing outside them: the demo's server is on 8000 (`scripts/dev.ts`), the tests' on 8001 (`playwright.config.ts`; `TEST_PORT` names another), the picture script on 8002, and any other server or worktree takes 8003 and up. Check with `lsof -iTCP:<port> -sTCP:LISTEN` first, and stop a server by its process id, never by name.
 
 ## Commands
 
