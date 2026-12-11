@@ -59,7 +59,7 @@ const render = ({ day }: FlipDate) => `<svg aria-label="${day}"></svg>`;
 afterEach(() => vi.unstubAllGlobals());
 
 function animationHost() {
-  const animations: { finish: () => void; cancel: () => void }[] = [];
+  const finishAnimations: (() => void)[] = [];
   const animate = vi.fn((_frames: Keyframe[], _options: KeyframeAnimationOptions) => {
     let finish!: () => void;
     let cancel!: () => void;
@@ -67,7 +67,7 @@ function animationHost() {
       finish = resolve;
       cancel = () => reject(new Error("Cancelled"));
     });
-    animations.push({ finish, cancel });
+    finishAnimations.push(finish);
     return { finished, cancel };
   });
   const createElement = () => ({ dataset: {}, style: {}, innerHTML: "", setAttribute: vi.fn(), animate });
@@ -80,7 +80,7 @@ function animationHost() {
     replaceChildren: vi.fn<(base: Layer, sheet: Layer) => void>(),
   };
   vi.stubGlobal("getComputedStyle", () => ({ position: host.style.position || "static" }));
-  return { host, element: host as unknown as HTMLElement, animations, animate };
+  return { host, element: host as unknown as HTMLElement, finishAnimations, animate };
 }
 
 test("a same-day turn, reduced motion or missing Web Animations draws immediately", async () => {
@@ -101,7 +101,7 @@ test("a same-day turn, reduced motion or missing Web Animations draws immediatel
 });
 
 test("a turn exposes the destination while moving and restores the original positioning on finish", async () => {
-  const { host, element, animations, animate } = animationHost();
+  const { host, element, finishAnimations, animate } = animationHost();
   const turning = flipCalendar(element, { render, from: first, to: second, animation: "flip-down", duration: 240, motion: "always" });
   const [[base, sheet]] = host.replaceChildren.mock.calls;
   assert.equal(base.innerHTML, render(second));
@@ -113,14 +113,14 @@ test("a turn exposes the destination while moving and restores the original posi
   assert.equal(animate.mock.calls[0]?.[1].duration, 240);
   assert.equal(animate.mock.calls[0]?.[1].direction, "normal");
 
-  animations[0].finish();
+  finishAnimations[0]();
   assert.equal(await turning, second);
   assert.equal(host.innerHTML, render(second));
   assert.deepEqual(host.style, { position: "", perspective: "120px" });
 });
 
 test("a backward turn cancels a pending forward turn without overwriting the new destination", async () => {
-  const { host, element, animations, animate } = animationHost();
+  const { host, element, finishAnimations, animate } = animationHost();
   host.style.position = "absolute";
   const forward = flipCalendar(element, { render, from: first, to: second });
   const back = flipCalendar(element, { render, from: second, to: first });
@@ -133,7 +133,7 @@ test("a backward turn cancels a pending forward turn without overwriting the new
   assert.equal(await forward, second);
   assert.equal(host.innerHTML, render(second));
 
-  animations[1].finish();
+  finishAnimations[1]();
   assert.equal(await back, first);
   assert.equal(host.innerHTML, render(first));
   assert.deepEqual(host.style, { position: "absolute", perspective: "120px" });

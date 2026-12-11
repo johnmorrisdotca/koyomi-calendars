@@ -401,7 +401,7 @@ Every guide has a Japanese page of the same name in [docs/guides/ja](https://git
 
 ## Development
 
-Needs Node 22.18 or later to work on it: the tests, the scripts and the demo's server run TypeScript directly.
+Needs Node 22.18 or later to work on it: the scripts and the demo's server run TypeScript directly.
 
 ```sh
 pnpm check          # Biome, strict types, build, Vitest coverage, package and byte budgets

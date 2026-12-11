@@ -54,4 +54,6 @@ Every step is a pure function of the options. The library never reads the clock,
 
 ## Tests
 
-`pnpm test` runs the unit tests (the golden comparison, every design's layout, the Japanese calendar, the month grid, the docs' language); `pnpm test:demo` builds the demo and plays it in Chromium and WebKit; `pnpm test:readme` runs every example in the README and the guides; `pnpm check` also lints, type-checks, builds, checks the packed package and the byte budgets.
+`pnpm test` runs the unit tests with Vitest. These cover the golden comparison, each design’s layout, the Japanese calendar, the month grid and the docs’ language. `pnpm test:coverage` enforces the coverage floors in `vitest.config.ts`. The floors may only rise.
+
+`pnpm test:demo` runs Playwright in Chromium and WebKit, with screenshot comparisons and axe accessibility checks. `pnpm test:readme` runs the README and guide examples. `pnpm check` runs Biome, strict TypeScript, the build, Vitest with coverage, the packed-package check and the byte budgets.

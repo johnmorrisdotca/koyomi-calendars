@@ -11,7 +11,8 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: true,
   reporter: "list",
-  use: { baseURL: `http://127.0.0.1:${port}`, reducedMotion: "reduce", locale: "en-US" },
+  snapshotPathTemplate: "{testDir}/screenshots/{arg}{ext}",
+  use: { baseURL: `http://127.0.0.1:${port}`, reducedMotion: "reduce", colorScheme: "light", locale: "en-US" },
   webServer: { command: "node scripts/dev.ts", env: { PORT: String(port) }, url: `http://127.0.0.1:${port}/`, reuseExistingServer: false },
   projects: [
     { name: "chromium-phone", use: { ...devices["Desktop Chrome"], ...phone } },

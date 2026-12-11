@@ -54,4 +54,6 @@ Koyomi Calendarsは、実行時の依存のない、ESモジュールにコン�
 
 ## テスト
 
-`pnpm test`は単体テストを実行します（ゴールデンとの比較、各デザインのレイアウト、日本の暦、月の日付の表、ドキュメントの言語）。`pnpm test:demo`はデモをビルドしてChromiumとWebKitで動かし、`pnpm test:readme`はREADMEとガイドのすべての例を実行し、`pnpm check`はさらに、lint、型チェック、ビルド、パッケージ内容のチェック、バイトの予算の確認も行います。
+`pnpm test`はVitestで単体テストを実行します。保存した基準データとの比較、各デザインのレイアウト、日本の暦、月の日付の表、ドキュメントの言語を確認します。`pnpm test:coverage`は`vitest.config.ts`に定めたカバレッジの下限を検証します。下限は引き上げることだけができます。
+
+`pnpm test:demo`はPlaywrightでChromiumとWebKitを動かし、スクリーンショットの比較とaxeによるアクセシビリティ検査を行います。`pnpm test:readme`はREADMEとガイドの例を実行します。`pnpm check`はBiomeによる静的解析、TypeScriptの厳格な型チェック、ビルド、Vitestによるカバレッジ検証、梱包したパッケージとバイト数の上限の確認を行います。

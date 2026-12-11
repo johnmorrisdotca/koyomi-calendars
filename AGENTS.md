@@ -46,6 +46,13 @@ This repo is one of the family of John Morris's npm packages. The rules every pa
 | Release | `release.yml` → `reusable-release.yml`; trusted publisher entry: `release.yml` |
 | Hand-off project | `koyomi-calendars` |
 
+## Tooling
+
+- `pnpm lint` uses the shared Biome rules. `pnpm typecheck` runs strict TypeScript.
+- `pnpm test` runs Vitest. `pnpm test:coverage` enforces the coverage floors in `vitest.config.ts`. Those floors may only rise.
+- `pnpm check` includes lint, types, the build, Vitest coverage, the packed package and byte budgets.
+- `pnpm test:demo` runs Playwright with screenshot comparisons and axe scans. Use `TEST_PORT` for a different port in the assigned block.
+
 ## This repo
 
 Calendar things as SVG: today the calendar-page icons (18 designs), the whole-month pages and the page turning; more calendar things will be added here, each its own import so the small icon stays small.
