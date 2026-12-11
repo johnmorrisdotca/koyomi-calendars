@@ -1,5 +1,5 @@
 // The demo's own tests: a real browser, real taps. `pnpm test:demo` builds the demo and runs them.
-// The server is scripts/dev.ts on port 8001: this package's block of ports is 8000 to 8099, and tests use 8001.
+// The server is scripts/dev.ts on port 8001: this package's block of ports is 8000 to 8024, and tests use 8001.
 import { defineConfig, devices } from "@playwright/test";
 
 const port = Number(process.env.TEST_PORT ?? 8001);
