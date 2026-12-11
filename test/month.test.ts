@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import test from "node:test";
+import { test } from "vitest";
 import { daysInMonth, MONTH_DESIGNS, monthCalendar, monthGrid } from "../src/month.ts";
 import type { WeekStart } from "../src/month.ts";
 

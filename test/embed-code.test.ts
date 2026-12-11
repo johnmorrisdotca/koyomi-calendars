@@ -1,6 +1,6 @@
 // The code the demo's panels write for each way a page is made: every one makes the same drawing as the call it shows, and no way is missing a piece.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { calendarIcon } from "../src/index.ts";
 import { monthCalendar } from "../src/month.ts";
 import { embedCode, fileCode, frameCode, iconDraw, iconQuery, monthDraw, monthQuery } from "../demo/embed-code.ts";

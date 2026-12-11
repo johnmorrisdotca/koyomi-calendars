@@ -1,7 +1,7 @@
 // The package's entry in the shared family list and the README block built from it.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { test } from "node:test";
+import { test } from "vitest";
 import { familyBlockOf, familyReadmeBlock } from "@johnmorrisdotca/kazoku-ui/family-readme";
 import { FAMILY, FAMILY_NOT_ON_NPM, FAMILY_PITCH } from "@johnmorrisdotca/kazoku-ui/family-template";
 

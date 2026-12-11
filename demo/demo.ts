@@ -81,7 +81,9 @@ presetHost.replaceChildren(...Object.keys(CALENDAR_PRESETS).map((name) => {
 }));
 
 function pressed(): void {
-  const mark = (id: string, value: string) => $(id).querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.value === value)));
+  const mark = (id: string, value: string) => $(id).querySelectorAll("button").forEach((b) => {
+    b.setAttribute("aria-pressed", String(b.dataset.value === value));
+  });
   mark("seg-flip", flip());
   mark("seg-housing", address.get("housing") ?? "square");
   mark("seg-rings", address.get("rings") ?? "0");

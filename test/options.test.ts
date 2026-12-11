@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import test from "node:test";
+import { test } from "vitest";
 import { CALENDAR_PRESETS, CALENDAR_THEMES, calendarIcon, calendarPresetOf } from "../src/index.ts";
 import type { CalendarTheme } from "../src/index.ts";
 

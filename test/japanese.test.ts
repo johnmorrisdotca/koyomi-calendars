@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import test from "node:test";
+import { test } from "vitest";
 import { japaneseHoliday, japaneseHolidaysOf, oldCalendarDate, rokuyoOf, ROKUYO } from "../src/japanese.ts";
 
 const names = (year: number): string[] => [...(japaneseHolidaysOf(year) ?? [])].map(([date, name]) => `${date.slice(5)} ${name.ja}`).sort();

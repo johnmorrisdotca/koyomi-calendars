@@ -3,8 +3,8 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
-import test from "node:test";
-import { calendarIcon, calendarLayout, calendarMoon, calendarThemeOf, calendarWeekend } from "../src/index.ts";
+import { test } from "vitest";
+import { CALENDAR_THEMES, calendarIcon, calendarLayout, calendarMoon, calendarThemeOf, calendarWeekend } from "../src/index.ts";
 import { calendarIcon as alone } from "../src/themes/pins.ts";
 import { BAD, cases, SEVENTEEN, WORDS } from "./cases.ts";
 
@@ -62,4 +62,10 @@ test("layouts, the moon and the weekend are the same", () => {
     assert.equal(calendarMoon(y, m, d), phase, key);
     assert.equal(JSON.stringify(calendarWeekend(y, m, d)), golden.weekends[key], key);
   }
+});
+
+test.each(CALENDAR_THEMES)("%s draws the same SVG through its own entry point", async (theme) => {
+  const { calendarIcon: standalone } = (await import(`../src/themes/${theme}.ts`)) as typeof import("../src/themes/pins.ts");
+  const options = { year: 2024, month: 2, day: 29, locale: "ja", scheme: "dark", preset: "disc-ringed", japanese: true } as const;
+  assert.equal(standalone(options), calendarIcon({ ...options, theme }));
 });

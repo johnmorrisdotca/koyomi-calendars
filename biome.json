@@ -1,0 +1,40 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
+  "extends": ["@johnmorrisdotca/kazoku-ui/biome.json"],
+  "html": { "experimentalFullSupportEnabled": true },
+  "linter": {
+    "domains": { "react": "recommended" },
+    "rules": {
+      "performance": { "noDelete": "error" },
+      "style": { "noNonNullAssertion": "off" },
+      "suspicious": { "noFocusedTests": "off" }
+    }
+  },
+  "overrides": [
+    {
+      "includes": ["test/**", "e2e/**"],
+      "linter": {
+        "rules": {
+          "performance": { "useDomNodeTextContent": "off" },
+          "suspicious": { "noFocusedTests": "error" }
+        }
+      }
+    },
+    {
+      "includes": ["demo/index.html", "demo/builder.html"],
+      "linter": {
+        "rules": {
+          "a11y": { "useValidLang": "off", "useSemanticElements": "off" }
+        }
+      }
+    },
+    {
+      "includes": ["examples/react/DayIcon.tsx"],
+      "linter": {
+        "rules": {
+          "security": { "noDangerouslySetInnerHtml": "off" }
+        }
+      }
+    }
+  ]
+}

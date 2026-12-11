@@ -349,7 +349,9 @@ function mini(g: MonthGrid, w: Words, c: Colours, x: number, y: number, width: n
   const size = cw * 0.4;
   let out = tx(x, y + size * 0.8, w.monthShort, size * 1.3, c.accent, 800, { anchor: "start", spacing: 1 });
   const monday = g.weekStart === "monday";
-  w.narrow.forEach((name, i) => (out += tx(x + cw * (i + 0.5), y + size * 3.1, name, size * 0.9, c.muted, 700)));
+  w.narrow.forEach((name, i) => {
+    out += tx(x + cw * (i + 0.5), y + size * 3.1, name, size * 0.9, c.muted, 700);
+  });
   g.weeks.forEach((week, r) => {
     week.forEach((d, i) => {
       if (d.inMonth) out += tx(x + cw * (i + 0.5), y + size * 4.9 + r * size * 1.8, String(d.day), size, inkOf(c, (i + (monday ? 1 : 0)) % 7, tint), 500);

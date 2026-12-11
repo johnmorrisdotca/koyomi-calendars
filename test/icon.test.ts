@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { CALENDAR_THEME_ALIASES, CALENDAR_THEME_LABELS, CALENDAR_THEMES, CALENDAR_YEAR_MIN, calendarIcon, calendarLayout, calendarMoon, calendarThemeOf, calendarWeekend } from "../src/index.ts";
 
 test("leap-day weekday labels use the given year below 100", () => {
@@ -99,7 +99,7 @@ test("every theme draws every one of the 366 dates, in English and Japanese, lig
       }
     }
   }
-});
+}, 60_000);
 
 test("the label names the date in the page's language and a year only when given", () => {
   const en = calendarIcon({ theme: "pins", month: 3, day: 20, year: 2026, locale: "en" });
