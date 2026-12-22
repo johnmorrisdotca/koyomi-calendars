@@ -1,5 +1,10 @@
 // The names of the themes: a list of words, no drawing. Importing this pulls in none of the drawings.
 
+import { CALENDAR_THEME_TAGS, TAGS } from "./theme-tags.ts";
+
+export { CALENDAR_THEME_TAGS, TAGS } from "./theme-tags.ts";
+export type { CalendarThemeTag } from "./theme-tags.ts";
+
 /**
  * The 18 designs, by name.
  *
@@ -114,4 +119,55 @@ export function calendarThemeOf(name: string | null | undefined): CalendarTheme 
   if (!id) return null;
   if ((CALENDAR_THEMES as readonly string[]).includes(id)) return id as CalendarTheme;
   return Object.hasOwn(CALENDAR_THEME_ALIASES, id) ? CALENDAR_THEME_ALIASES[id]! : null;
+}
+
+function normalizeSearch(text: string): string {
+  return text.normalize("NFKD").toLowerCase().replace(/(\p{Script=Latin})\p{M}+/gu, "$1")
+    .normalize("NFC").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+}
+
+function buildThemeSearch() {
+  const wordsByTag = new Map(TAGS.map(({ id, en, ja, fr, es, reading, search }) => [
+    id, [id, en, ja, fr, es, reading, ...Object.values(search).flat()],
+  ]));
+  return CALENDAR_THEMES.map((theme) => {
+    const tags = CALENDAR_THEME_TAGS[theme];
+    const aliases = Object.keys(CALENDAR_THEME_ALIASES).filter((alias) => CALENDAR_THEME_ALIASES[alias] === theme);
+    const names = [theme, ...Object.values(CALENDAR_THEME_LABELS[theme]), ...aliases].map(normalizeSearch);
+    const nameWords = names.flatMap((name) => name.split(" "));
+    const tagWords = tags.flatMap((id) => wordsByTag.get(id)!).flatMap((text) => normalizeSearch(text).split(" "));
+    return { theme, tags, names, nameWords, tagWords };
+  });
+}
+
+const themeSearch = /* @__PURE__ */ buildThemeSearch();
+
+/**
+ * Finds designs by id, older name, localized label or tag. Exact names come first.
+ * @param query - Words in English, Japanese, French or Spanish. An empty query lists all designs in gallery order.
+ * @param options - One tag id or a list of ids, matching any of the listed tags alongside the text query.
+ * @returns Matching theme ids, with gallery order used within each match rank.
+ * @example
+ * ```ts
+ * import { findCalendarThemes } from "@johnmorrisdotca/koyomi-calendars/names";
+ *
+ * console.log(findCalendarThemes("desk calendars").includes("desk"));
+ * console.log(findCalendarThemes("", { tag: "tear-off" }));
+ * ```
+ */
+export function findCalendarThemes(query = "", { tag }: { tag?: string | readonly string[] } = {}): CalendarTheme[] {
+  const text = normalizeSearch(query);
+  const terms = text ? text.split(" ") : [];
+  const filter = typeof tag === "string" ? [tag] : (tag ?? []);
+  const exact: CalendarTheme[] = [];
+  const named: CalendarTheme[] = [];
+  const tagged: CalendarTheme[] = [];
+  for (const { theme, tags, names, nameWords, tagWords } of themeSearch) {
+    if (filter.length > 0 && !filter.some((id) => tags.includes(id))) continue;
+    const matchesName = (term: string) => nameWords.some((word) => word.startsWith(term));
+    if (names.includes(text)) exact.push(theme);
+    else if (terms.every(matchesName)) named.push(theme);
+    else if (terms.every((term) => matchesName(term) || tagWords.some((word) => word.startsWith(term)))) tagged.push(theme);
+  }
+  return [...exact, ...named, ...tagged];
 }

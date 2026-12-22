@@ -8,6 +8,7 @@ import { utc } from "../src/date.ts";
 import { CALENDAR_PRESETS, CALENDAR_THEME_LABELS, CALENDAR_THEMES, calendarIcon, calendarPresetOf } from "../src/index.ts";
 import type { CalendarIconOptions, CalendarTheme } from "../src/index.ts";
 import { MONTH_DESIGN_LABELS, MONTH_DESIGNS, monthCalendar } from "../src/month.ts";
+import { findCalendarThemes } from "../src/names.ts";
 import { PRESET_NAMES, WORDS, type Lang } from "../scripts/words.ts";
 import { embedCode, frameAddress, frameCode, iconDraw, iconQuery, type IconChoice } from "./embed-code.ts";
 
@@ -137,11 +138,15 @@ dateField.addEventListener("change", () => {
   if (d) turnTo(d);
 });
 
-// ----- the gallery: every design, light and dark -----
+// ----- the gallery: designs in light and dark -----
+const gallerySearch = $<HTMLInputElement>("gallery-search");
+gallerySearch.addEventListener("input", drawGallery);
 function drawGallery(): void {
   const host = $("gallery");
   const active = theme();
-  host.replaceChildren(...CALENDAR_THEMES.map((t) => {
+  const themes = findCalendarThemes(gallerySearch.value);
+  $("gallery-status").textContent = themes.length === 0 ? say.galleryEmpty : "";
+  host.replaceChildren(...themes.map((t) => {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "tile";

@@ -55,6 +55,26 @@ test("the gallery has all 18 designs, light and dark, and a tap puts one on the 
   await expect(page.locator('#embed-panel [part="code"]')).toContainText("themes/roll");
 });
 
+test("the gallery searches tags in either page language", async ({ page }) => {
+  await page.goto("/?date=2026-07-17");
+  const search = page.getByLabel("Search designs");
+  const tiles = page.locator("#gallery .tile");
+  await search.fill("desk calendars");
+  await expect(tiles).toHaveCount(3);
+  await page.locator('#gallery .tile[data-theme="desk"]').click();
+  await expect(page).toHaveURL(/theme=desk/);
+  await search.fill("nonesuch-koyomi");
+  await expect(tiles).toHaveCount(0);
+  await expect(page.locator("#gallery-status")).toHaveText("No designs match your search.");
+  await search.clear();
+  await expect(tiles).toHaveCount(18);
+
+  await page.goto("/ja/?date=2026-07-17");
+  await page.getByLabel("デザインを探す").fill("卓上カレンダー");
+  await expect(tiles).toHaveCount(3);
+  await expect(page.locator('#gallery .tile[data-theme="desk"]')).toBeVisible();
+});
+
 test("the code to copy matches the choices, and Copy answers", async ({ page, context }, testInfo) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]).catch(() => undefined);
   await page.goto("/?date=2026-07-17&theme=squircle&housing=circle&turn=-8");
