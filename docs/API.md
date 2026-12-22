@@ -470,10 +470,10 @@ interface Rokuyo {
 
 ## `@johnmorrisdotca/koyomi-calendars/names`
 
-6 values and 1 type.
+9 values and 2 types.
 
 ```js
-import { CALENDAR_THEME_ALIASES, CALENDAR_THEME_LABELS, CALENDAR_THEMES, CALENDAR_YEAR_CLEAR, CALENDAR_YEAR_MIN, calendarThemeOf } from '@johnmorrisdotca/koyomi-calendars/names';
+import { CALENDAR_THEME_ALIASES, CALENDAR_THEME_LABELS, CALENDAR_THEME_TAGS, CALENDAR_THEMES, CALENDAR_YEAR_CLEAR, CALENDAR_YEAR_MIN, calendarThemeOf, findCalendarThemes, TAGS } from '@johnmorrisdotca/koyomi-calendars/names';
 ```
 
 ### CALENDAR_THEME_ALIASES
@@ -495,6 +495,14 @@ const CALENDAR_THEME_LABELS: Record<CalendarTheme, {
     fr: string;
     es: string;
 }>;
+```
+
+### CALENDAR_THEME_TAGS
+
+*constant*. Each design's tag ids, in alphabetical order, including parent ids.
+
+```ts
+const CALENDAR_THEME_TAGS: Readonly<Record<CalendarTheme, readonly string[]>>;
 ```
 
 ### CALENDAR_THEMES
@@ -529,12 +537,47 @@ const CALENDAR_YEAR_MIN = 0.07;
 function calendarThemeOf(name: string | null | undefined): CalendarTheme | null;
 ```
 
+### findCalendarThemes
+
+*function*. Finds designs by id, older name, localized label or tag. Exact names come first.
+
+```ts
+function findCalendarThemes(query?: string, options?: {
+    tag?: string | readonly string[];
+}): CalendarTheme[];
+```
+
+### TAGS
+
+*constant*. The calendar design tag vocabulary, with names, readings, parent ids and search words.
+
+```ts
+const TAGS: readonly CalendarThemeTag[];
+```
+
 ### CalendarTheme
 
 *type*. One of the names in `CALENDAR_THEMES`.
 
 ```ts
 type CalendarTheme = (typeof CALENDAR_THEMES)[number];
+```
+
+### CalendarThemeTag
+
+*interface*. A calendar design tag with four localized names, a hiragana reading and search words.
+
+```ts
+interface CalendarThemeTag {
+    readonly id: string;
+    readonly en: string;
+    readonly ja: string;
+    readonly fr: string;
+    readonly es: string;
+    readonly reading: string;
+    readonly parent?: string;
+    readonly search: Readonly<Record<"en" | "ja" | "fr" | "es", readonly string[]>>;
+}
 ```
 
 ## `@johnmorrisdotca/koyomi-calendars/month`

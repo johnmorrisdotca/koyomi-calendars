@@ -155,9 +155,10 @@ const themeSearch = /* @__PURE__ */ buildThemeSearch();
  * console.log(findCalendarThemes("", { tag: "tear-off" }));
  * ```
  */
-export function findCalendarThemes(query = "", { tag }: { tag?: string | readonly string[] } = {}): CalendarTheme[] {
+export function findCalendarThemes(query = "", options: { tag?: string | readonly string[] } = {}): CalendarTheme[] {
   const text = normalizeSearch(query);
   const terms = text ? text.split(" ") : [];
+  const { tag } = options;
   const filter = typeof tag === "string" ? [tag] : (tag ?? []);
   const exact: CalendarTheme[] = [];
   const named: CalendarTheme[] = [];

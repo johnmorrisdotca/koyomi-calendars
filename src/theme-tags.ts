@@ -98,7 +98,7 @@ function expandedThemeTags(): Record<CalendarTheme, readonly string[]> {
     }
     return [theme, [...expanded].sort()] as const;
   });
-  return Object.fromEntries(entries) as Record<CalendarTheme, readonly string[]>;
+  return Object.fromEntries<readonly string[]>(entries) as Record<CalendarTheme, readonly string[]>;
 }
 
 /**
