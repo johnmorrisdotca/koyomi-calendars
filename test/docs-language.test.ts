@@ -10,8 +10,7 @@ import { describe, it } from "vitest";
 type Allowed = { file: string; reason: string; both?: boolean; quoted?: string[]; between?: [string, string] };
 
 const ALLOWED: Allowed[] = [
- { file: "README.md", between: ["<!-- family:start", "<!-- family:end -->"], reason: "The shared family block preserves each sibling's proper name." },
- { file: "README.md", quoted: ["<sub>暦</sub>", "暦", "道具", "選手", "名言", "日本語のデモ", "日本語"], reason: "The package's own Japanese name, the Japanese names of its family and the links to the Japanese pages are the subject." },
+ { file: "README.md", both: true, reason: "The README is the one page in both languages: each paragraph is in English and then in Japanese." },
  { file: "docs/index.md", quoted: ["暦"], reason: "The package's own Japanese name is the subject." },
  { file: "NOTICE.md", quoted: ["国民の祝日に関する法律", "国立天文台", "旧暦"], reason: "The names of the Japanese law, the observatory and the calendar the code computes are proper names." },
 ];
