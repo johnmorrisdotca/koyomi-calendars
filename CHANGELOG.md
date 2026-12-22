@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-22
+
 ### Added
 
 - **Find calendar designs by style.** The gallery and `findCalendarThemes` search tags in English, Japanese, French and Spanish. Get the vocabulary and each design's tag ids from `/names`.
