@@ -31,7 +31,7 @@ console.log(svg.startsWith("<svg")); // true
 
 **[Open the demo](https://johnmorrisdotca.github.io/koyomi-calendars/)** ([日本語のデモ](https://johnmorrisdotca.github.io/koyomi-calendars/ja/)): pick a design, a housing, rings and a turn, turn the page back and forward, and copy the code. The [builder](https://johnmorrisdotca.github.io/koyomi-calendars/builder.html) does the same for a whole setup, in a page of its own. Both have the family's "Put it in your page" panel: the code for a page, one design alone, a file on a server, plain HTML, React, Vue, Angular, Svelte and an iframe, the picture beside it, Copy, the embed page and the docs.
 
-**[デモを開く](https://johnmorrisdotca.github.io/koyomi-calendars/ja/)**：デザイン、枠、リング、傾きを選び、ページを前後にめくり、コードをコピーできます。[ビルダー](https://johnmorrisdotca.github.io/koyomi-calendars/builder.html)は、設定全体について同じことを専用のページで行います。どちらにもファミリー共通の「Put it in your page」パネルがあります。ページ、デザイン1つだけ、サーバー上のファイル、素の HTML、React、Vue、Angular、Svelte、iframe 向けのコードと、その横の画像、コピー、埋め込みページ、ドキュメントがそろっています。
+**[デモを開く](https://johnmorrisdotca.github.io/koyomi-calendars/ja/)**：デザイン、枠、リング、傾きを選び、ページを前後にめくり、コードをコピーできます。[ビルダー](https://johnmorrisdotca.github.io/koyomi-calendars/builder.html)では、専用のページで設定全体を同じように組み立てられます。どちらにもファミリー共通の「Put it in your page」パネルがあります。Web ページ用、デザイン1つだけ用、サーバー上のファイル用、素の HTML、React、Vue、Angular、Svelte、iframe 用のコードがあり、横に画像とコピーボタン、埋め込みページとドキュメントへのリンクもそろっています。
 
 ## Who it is for / こんな人向け
 
@@ -40,20 +40,20 @@ console.log(svg.startsWith("<svg")); // true
 - A server that has to draw a calendar page for an email, a share card or a PDF, with no browser and no image library.
   <br>メール、共有カード、PDF のために、ブラウザも画像ライブラリも使わずにカレンダーのページを描くサーバー。
 - A page in Japanese, with the holidays, the old calendar and the six-day cycle on a tear-off page, computed and never looked up.
-  <br>祝日、旧暦、六曜を、表から引かずに計算して、日めくりのページに載せる日本語のページ。
+  <br>祝日、旧暦、六曜を、表を参照せずに計算して、日めくりに載せる日本語のページ。
 - A product that wants the small icon to stay small: each design is its own import.
-  <br>小さなアイコンを小さいままにしたい製品：各デザインは単独で読み込めます。
+  <br>アイコンの読み込みを小さく抑えたい製品：デザインは1つずつ単独で読み込めます。
 
 ## Features / 機能
 
 - **18 designs, light and dark.** Every one is our own drawing: shapes, gradients and a stroke-drawn digit set. No image, no font file, no logo, no company's name.
   <br>**18種類のデザイン、ライトとダーク。** すべて独自の絵で、図形、グラデーション、線で描いた数字でできています。画像、フォントファイル、ロゴ、会社名は使っていません。
 - **Small imports.** `themes/pins` and `themes/squircle` are about 9 kB each minified (4 kB gzipped). A tear-off design such as `themes/sun` is about 25 kB minified, including the Japanese calendar functions. The main import contains all 18 designs and is about 48 kB minified.
-  <br>**小さな読み込み。** `themes/pins` と `themes/squircle` は、それぞれ圧縮前で約 9 kB（gzip で 4 kB）です。`themes/sun` のような日めくりのデザインは、日本の暦の関数を含めて圧縮前で約 25 kB です。メインの読み込み先は18種類すべてを含み、圧縮前で約 48 kB です。
+  <br>**小さな読み込み。** `themes/pins` と `themes/squircle` は、それぞれミニファイ後で約 9 kB（gzip で 4 kB）です。`themes/sun` のような日めくりのデザインは、日本の暦の関数を含めてミニファイ後で約 25 kB です。メインの読み込み先は18種類すべてを含み、ミニファイ後で約 48 kB です。
 - **Housing, rings and a turn.** Set the icon on a disc, bind it with spiral rings, stand it a little askew like older macOS icons, or take a named preset: `flat`, `disc`, `ringed`, `tilted`, `disc-ringed`.
   <br>**枠、リング、傾き。** アイコンを円盤に載せる、スパイラルリングで綴じる、昔の macOS のアイコンのように少し傾ける、または名前付きのプリセット（`flat`、`disc`、`ringed`、`tilted`、`disc-ringed`）を使います。
 - **Any language.** Month and weekday words come from `Intl`; Japanese, with the Japanese holidays, the old calendar and the six-day cycle, is computed, never looked up.
-  <br>**どの言語にも。** 月と曜日の言葉は `Intl` から取ります。日本語では、祝日、旧暦、六曜を、表から引かずに計算します。
+  <br>**どの言語にも対応。** 月と曜日の言葉は `Intl` から取ります。日本語では、祝日、旧暦、六曜を、表を参照せずに計算します。
 - **Whole months.** `monthCalendar` draws four month designs for any month and year, with leap years, a Sunday or Monday week start, notes on days that are yours to give, and no holiday data of its own. A separate import (`/month`, about 11 kB).
   <br>**月間カレンダー。** `monthCalendar` は、どの年月でも4種類の月のデザインを描きます。うるう年、日曜または月曜始まり、自分で指定する日ごとのメモに対応し、祝日のデータは持っていません。単独で読み込みます（`/month`、約 11 kB）。
 - **The page turns.** `flipCalendar` tears the page down, flies it up and away, rips it off a corner or flips it down, forwards or backwards, with `prefers-reduced-motion` respected. A separate import (`/animate`, about 3 kB), with no dependency.
@@ -157,7 +157,7 @@ console.log(page.includes('data-part="side"')); // true
 
 `pins`, `loops`, `shadow`, `heavy`, `cartoon`, `flip`, `stack`, `line`, `curl`, `soft`, `desk`, `thin`, `frame`, `badge`, `sun`, `roll`, `plain` and `squircle`. Every design has a light and a dark version (`scheme: "light"` or `"dark"`). The ten names of the first release (`classic`, `outline` and so on) still work: each reads as the design that replaced it. The list with what each one looks like is in [Icons and designs](https://github.com/johnmorrisdotca/koyomi-calendars/blob/main/docs/guides/icons-and-designs.md).
 
-`pins`、`loops`、`shadow`、`heavy`、`cartoon`、`flip`、`stack`、`line`、`curl`、`soft`、`desk`、`thin`、`frame`、`badge`、`sun`、`roll`、`plain`、`squircle` の18種類です。どのデザインにもライトとダークがあります（`scheme: "light"` か `"dark"`）。最初のリリースの10個の名前（`classic`、`outline` など）も使え、それぞれ置き換わったデザインになります。それぞれの見た目の一覧は[アイコンとデザイン](https://github.com/johnmorrisdotca/koyomi-calendars/blob/main/docs/guides/ja/icons-and-designs.md)にあります。
+`pins`、`loops`、`shadow`、`heavy`、`cartoon`、`flip`、`stack`、`line`、`curl`、`soft`、`desk`、`thin`、`frame`、`badge`、`sun`、`roll`、`plain`、`squircle` の18種類です。どのデザインにもライトとダークがあります（`scheme: "light"` か `"dark"`）。最初のリリースの10個の名前（`classic`、`outline` など）も使え、それぞれ後継のデザインとして扱われます。それぞれの見た目の一覧は[アイコンとデザイン](https://github.com/johnmorrisdotca/koyomi-calendars/blob/main/docs/guides/ja/icons-and-designs.md)にあります。
 
 ```js
 import { CALENDAR_THEME_LABELS, calendarThemeOf } from "@johnmorrisdotca/koyomi-calendars";
@@ -192,12 +192,12 @@ console.log(TAGS.find(({ id }) => id === "desk")?.en); // Desk calendar
 
 Three options change the whole icon and leave a design's drawing alone; with none of them set, the output is the same bytes as without them.
 
-三つのオプションは、デザインの絵には手を加えず、アイコン全体を変えます。どれも指定しなければ、出力はオプションがない場合とバイト単位で同じです。
+3つのオプションは、デザインの絵には手を加えず、アイコン全体を変えます。どれも指定しなければ、出力はオプションがない場合とバイト単位で同じです。
 
 - `housing: "circle"` sets the icon on a coloured disc; `housingColour` takes any CSS colour. The default is `"square"`: the icon alone.
   <br>`housing: "circle"` は、アイコンを色付きの円盤に載せます。`housingColour` には CSS の色を何でも指定できます。初期値は `"square"`（アイコンだけ）です。
 - `rings: true` draws spiral rings across the top of the page, on the designs that have no binding of their own: `badge`, `frame`, `sun`, `roll`, `plain` and `squircle`. A number (0 to 24) sets how many. The other designs ignore it.
-  <br>`rings: true` は、自分の綴じ具がないデザイン（`badge`、`frame`、`sun`、`roll`、`plain`、`squircle`）で、ページの上にスパイラルリングを描きます。数（0から24）で本数を決めます。ほかのデザインでは無視されます。
+  <br>`rings: true` は、もともと綴じ具がないデザイン（`badge`、`frame`、`sun`、`roll`、`plain`、`squircle`）で、ページの上にスパイラルリングを描きます。数（0から24）で本数を決めます。ほかのデザインでは無視されます。
 - `turn` turns the whole icon a little, in degrees (-45 to 45; negative is to the left), as older macOS icons stood.
   <br>`turn` は、昔の macOS のアイコンのように、アイコン全体を少し傾けます。単位は度です（-45から45。負の値は左向き）。
 
@@ -296,7 +296,7 @@ console.log(compareDays({ year: 2026, month: 1, day: 1 }, { year: 2026, month: 1
 
 The main import and `/japanese` compute Japanese public holidays (2000 to 2099), the old calendar (1900 to 2100) and the six-day cycle. An uncertain date gives `null`. With `japanese: true`, `sun` and `roll` can show all three in the side columns of a single-date page. `plain` shows the holiday below the weekday.
 
-メインの読み込み先と `/japanese` は、日本の祝日（2000年から2099年）、旧暦（1900年から2100年）、六曜を計算します。確かでない日付には `null` を返します。`japanese: true` を指定すると、`sun` と `roll` は、1日分のページの横の列に三つすべてを表示できます。`plain` は曜日の下に祝日を表示します。
+メインの読み込み先と `/japanese` は、日本の祝日（2000年から2099年）、旧暦（1900年から2100年）、六曜を計算します。確定できない日付には `null` を返します。`japanese: true` を指定すると、`sun` と `roll` は、1日分のページの横の列に、この3つすべてを表示できます。`plain` は曜日の下に祝日を表示します。
 
 ```js
 import { japaneseHoliday, oldCalendarDate, rokuyoOf } from "@johnmorrisdotca/koyomi-calendars/japanese";
@@ -425,13 +425,13 @@ console.log(svg.includes('role="img"'), svg.includes("<title>Monday Nov 2 2026</
 ## Limits / 制限
 
 - **Dates are not validated against their month.** `calendarIcon` checks that the day is 1 to 31, not that the month has it; `daysInMonth` knows.
-  <br>**日付は月に合わせて確認しません。** `calendarIcon` は日が1から31かを確認しますが、その月にあるかは確認しません。それは `daysInMonth` で分かります。
+  <br>**日がその月にあるかは確認しません。** `calendarIcon` は日が1から31の範囲かを確認するだけです。その月にある日かどうかは `daysInMonth` で分かります。
 - **Japanese holidays 2000 to 2099, old calendar 1900 to 2100.** Outside those years the answer is `null`.
   <br>**日本の祝日は2000年から2099年、旧暦は1900年から2100年です。** 範囲外の年は `null` を返します。
 - **No holiday of any other country.** A month page takes its notes from you.
   <br>**ほかの国の祝日はありません。** 月間カレンダーのメモは、利用する側で渡します。
 - **Equinox days are a prediction** for far years: the observatory announces each year's in February of the year before.
-  <br>**春分と秋分の日は予測です。** 先の年の正式な日付は、国立天文台が前年の2月に公表します。
+  <br>**遠い先の年の春分と秋分の日は予測です。** 各年の正式な日付は、国立天文台が前年の2月に公表します。
 - **`flipCalendar` needs a browser** (the Web Animations API) and an element.
   <br>**`flipCalendar` にはブラウザ**（Web Animations API）と要素が必要です。
 - **An unknown locale falls back to English** rather than failing.
@@ -439,7 +439,7 @@ console.log(svg.includes('role="img"'), svg.includes("<title>Monday Nov 2 2026</
 
 For the first limit, the icon is drawn, and `daysInMonth` is how to know:
 
-一つ目の制限では、アイコンは描かれます。日付がその月にあるかは `daysInMonth` で分かります。
+1つ目の制限では、アイコンは描かれます。日付がその月にあるかは `daysInMonth` で分かります。
 
 ```js
 import { calendarIcon } from "@johnmorrisdotca/koyomi-calendars";
@@ -459,13 +459,13 @@ Node 22 or later and any current browser draw icons and months, since the librar
 
 Koyomi is meant to become the family's home for everything calendar: today the icons, the month pages and the page turning; more will arrive in this package, each its own import so the small icon stays small.
 
-Koyomi は、ファミリーの中でカレンダーに関するすべてを扱う場所にする予定です。今はアイコン、月間カレンダー、ページめくりがあります。今後の機能もこのパッケージに入り、小さなアイコンが小さいままになるように、それぞれ単独で読み込めるようにします。
+Koyomi は、ファミリーの中でカレンダーに関するすべてを扱う場所にする予定です。今はアイコン、月間カレンダー、ページめくりがあります。今後の機能もこのパッケージに加えます。小さなアイコンの読み込みが大きくならないように、機能ごとに単独で読み込めるようにします。
 
 ## Architecture / 構成
 
 Each part is its own import; a design is one file that imports only the shared kit; a drawing is a pure function of its options. The imports, the rules and how an icon is made are in the [architecture guide](https://github.com/johnmorrisdotca/koyomi-calendars/blob/main/docs/guides/architecture.md).
 
-各部分は単独で読み込めます。デザインは、共通の部品だけを読み込む一つのファイルです。絵は、オプションだけで決まる関数です。読み込み先、ルール、アイコンの作り方は[構成のガイド](https://github.com/johnmorrisdotca/koyomi-calendars/blob/main/docs/guides/ja/architecture.md)にあります。
+各部分は単独で読み込めます。デザインは、共通の部品だけを読み込む1つのファイルです。描画は、オプションだけで結果が決まる関数です。読み込み先、ルール、アイコンの作り方は[構成のガイド](https://github.com/johnmorrisdotca/koyomi-calendars/blob/main/docs/guides/ja/architecture.md)にあります。
 
 ## The API in a list / API の一覧
 
@@ -486,7 +486,7 @@ Each part is its own import; a design is one file that imports only the shared k
 
 See the generated [API reference](https://github.com/johnmorrisdotca/koyomi-calendars/blob/main/docs/API.md) for the signatures and exported types.
 
-型の定義と公開している型は、自動で作成する [API リファレンス](https://github.com/johnmorrisdotca/koyomi-calendars/blob/main/docs/API.md)にあります。
+シグネチャと公開している型は、自動で作成する [API リファレンス](https://github.com/johnmorrisdotca/koyomi-calendars/blob/main/docs/API.md)にあります。
 
 ## Documentation / ドキュメント
 
@@ -542,19 +542,19 @@ pnpm images         # retake the pictures of the README and the guides (docs/ima
 
 See [CONTRIBUTING.md](CONTRIBUTING.md): no runtime dependencies, a pure core, one small file for each design, output that does not change by accident, drawings that are our own, and docs that are run. Add a line to `CHANGELOG.md` under **Unreleased** for every change.
 
-[CONTRIBUTING.md](CONTRIBUTING.md) をご覧ください。実行時の依存パッケージは使わないこと、中心部分は副作用のないこと、デザインごとに小さなファイルを一つにすること、出力が意図せず変わらないこと、絵は独自のものにすること、ドキュメントの例を実行することが決まりです。変更のたびに、`CHANGELOG.md` の **Unreleased** に1行追加してください。
+[CONTRIBUTING.md](CONTRIBUTING.md) をご覧ください。実行時の依存パッケージは使わないこと、中心部分に副作用を持たせないこと、デザインごとに小さなファイルを1つにすること、出力が意図せず変わらないこと、絵は独自のものにすること、ドキュメントの例を実行することが決まりです。変更のたびに、`CHANGELOG.md` の **Unreleased** に1行追加してください。
 
 ## Changes / 変更履歴
 
 Every release, dated, is in [CHANGELOG.md](CHANGELOG.md).
 
-日付の付いたすべてのリリースは [CHANGELOG.md](CHANGELOG.md) にあります。
+すべてのリリースとその日付は [CHANGELOG.md](CHANGELOG.md) にあります。
 
 ## The name / 名前の由来
 
 Koyomi (暦) is Japanese for a calendar or an almanac. The packages of this family take a Japanese word for what they do: Dougu (道具, tools), Senshu (選手, players), Meigen (名言, famous sayings).
 
-「暦（こよみ）」は、日本語でカレンダーや暦の本のことです。このファミリーのパッケージは、することを表す日本語の言葉を名前にしています。Dougu（道具）、Senshu（選手）、Meigen（名言）などです。
+「暦（こよみ）」は、日本語でカレンダーや暦の本のことです。このファミリーのパッケージには、Dougu（道具）、Senshu（選手）、Meigen（名言）のように、内容を表す日本語の名前が付いています。
 
 ## The family / ファミリー
 
