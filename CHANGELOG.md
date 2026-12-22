@@ -14,6 +14,10 @@
 - The API reference generator runs and is type-checked as TypeScript.
 - Development uses Biome and Vitest with enforced coverage floors. Playwright checks screenshots and accessibility, and pnpm enforces a seven-day dependency release age with an exception for family packages.
 
+### Documentation
+
+- The README is in English and Japanese.
+
 ## [0.4.1] - 2026-12-06
 
 ### Fixed
