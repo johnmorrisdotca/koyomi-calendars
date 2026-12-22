@@ -2,11 +2,21 @@
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-22
+
+### Added
+
+- **Find calendar designs by style.** The gallery and `findCalendarThemes` search tags in English, Japanese, French and Spanish. Get the vocabulary and each design's tag ids from `/names`.
+
 ### Changed
 
 - The demo and builder use the shared page header and credits, and the embed uses a compact credits link. The shared styles and documentation tools come from kazoku-ui 1.3.
 - The API reference generator runs and is type-checked as TypeScript.
 - Development uses Biome and Vitest with enforced coverage floors. Playwright checks screenshots and accessibility, and pnpm enforces a seven-day dependency release age with an exception for family packages.
+
+### Documentation
+
+- The README is in English and Japanese.
 
 ## [0.4.1] - 2026-12-06
 

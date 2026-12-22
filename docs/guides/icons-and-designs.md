@@ -72,6 +72,19 @@ console.log(svg.includes('width="120"'));
 // true
 ```
 
+## Finding designs by style
+
+Use `findCalendarThemes` from `/names` to find desk calendars, bound pages and other kinds. It searches design names and tag words in English, Japanese, French and Spanish. An empty query lists every design. Use `tag` to filter by one tag id or any id in a list.
+
+```js
+import { findCalendarThemes } from "@johnmorrisdotca/koyomi-calendars/names";
+
+console.log(findCalendarThemes("desk calendars").includes("desk")); // true
+console.log(findCalendarThemes("", { tag: "tear-off" }).join(" ")); // sun roll plain
+```
+
+`CALENDAR_THEME_TAGS` gives each design's tag ids, including parents. `TAGS` has the localized labels and search words. The demo gallery uses the same finder.
+
 ## One design alone
 
 Each design is also its own import, which carries none of the others, and which exports `calendarIcon` (and `theme`, the design's own definition, for tests and tools):
