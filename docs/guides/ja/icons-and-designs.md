@@ -74,7 +74,7 @@ console.log(svg.includes('width="120"'));
 
 ## 種類でデザインを探す
 
-`/names`の`findCalendarThemes`で、卓上カレンダーや綴じたページなどを探せます。英語、日本語、フランス語、スペイン語のデザイン名やタグの言葉で検索できます。検索欄が空なら、すべてのデザインが見つかります。`tag`にはタグのIDを1つ指定できます。複数指定すると、そのうちどれかが付いたデザインが見つかります。
+`/names`の`findCalendarThemes`で、卓上カレンダーや綴じたページなどを探せます。英語、日本語、フランス語、スペイン語のデザイン名やタグの言葉で検索できます。検索欄が空なら、すべてのデザインが見つかります。`tag`にはタグのIDを1つ、または配列で複数指定できます。複数の場合は、どれかが付いたデザインが見つかります。
 
 ```js
 import { findCalendarThemes } from "@johnmorrisdotca/koyomi-calendars/names";
