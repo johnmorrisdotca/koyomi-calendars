@@ -138,6 +138,21 @@ console.log(calendarThemeOf("classic")); // pins
 
 ![The 18 designs in dark](docs/images/designs-dark.png)
 
+## Find designs by style
+
+Use `findCalendarThemes` from `/names` to find designs by name or kind, such as desk calendars, bound pages or tear-off calendars. Search reads English, Japanese, French and Spanish. The gallery uses the same search.
+
+```js
+import { CALENDAR_THEME_TAGS, TAGS, findCalendarThemes } from "@johnmorrisdotca/koyomi-calendars/names";
+
+console.log(findCalendarThemes("desk calendars").includes("desk")); // true
+console.log(findCalendarThemes("", { tag: "tear-off" }).join(" ")); // sun roll plain
+console.log(CALENDAR_THEME_TAGS.roll.includes("wall")); // true
+console.log(TAGS.find(({ id }) => id === "desk")?.en); // Desk calendar
+```
+
+`CALENDAR_THEME_TAGS` gives each design's tag ids, including parents. `TAGS` has the labels, readings and search words for each `CalendarThemeTag`. Pass an array of tag ids to match any of them alongside the search words.
+
 ## Housing, rings and turn
 
 Three options change the whole icon and leave a design's drawing alone; with none of them set, the output is the same bytes as without them.
@@ -366,6 +381,7 @@ Each part is its own import; a design is one file that imports only the shared k
 
 - The main import draws icons (`calendarIcon`, `calendarLayout`, `calendarWeekend`, `calendarMoon`) and frames them (`CALENDAR_HOUSINGS`, `CALENDAR_TURN_MAX`, `CALENDAR_PRESETS`, `calendarPresetOf`).
 - The main import and `/names` export `CALENDAR_THEMES`, `CALENDAR_THEME_LABELS`, `CALENDAR_THEME_ALIASES`, `calendarThemeOf`, `CALENDAR_YEAR_MIN` and `CALENDAR_YEAR_CLEAR`.
+- `/names` also exports `findCalendarThemes`, `CALENDAR_THEME_TAGS` and `TAGS` for browsing by style.
 - The main import and `/japanese` export `japaneseHoliday`, `japaneseHolidaysOf`, `JAPANESE_HOLIDAY_YEARS`, `oldCalendarDate`, `OLD_CALENDAR_YEARS`, `ROKUYO` and `rokuyoOf`.
 - Each `themes/<name>` exports `calendarIcon` and its drawing definition, `theme`.
 - `/month` exports `monthCalendar`, `monthGrid`, `daysInMonth`, `MONTH_DESIGNS` and `MONTH_DESIGN_LABELS`.

@@ -72,6 +72,19 @@ console.log(svg.includes('width="120"'));
 // true
 ```
 
+## 種類でデザインを探す
+
+`/names`の`findCalendarThemes`で、卓上カレンダーや綴じたページなどを探せます。英語、日本語、フランス語、スペイン語のデザイン名やタグの言葉で検索できます。検索欄が空なら、すべてのデザインが見つかります。`tag`にはタグのIDを1つ指定できます。複数指定すると、そのうちどれかが付いたデザインが見つかります。
+
+```js
+import { findCalendarThemes } from "@johnmorrisdotca/koyomi-calendars/names";
+
+console.log(findCalendarThemes("卓上カレンダー").includes("desk")); // true
+console.log(findCalendarThemes("", { tag: "tear-off" }).join(" ")); // sun roll plain
+```
+
+`CALENDAR_THEME_TAGS`で、各デザインのタグとその親タグのIDが分かります。`TAGS`には各言語の名前や検索用の言葉が入っています。デモの一覧でも同じ検索が使えます。
+
 ## デザイン1つだけを使う
 
 各デザインは単独のインポートにもなっており、ほかのデザインは含まれません。`calendarIcon`と、デザイン自身の定義である`theme`（テストやツール用）をエクスポートします。

@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- **Find calendar designs by style.** The gallery and `findCalendarThemes` search tags in English, Japanese, French and Spanish. Get the vocabulary and each design's tag ids from `/names`.
+
 ### Changed
 
 - The demo and builder use the shared page header and credits, and the embed uses a compact credits link. The shared styles and documentation tools come from kazoku-ui 1.3.
