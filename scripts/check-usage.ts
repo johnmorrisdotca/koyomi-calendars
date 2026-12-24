@@ -194,7 +194,7 @@ await step("webpack", async () => {
   const dir = examples("webpack");
   const config = (await import(pathToFileURL(join(dir, "webpack.config.mjs")).href)).default as Record<string, unknown>;
   const stats = await new Promise<import("webpack").Stats>((resolve, reject) => {
-    webpack({ ...config, context: dir, output: { ...(config["output"] as object), path: join(usage, "out", "webpack") } } as import("webpack").Configuration, (error, result) => (error || !result ? reject(error ?? new Error("no result")) : resolve(result)));
+    webpack({ ...config, context: dir, output: { ...(config.output as object), path: join(usage, "out", "webpack") } } as import("webpack").Configuration, (error, result) => (error || !result ? reject(error ?? new Error("no result")) : resolve(result)));
   });
   if (stats.hasErrors()) throw new Error(stats.toString({ colors: false, errors: true }));
   const out = join(usage, "out", "webpack");

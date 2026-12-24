@@ -17,7 +17,7 @@ test("the shared browser test is the recorded file, byte for byte", () => {
 test("they are wired in: the scripts, the dev dependencies, the Pages step and the ignored examples folder", () => {
   assert.equal(pkg.scripts["docs:site"], "pnpm build && kazoku-docs-site build");
   assert.equal(pkg.scripts["docs:check"], "pnpm build && kazoku-docs-site check");
-  assert.equal(pkg.scripts["size"], "kazoku-docs-site size");
+  assert.equal(pkg.scripts.size, "kazoku-docs-site size");
   assert.match(pkg.scripts["test:demo"] ?? "", /pnpm site && kazoku-docs-site build && playwright test/);
   for (const name of ["pagefind", "marked", "esbuild"]) {
     assert.ok(pkg.devDependencies?.[name], name);

@@ -27,5 +27,5 @@ for (const [y, m, d] of [[2026, 11, 7], [2026, 11, 8], [2026, 11, 9], [2027, 1, 
   moon[`${y}-${m}-${d}`] = mod.calendarMoon(y, m, d);
   weekends[`${y}-${m}-${d}`] = JSON.stringify(mod.calendarWeekend(y, m, d));
 }
-writeFileSync(new URL("../test/golden/meigen-0.19.2.json", import.meta.url), JSON.stringify({ source: "meigen-sports", version: "0.19.2", commit, count: Object.keys(svg).length, svg, errors, words, layouts, moon, weekends }, null, 0) + "\n");
+writeFileSync(new URL("../test/golden/meigen-0.19.2.json", import.meta.url), `${JSON.stringify({ source: "meigen-sports", version: "0.19.2", commit, count: Object.keys(svg).length, svg, errors, words, layouts, moon, weekends }, null, 0)}\n`);
 console.log(`${Object.keys(svg).length} drawings, ${BAD.length} errors, ${WORDS.length} words, from meigen-sports ${commit.slice(0, 8)}`);
