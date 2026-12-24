@@ -14,6 +14,7 @@
 - Weekdays in capitals follow the icon's language, so Turkish keeps its dotted İ and Greek drops its accent marks.
 - Characters that SVG cannot hold are left out of holidays and notes, so a saved picture still opens.
 - `mark` refuses more ways of writing a script.
+- A script bundled with webpack starts on a page that does not name its character set.
 - `addDays` counts a day past the end of December, or month 13, into the next year.
 - The builder opens when the size in its address is out of range.
 - In the demo, a design chosen while the page is turning stays on the stage.

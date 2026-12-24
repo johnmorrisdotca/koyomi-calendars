@@ -4,7 +4,7 @@ export const SANS = "ui-sans-serif,system-ui,Roboto,Helvetica,Arial,sans-serif";
 export const BLACK = "'Arial Black','Helvetica Neue',Arial,sans-serif";
 export const SERIF = "Georgia,'Times New Roman',serif";
 
-export const CJK = /[⺀-鿿豈-﫿＀-￯가-힯]/u;
+export const CJK = /[\u2e80-\u9fff\uf900-\ufaff\uff00-\uffef\uac00-\ud7af]/u;
 
 /** The font size that keeps a string inside `maxWidth`, given the average glyph width `f` (in em). */
 export function fit(s: string, size: number, maxWidth: number, f: number): number {
