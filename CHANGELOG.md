@@ -11,7 +11,7 @@
 - A long month name stays inside the `squircle` icon. / `squircle` で、長い月の名前がアイコンからはみ出さなくなりました。
 - `desk` draws the right small month for the years 1 to 99. / `desk` の小さな月の表が、1年から99年でも正しくなりました。
 - `plain` places a holiday correctly on a page with no weekday. / `plain` で、曜日のないページの祝日名が正しい位置に出るようになりました。
-- Weekdays in capitals follow the icon's language, so Turkish keeps its dotted İ. / 大文字の曜日はアイコンの言語の決まりに従うので、トルコ語の点のある İ が残ります。
+- Weekdays in capitals follow the icon's language, so Turkish keeps its dotted İ and Greek drops its accent marks. / 大文字の曜日はアイコンの言語の決まりに従います。トルコ語では点のある İ が残り、ギリシャ語ではアクセント記号が付きません。
 - Characters that SVG cannot hold are left out of holidays and notes, so a saved picture still opens. / SVG に入れられない文字は祝日名やメモから取り除くので、保存した画像が開けなくなりません。
 - `mark` refuses more ways of writing a script. / `mark` は、スクリプトの書き方をさらに多く受け付けないようになりました。
 - `addDays` counts a day past the end of December, or month 13, into the next year. / `addDays` は、12月の終わりを過ぎた日や13月を次の年として数えます。
