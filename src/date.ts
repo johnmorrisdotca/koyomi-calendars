@@ -119,4 +119,3 @@ export function dateParts(month: number, day: number, year: number | undefined, 
   return { month: monthLong, monthUp: up(monthLong), monthShort, monthShortUp: up(monthShort), weekday, weekdayUp: up(weekday), day: String(day), year: yearText, label };
 }
 
-// ---------- helpers ----------

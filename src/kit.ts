@@ -187,9 +187,6 @@ export function topRound(x: number, y: number, w: number, h: number, r: number, 
   return `<path d="M${r2(x)} ${r2(y + h)}V${r2(y + r)}a${r2(r)} ${r2(r)} 0 0 1 ${r2(r)} ${r2(-r)}h${r2(w - 2 * r)}a${r2(r)} ${r2(r)} 0 0 1 ${r2(r)} ${r2(r)}V${r2(y + h)}Z" fill="${fill}"${extra ? ` ${extra}` : ""}/>`;
 }
 
-// ---------- the tear-off pages (sun, roll, plain) ----------
-
-
 /** Text made safe for SVG: the marks of markup are written as entities, and the characters XML cannot hold are left out. */
 export function esc(value: string): string {
   return value.replace(/[^\t\n\r\u0020-\ud7ff\ue000-\ufffd\u{10000}-\u{10ffff}]/gu, "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");

@@ -186,7 +186,7 @@ function deltaT(year: number): number {
   return -20 + 32 * u * u - 0.5628 * (2150 - year);
 }
 
-/** The Julian day (in days) of an instant given in TT, as a Julian day number of Universal Time minutes later: JD(UT) = JDE - deltaT / 86400. */
+/** The Julian day of Universal Time for an instant given in TT: JD(UT) = JDE - deltaT / 86400. */
 const toUt = (jde: number, year: number): number => jde - deltaT(year) / 86400;
 
 /** Days since 1970-01-01 00:00 of Japan Standard Time for a Julian day of Universal Time. */
@@ -246,18 +246,8 @@ const MARGIN = 30 / 1440;
 /** True when a moment is within the margin of a JST midnight: the day it falls on is not certain. */
 const nearMidnight = (m: Moment): boolean => { const frac = m.days - Math.floor(m.days); return frac < MARGIN || frac > 1 - MARGIN; };
 
-function newMoonJst(k: number): Moment {
-  const jde = newMoonJde(k);
-  const year = 2000 + (jde - 2451545) / 365.2425;
-  return { days: jstDays(toUt(jde, year)) };
-}
-
-/** The principal terms in a Julian-day window: the moment the sun's longitude is a multiple of 30°. */
-function termJst(target: number, nearJde: number): Moment {
-  const jde = termJde(target, nearJde);
-  const year = 2000 + (jde - 2451545) / 365.2425;
-  return { days: jstDays(toUt(jde, year)) };
-}
+/** The moment in JST of a Julian day given in TT. */
+const momentJst = (jde: number): Moment => ({ days: jstDays(toUt(jde, 2000 + (jde - 2451545) / 365.2425)) });
 
 /**
  * A date of the old Japanese calendar (旧暦, kyūreki): a month 1 to 12, a day, and whether the month is a leap month.
@@ -311,7 +301,7 @@ export function oldCalendarDate(year: number, month: number, dayOfMonth: number)
   const gregorian = new Date(target * 86400000);
   if (gregorian.getUTCMonth() !== month - 1 || gregorian.getUTCDate() !== dayOfMonth) return null;
   // The winter solstice on or before the date: this year's or last year's.
-  const solstice = (y: number): Moment => termJst(270, 2451545 + (y - 2000 + 0.97) * 365.2425 - 0.0);
+  const solstice = (y: number): Moment => momentJst(termJde(270, 2451545 + (y - 2000 + 0.97) * 365.2425));
   let w0 = solstice(year);
   let w0Year = year;
   if (Math.floor(w0.days) > target) { w0 = solstice(year - 1); w0Year = year - 1; }
@@ -321,23 +311,22 @@ export function oldCalendarDate(year: number, month: number, dayOfMonth: number)
   const k0 = kOf(w0.days) - 2;
   const k1 = kOf(w1.days) + 2;
   const moons: Moment[] = [];
-  for (let k = k0; k <= k1; k += 1) moons.push(newMoonJst(k));
+  for (let k = k0; k <= k1; k += 1) moons.push(momentJst(newMoonJde(k)));
   const starts = moons.map((m) => Math.floor(m.days));
-  // The month that holds a solstice: the last start on or before its day.
-  const holding = (m: Moment): number => { let index = 0; for (let i = 0; i < starts.length; i += 1) if (starts[i]! <= Math.floor(m.days)) index = i; return index; };
-  const first = holding(w0);
-  const last = holding(w1);
+  // The month a day is in: the last start on or before it. The new moons begin before both solstices, so there is one.
+  const monthOfDay = (n: number): number => { let index = 0; for (let i = 0; i < starts.length; i += 1) if (starts[i]! <= n) index = i; return index; };
+  const first = monthOfDay(Math.floor(w0.days));
+  const last = monthOfDay(Math.floor(w1.days));
   // The principal terms between the two solstices.
   const terms: { moment: Moment; angle: number }[] = [];
   for (let step = 0; step <= 12; step += 1) {
     const angle = (270 + 30 * step) % 360;
     const guess = 2451545 + (w0.days + 2440587.5 - JST_HOURS / 24 - 2451545) + 30.4369 * step;
-    terms.push({ moment: termJst(angle, guess), angle });
+    terms.push({ moment: momentJst(termJde(angle, guess)), angle });
   }
   // A new moon near midnight in Japan may belong to either day: unsure when that day is the date or next to it.
   for (let i = first; i <= last + 1; i += 1) if (nearMidnight(moons[i]!) && Math.abs(starts[i]! - target) <= 1) return null;
   // A principal term near midnight is unsure only when its two possible days fall in different months.
-  const monthOfDay = (n: number): number => { let index = -1; for (let i = 0; i < starts.length; i += 1) if (starts[i]! <= n) index = i; return index; };
   for (const t of terms) if (nearMidnight(t.moment) && monthOfDay(Math.floor(t.moment.days - MARGIN)) !== monthOfDay(Math.floor(t.moment.days + MARGIN))) return null;
   const termsIn = (index: number): number[] => terms.filter((t) => Math.floor(t.moment.days) >= starts[index]! && Math.floor(t.moment.days) < starts[index + 1]!).map((t) => t.angle);
   const months = last - first;
