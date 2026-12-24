@@ -115,3 +115,11 @@ test.describe("reduced motion", () => {
     expect(await label(page)).toBe("Friday Jan 1 2027");
   });
 });
+
+test("a design chosen while the page turns stays on the stage", async ({ page }) => {
+  await page.goto("/?date=2026-07-17&theme=pins");
+  await page.getByTestId("next").click();
+  await page.locator('#gallery .tile[data-theme="roll"]').click();
+  await expect(page.locator("#stage [data-koyomi]")).toHaveCount(0);
+  await expect(page.locator("#stage svg")).toHaveAttribute("viewBox", "0 0 320 450");
+});

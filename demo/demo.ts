@@ -107,7 +107,6 @@ const firstDate = "0001-01-01";
 const lastDate = "9999-12-31";
 dateField.min = firstDate;
 dateField.max = lastDate;
-let busy: Promise<unknown> = Promise.resolve();
 function syncDateControls(): void {
   const date = iso(shown);
   dateField.value = date;
@@ -115,7 +114,8 @@ function syncDateControls(): void {
   next.disabled = date === lastDate;
 }
 function drawStage(): void {
-  stage.innerHTML = calendarIcon(options(shown, theme()));
+  // A turn from a day to itself ends a turn that is still running, which would otherwise put the old look back.
+  void flipCalendar(stage, { render: (d) => calendarIcon(options(d, theme())), from: shown, to: shown });
   stage.dataset.shown = iso(shown);
   syncDateControls();
 }
@@ -125,8 +125,8 @@ function turnTo(to: FlipDate): void {
   address.set("date", iso(to) === iso(today()) ? null : iso(to));
   syncDateControls();
   const t = theme();
-  busy = flipCalendar(stage, { render: (d) => calendarIcon(options(d, t)), from, to, animation: flip(), motion: "auto" });
-  void busy.then(() => { stage.dataset.shown = iso(shown); });
+  void flipCalendar(stage, { render: (d) => calendarIcon(options(d, t)), from, to, animation: flip(), motion: "auto" })
+    .then(() => { stage.dataset.shown = iso(shown); });
   drawCodes();
   drawGallery();
   drawMonths();

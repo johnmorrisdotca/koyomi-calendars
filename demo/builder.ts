@@ -89,7 +89,7 @@ function drawWhat(): void {
 const scheme = (): "light" | "dark" => (get("scheme") === "dark" ? "dark" : "light");
 const theme = (): CalendarTheme => ((CALENDAR_THEMES as readonly string[]).includes(get("theme")) ? (get("theme") as CalendarTheme) : "squircle");
 function iconOptions(): CalendarIconOptions {
-  const options: CalendarIconOptions = { theme: theme(), ...date, scheme: scheme(), size: Number(get("size")) || 160 };
+  const options: CalendarIconOptions = { theme: theme(), ...date, scheme: scheme(), size: Math.min(1024, Math.max(16, Number(get("size")) || 160)) };
   if (get("locale") === "ja") options.locale = "ja";
   if (get("housing") === "circle") options.housing = "circle";
   if (get("rings") === "1") options.rings = true;

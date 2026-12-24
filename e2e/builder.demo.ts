@@ -78,3 +78,13 @@ test("the Japanese builder has the same parts, in Japanese", async ({ page }) =>
   await expect(panel.locator('[part="docs"]')).toHaveAttribute("href", "../docs/ja/index.html");
   await expect(panel.locator('[part="credits"]')).toContainText("オリジナル");
 });
+
+test("a size outside the package's own limits in the address is brought inside them", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(String(error)));
+  for (const [asked, drawn] of [["5", "16"], ["5000", "1024"]]) {
+    await page.goto(`/builder.html?size=${asked}`);
+    await expect(page.locator("#stage svg")).toHaveAttribute("width", drawn!);
+  }
+  expect(errors).toEqual([]);
+});
