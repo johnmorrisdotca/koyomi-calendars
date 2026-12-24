@@ -12,9 +12,9 @@ Each part of the package is its own import, so a page pays only for what it uses
 | Import | Minified | Gzipped |
 |---|---|---|
 | one design alone, `themes/pins` | 9.7 kB | 4.5 kB |
-| one design alone, `themes/squircle` | 10.2 kB | 4.6 kB |
+| one design alone, `themes/squircle` | 10.3 kB | 4.6 kB |
 | one tear-off design alone, `themes/sun` | 25.6 kB | 11.4 kB |
-| all 18 designs, the main import | 49.8 kB | 20.0 kB |
+| all 18 designs, the main import | 49.9 kB | 20.0 kB |
 | the month pages, `/month` | 11.3 kB | 4.9 kB |
 | the page turning, `/animate` | 3.2 kB | 1.5 kB |
 
