@@ -48,8 +48,8 @@ console.log(svg.startsWith("<svg")); // true
 
 - **18 designs, light and dark.** Every one is our own drawing: shapes, gradients and a stroke-drawn digit set. No image, no font file, no logo, no company's name.
   <br>**18種類のデザイン、ライトとダーク。** すべて独自の絵で、図形、グラデーション、線で描いた数字でできています。画像、フォントファイル、ロゴ、会社名は使っていません。
-- **Small imports.** `themes/pins` and `themes/squircle` are about 9 kB each minified (4 kB gzipped). A tear-off design such as `themes/sun` is about 25 kB minified, including the Japanese calendar functions. The main import contains all 18 designs and is about 48 kB minified.
-  <br>**小さな読み込み。** `themes/pins` と `themes/squircle` は、それぞれミニファイ後で約 9 kB（gzip で 4 kB）です。`themes/sun` のような日めくりのデザインは、日本の暦の関数を含めてミニファイ後で約 25 kB です。メインの読み込み先は18種類すべてを含み、ミニファイ後で約 48 kB です。
+- **Small imports.** `themes/pins` and `themes/squircle` are about 10 kB each minified (4 to 5 kB gzipped). A tear-off design such as `themes/sun` is about 25 kB minified, including the Japanese calendar functions. The main import contains all 18 designs and is about 49 kB minified.
+  <br>**小さな読み込み。** `themes/pins` と `themes/squircle` は、それぞれミニファイ後で約 10 kB（gzip で 4〜5 kB）です。`themes/sun` のような日めくりのデザインは、日本の暦の関数を含めてミニファイ後で約 25 kB です。メインの読み込み先は18種類すべてを含み、ミニファイ後で約 49 kB です。
 - **Housing, rings and a turn.** Set the icon on a disc, bind it with spiral rings, stand it a little askew like older macOS icons, or take a named preset: `flat`, `disc`, `ringed`, `tilted`, `disc-ringed`.
   <br>**枠、リング、傾き。** アイコンを円盤に載せる、スパイラルリングで綴じる、昔の macOS のアイコンのように少し傾ける、または名前付きのプリセット（`flat`、`disc`、`ringed`、`tilted`、`disc-ringed`）を使います。
 - **Any language.** Month and weekday words come from `Intl`; Japanese, with the Japanese holidays, the old calendar and the six-day cycle, is computed, never looked up.
