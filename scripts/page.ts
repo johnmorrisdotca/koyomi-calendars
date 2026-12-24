@@ -16,12 +16,24 @@ function filled(html: string, lang: Lang): string {
   });
 }
 
+/**
+ * Opens the page in the visitor's language, in the family's order: ?lang= in the address, else the choice saved on the device, else the browser's language.
+ * The Japanese pages have addresses of their own, so only ?lang= moves a visitor away from one.
+ */
+function languageScript(lang: Lang, root: string, here: string): string {
+  return (
+    `<script>(function(){var page=${JSON.stringify(lang)},key=${JSON.stringify(`${id}.page.lang`)},q=new URLSearchParams(location.search),want=q.get("lang");` +
+    `if(want===null&&page==="en"){try{want=localStorage.getItem(key);}catch(e){}if(want===null)want=/^ja\\b/i.test(navigator.language)?"ja":"en";}` +
+    `if(want!==page&&(want==="en"||want==="ja")){q.set("lang",want);location.replace(${JSON.stringify(otherUrl(lang, root, here))}+"?"+q+location.hash);return;}` +
+    `try{localStorage.setItem(key,page);}catch(e){}if(q.has("lang")){q.delete("lang");var s=q.toString();history.replaceState(null,"",location.pathname+(s?"?"+s:"")+location.hash);}})();</script>`
+  );
+}
+
 function scripts(lang: Lang, root: string, here: string, entry: string): string {
   return (
     `<script>${FAMILY_SCRIPT}</script>` +
-    `<script>(function(){try{localStorage.setItem(${JSON.stringify(`${id}.page.lang`)},${JSON.stringify(lang)});}catch(e){}var q=new URLSearchParams(location.search);if(q.has("lang")){q.delete("lang");var s=q.toString();history.replaceState(null,"",location.pathname+(s?"?"+s:"")+location.hash);}})();` +
-    `var familyLang=familyLanguage({id:${JSON.stringify(id)},words:${JSON.stringify({ en: WORDS.en, ja: WORDS.ja })}});` +
-    `document.addEventListener("kazoku-languagechange",function(e){var l=e.detail.lang;if(l!==${JSON.stringify(lang)}&&(l==="en"||l==="ja")){location.href=${JSON.stringify(otherUrl(lang, root, here))}+location.search.replace(/[?&]lang=[a-z]+/,"")+location.hash;}});</script>` +
+    `<script>var familyLang=familyLanguage({id:${JSON.stringify(id)},words:${JSON.stringify({ en: WORDS.en, ja: WORDS.ja })}});` +
+    `document.addEventListener("kazoku-languagechange",function(e){var l=e.detail.lang;if(l!==${JSON.stringify(lang)}&&(l==="en"||l==="ja")){var q=new URLSearchParams(location.search);q.set("lang",l);location.href=${JSON.stringify(otherUrl(lang, root, here))}+"?"+q+location.hash;}});</script>` +
     `<script type="module" src="${root}kazoku-parts.js"></script>` +
     `<script type="module" src="${root}${entry}"></script>`
   );
@@ -45,7 +57,7 @@ function shell(lang: Lang, root: string, here: string, links: HeaderLink[], body
   const framed = body
     .replace("<!--frame:header-->", pageHeaderHtml(texts, { language: lang }))
     .replace("<!--frame:credits-->", pageCreditsHtml({ en: WORDS.en.foot, ja: WORDS.ja.foot }, { language: lang, href: NOTICE }));
-  const page = `<!doctype html>\n<html lang="${lang}"><head>${head}<link rel="stylesheet" href="${root}family.css"><link rel="stylesheet" href="${root}koyomi.css"></head>\n<body><main>${familyHeader({ id, links })}\n${framed}\n${familyFooter({ id })}</main>${scripts(lang, root, here, entry)}</body></html>\n`;
+  const page = `<!doctype html>\n<html lang="${lang}"><head>${head}${languageScript(lang, root, here)}<link rel="stylesheet" href="${root}family.css"><link rel="stylesheet" href="${root}koyomi.css"></head>\n<body><main>${familyHeader({ id, links })}\n${framed}\n${familyFooter({ id })}</main>${scripts(lang, root, here, entry)}</body></html>\n`;
   return filled(page, lang);
 }
 

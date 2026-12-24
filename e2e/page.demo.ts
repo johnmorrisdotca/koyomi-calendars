@@ -18,6 +18,28 @@ test("the English page is English and the Japanese page is Japanese, and the pic
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
 });
 
+test("?lang= in the address, the saved choice and the browser's language open the page in that language", async ({ page, browser, baseURL }) => {
+  await page.goto("/?date=2026-07-17&lang=ja");
+  await expect(page).toHaveURL(/\/ja\/index\.html\?date=2026-07-17$/);
+  await expect(page.locator("html")).toHaveAttribute("lang", "ja");
+  await page.goto("/");
+  await expect(page).toHaveURL(/\/ja\/index\.html$/);
+  await page.goto("/ja/builder.html?lang=en");
+  await expect(page).toHaveURL(/\d\/builder\.html$/);
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+
+  const context = await browser.newContext({ baseURL, locale: "ja-JP" });
+  const japanese = await context.newPage();
+  await japanese.goto("/");
+  await expect(japanese.locator("html")).toHaveAttribute("lang", "ja");
+  await japanese.locator("header kazoku-language-picker button").first().click();
+  await japanese.locator('kazoku-language-picker [data-v="en"]').click();
+  await expect(japanese.locator("html")).toHaveAttribute("lang", "en");
+  await japanese.reload();
+  await expect(japanese.locator("html")).toHaveAttribute("lang", "en");
+  await context.close();
+});
+
 test("the theme switch changes the icon's colours with the page", async ({ page }) => {
   await page.goto("/?date=2026-07-17&theme=pins");
   const light = await page.locator("#stage svg").innerHTML();
