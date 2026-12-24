@@ -1,5 +1,6 @@
 // What each import costs a page: the entry bundled and minified with esbuild (ES2022, no dependency to add), then gzipped. Fails when one grows past its budget.
 // `node scripts/check-bytes.ts` prints the table; `--json` prints it as JSON.
+import { pathToFileURL } from "node:url";
 import { gzipSync } from "node:zlib";
 import { build } from "esbuild";
 
@@ -32,7 +33,7 @@ export async function costs(): Promise<Cost[]> {
   return out;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   const table = await costs();
   if (process.argv.includes("--json")) console.log(JSON.stringify(table, null, 2));
   else for (const c of table) console.log(`${c.name.padEnd(42)} ${String(c.bytes).padStart(7)} B minified  ${String(c.gzip).padStart(6)} B gzip   budget ${c.budget}`);
