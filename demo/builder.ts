@@ -2,10 +2,11 @@
 import { createAddressState } from "@johnmorrisdotca/kazoku-ui/address-state";
 import "@johnmorrisdotca/kazoku-ui/embed-panel/define";
 import type { EmbedChangeDetail, EmbedPanelElement } from "@johnmorrisdotca/kazoku-ui/embed-panel/element";
-import { CALENDAR_PRESETS, CALENDAR_THEME_LABELS, CALENDAR_THEMES, calendarIcon, calendarPresetOf } from "../src/index.ts";
+import { CALENDAR_PRESETS, CALENDAR_THEME_LABELS, CALENDAR_THEMES, calendarIcon } from "../src/index.ts";
 import type { CalendarIconOptions, CalendarTheme } from "../src/index.ts";
 import { MONTH_DESIGN_LABELS, MONTH_DESIGNS, monthCalendar } from "../src/month.ts";
 import { PRESET_NAMES, WORDS, type Lang } from "../scripts/words.ts";
+import { presetSettings, TURN_BUTTONS, TURNS } from "./choices.ts";
 import { embedCode, fileCode, frameCode, iconDraw, iconQuery, monthDraw, monthQuery, frameAddress, type Draw, type IconChoice, type MonthChoice } from "./embed-code.ts";
 
 const lang: Lang = document.documentElement.lang === "ja" ? "ja" : "en";
@@ -19,7 +20,6 @@ const get = (key: string): string => address.get(key) ?? "";
 const is = (key: string, ...values: string[]) => values.includes(get(key));
 const today = new Date();
 const date = { year: today.getFullYear(), month: today.getMonth() + 1, day: today.getDate() };
-const turns = [0, -8, 8, -15];
 const root = lang === "ja" ? "../" : "";
 const panel = $<EmbedPanelElement>("embed-panel");
 const ICON_KINDS = ["module", "alone", "file", "html", "react", "vue", "angular", "svelte", "iframe"];
@@ -31,13 +31,10 @@ interface Control { key: string; label: string; items: Pairs; when?: () => boole
 const iconControls: Control[] = [
   { key: "theme", label: say.design, items: CALENDAR_THEMES.map((t) => [t, CALENDAR_THEME_LABELS[t][lang]] as const) },
   { key: "scheme", label: say.builderScheme, items: [["light", say.light], ["dark", say.dark]] },
-  { key: "preset", label: say.preset, items: Object.keys(CALENDAR_PRESETS).map((name) => [name, PRESET_NAMES[name]![lang]] as const), set: (name) => {
-    const p = CALENDAR_PRESETS[calendarPresetOf(name)!] as { housing?: string; rings?: boolean; turn?: number };
-    address.setMany({ preset: name, housing: p.housing ?? "square", rings: p.rings ? "1" : "0", turn: String(p.turn ?? 0) });
-  } },
+  { key: "preset", label: say.preset, items: Object.keys(CALENDAR_PRESETS).map((name) => [name, PRESET_NAMES[name]![lang]] as const), set: (name) => address.setMany({ preset: name, ...presetSettings(name) }) },
   { key: "housing", label: say.housing, items: [["square", say.square], ["circle", say.circle]] },
   { key: "rings", label: say.rings, items: [["0", say.off], ["1", say.on]] },
-  { key: "turn", label: say.turn, items: turns.map((t) => [String(t), t === 0 ? "0°" : `${t > 0 ? "+" : "−"}${Math.abs(t)}°`] as const) },
+  { key: "turn", label: say.turn, items: TURN_BUTTONS },
   { key: "locale", label: say.builderLanguage, items: [["en", say.langEn], ["ja", say.langJa]] },
 ];
 const monthControls: Control[] = [
@@ -94,7 +91,7 @@ function iconOptions(): CalendarIconOptions {
   if (get("housing") === "circle") options.housing = "circle";
   if (get("rings") === "1") options.rings = true;
   const turn = Number(get("turn"));
-  if (turns.includes(turn) && turn !== 0) options.turn = turn;
+  if (TURNS.includes(turn) && turn !== 0) options.turn = turn;
   return options;
 }
 const monthNotes = (): Record<string, string> => {

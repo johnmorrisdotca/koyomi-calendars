@@ -5,11 +5,12 @@ import type { EmbedChangeDetail, EmbedPanelElement } from "@johnmorrisdotca/kazo
 import { CALENDAR_FLIP_LABELS, CALENDAR_FLIPS, flipCalendar, nextDay, previousDay } from "../src/animate.ts";
 import type { CalendarFlip, FlipDate } from "../src/animate.ts";
 import { utc } from "../src/date.ts";
-import { CALENDAR_PRESETS, CALENDAR_THEME_LABELS, CALENDAR_THEMES, calendarIcon, calendarPresetOf } from "../src/index.ts";
+import { CALENDAR_PRESETS, CALENDAR_THEME_LABELS, CALENDAR_THEMES, calendarIcon } from "../src/index.ts";
 import type { CalendarIconOptions, CalendarTheme } from "../src/index.ts";
 import { MONTH_DESIGN_LABELS, MONTH_DESIGNS, monthCalendar } from "../src/month.ts";
 import { findCalendarThemes } from "../src/names.ts";
 import { PRESET_NAMES, WORDS, type Lang } from "../scripts/words.ts";
+import { presetSettings, TURN_BUTTONS, TURNS } from "./choices.ts";
 import { embedCode, frameAddress, frameCode, iconDraw, iconQuery, type IconChoice } from "./embed-code.ts";
 
 const lang: Lang = document.documentElement.lang === "ja" ? "ja" : "en";
@@ -38,8 +39,7 @@ const scheme = (): "light" | "dark" => {
 };
 const theme = (): CalendarTheme => (CALENDAR_THEMES as readonly string[]).includes(address.get("theme") ?? "") ? (address.get("theme") as CalendarTheme) : "squircle";
 const flip = (): CalendarFlip => ((CALENDAR_FLIPS as readonly string[]).includes(address.get("flip") ?? "") ? address.get("flip") : "tear-down") as CalendarFlip;
-const turns = [0, -8, 8, -15];
-const look = () => ({ housing: address.get("housing") === "circle" ? ("circle" as const) : undefined, rings: address.get("rings") === "1" ? true : undefined, turn: turns.includes(Number(address.get("turn"))) && Number(address.get("turn")) !== 0 ? Number(address.get("turn")) : undefined });
+const look = () => ({ housing: address.get("housing") === "circle" ? ("circle" as const) : undefined, rings: address.get("rings") === "1" ? true : undefined, turn: TURNS.includes(Number(address.get("turn"))) && Number(address.get("turn")) !== 0 ? Number(address.get("turn")) : undefined });
 
 function options(d: FlipDate, t: CalendarTheme, extra: Partial<CalendarIconOptions> = {}): CalendarIconOptions {
   const l = look();
@@ -65,7 +65,7 @@ function seg(id: string, items: ReadonlyArray<readonly [string, string]>, key: s
 seg("seg-flip", CALENDAR_FLIPS.map((f) => [f, CALENDAR_FLIP_LABELS[f][lang]] as const), "flip");
 seg("seg-housing", [["square", say.square], ["circle", say.circle]], "housing");
 seg("seg-rings", [["0", say.off], ["1", say.on]], "rings");
-seg("seg-turn", turns.map((t) => [String(t), t === 0 ? "0°" : `${t > 0 ? "+" : "−"}${Math.abs(t)}°`] as const), "turn");
+seg("seg-turn", TURN_BUTTONS, "turn");
 seg("seg-week", [["sunday", say.sunday], ["monday", say.monday]], "week");
 seg("seg-notes", [["0", say.off], ["1", say.on]], "notes");
 const presetHost = $("seg-preset");
@@ -74,10 +74,7 @@ presetHost.replaceChildren(...Object.keys(CALENDAR_PRESETS).map((name) => {
   button.type = "button";
   button.dataset.preset = name;
   button.textContent = PRESET_NAMES[name]![lang];
-  button.addEventListener("click", () => {
-    const p = CALENDAR_PRESETS[calendarPresetOf(name)!] as { housing?: string; rings?: boolean; turn?: number };
-    address.setMany({ housing: p.housing ?? "square", rings: p.rings ? "1" : "0", turn: String(p.turn ?? 0) });
-  });
+  button.addEventListener("click", () => address.setMany(presetSettings(name)));
   return button;
 }));
 
