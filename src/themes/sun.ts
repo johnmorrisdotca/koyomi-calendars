@@ -47,7 +47,7 @@ export const theme: Def = {
       `<path d="M6 36V12a6 6 0 0 1 6-6H348a6 6 0 0 1 6 6V36Z" fill="${k.strip}"/>` +
       `<path d="M6 36H354" stroke="${k.muted}" stroke-width="1.2" stroke-dasharray="2.5 3"/>` +
       halves +
-      sideColumns(c, k, SUN_LEFT, SUN_RIGHT, false) +
+      sideColumns(c, k, SUN_LEFT, SUN_RIGHT, false, 336) +
       (split
         ? weekendNumerals(c, k, uid, { saturday: k.ink, sunday: k.ink }, 150)
         : part("day", digits(p.day, cx, centre, n.h, n.sw, k.ink, BIG))) +

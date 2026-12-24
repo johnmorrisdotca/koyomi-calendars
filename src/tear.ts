@@ -82,8 +82,8 @@ export function japaneseCells(box: Rect, d: DayInfo, ja: boolean, k: TearColours
 
 /** The holiday of a side column, in red, in whatever room is left (a day with none leaves it empty). */
 export function holidayCell(box: Rect, d: DayInfo, ja: boolean, k: TearColours, size: number, top: number): string {
-  if (!d.holiday) return "";
   const room = box[1] + box[3] - top;
+  if (!d.holiday || room <= 0) return "";
   const cx = box[0] + box[2] / 2;
   if (ja) {
     const chars = [...d.holiday];
@@ -125,15 +125,21 @@ export function weekendNumerals(c: Ctx, k: TearColours, uid: string, inks: { sat
 }
 
 /** The corner pieces both tear-off pages put in a page's two side columns: the weekday and month (and for a weekend page, one column each for the Saturday and the Sunday). */
-export function sideColumns(c: Ctx, k: TearColours, left: Rect, right: Rect, date: boolean): string {
+export function sideColumns(c: Ctx, k: TearColours, left: Rect, right: Rect, date: boolean, foot: number): string {
   if (!c.x.columns) return "";
   const { ja, day } = c.x;
   const size = 38;
   if (c.x.split) {
     const side = (box: Rect, d: DayInfo, ink: DayInfo["ink"]) => {
       const e = { ...d, ink };
-      const w = weekdayCell(box, e, ja, k, 32);
-      const m = monthCell(box, e, ja, k, 28, w.end + 14);
+      let w = weekdayCell(box, e, ja, k, 32);
+      let m = monthCell(box, e, ja, k, 28, w.end + 14);
+      // A long weekday and month would run off the paper: both shrink by the same share.
+      if (m.end > foot) {
+        const share = (foot - box[1] - 14) / (m.end - box[1] - 14);
+        w = weekdayCell(box, e, ja, k, 32 * share);
+        m = monthCell(box, e, ja, k, 28 * share, w.end + 14);
+      }
       return w.markup + m.markup + holidayCell(box, e, ja, k, 20, m.end + 14);
     };
     return `<g data-part="side">${side(left, c.x.split.saturday, "blue")}${side(right, c.x.split.sunday, "red")}</g>`;

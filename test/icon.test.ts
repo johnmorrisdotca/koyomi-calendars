@@ -313,3 +313,19 @@ test("the squircle's year keeps the family's room (3% of the width) above the bo
     }
   }
 });
+
+const sizes = (svg: string) => [...svg.matchAll(/font-size="(-?[\d.]+)"/g)].map((m) => Number(m[1]));
+
+test("a side column with no room left for a holiday leaves it out, and never writes a size below zero", () => {
+  for (const theme of WEEKEND_THEMES) {
+    const svg = calendarIcon({ theme, month: 5, day: 2, year: 2026, locale: "vi", japanese: true, weekend: "split" });
+    assert.ok(sizes(svg).every((size) => size > 0), `${theme}: ${sizes(svg)}`);
+  }
+});
+
+test("long weekday and month names of a weekend page shrink to stay on the paper", () => {
+  const svg = calendarIcon({ theme: "sun", month: 5, day: 2, year: 2026, locale: "vi", weekend: "split" });
+  const spines = [...svg.matchAll(/translate\([\d.]+ ([\d.]+)\) rotate\(90\)"><text [^>]*font-size="([\d.]+)"[^>]*>([^<]+)</g)];
+  assert.equal(spines.length, 4);
+  for (const [, top, size, word] of spines) assert.ok(Number(top) + [...word!].length * 0.7 * Number(size) <= 342, `${word} starts at ${top} at size ${size}`);
+});

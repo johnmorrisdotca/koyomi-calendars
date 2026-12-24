@@ -45,7 +45,7 @@ export const theme: Def = {
       rect(6, 6, 308, 46, 23, `url(#${uid}-r)`, `stroke="${k.edge}" stroke-width="1.4"`) +
       `<path d="M30 20H290M30 33H290" stroke="${k.edge}" stroke-width="1.2" opacity=".8"/>` +
       `<g fill="${k.dot}">${dots}</g>` +
-      sideColumns(c, k, ROLL_LEFT, ROLL_RIGHT, true) +
+      sideColumns(c, k, ROLL_LEFT, ROLL_RIGHT, true, 428) +
       (c.l.split
         ? weekendNumerals(c, k, uid, { saturday: k.blue, sunday: k.red }, 150)
         : part("day", digits(p.day, cx, centre, n.h, n.sw, inkOf(k, x.day.ink), BIG))) +
