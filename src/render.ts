@@ -18,7 +18,7 @@ function unsafeMark(mark: string): boolean {
     .replace(/&#(x[0-9a-f]+|\d+);?/gi, (_, code: string) => String.fromCharCode(Number(code[0]!.toLowerCase() === "x" ? `0${code}` : code)))
     .replace(/&colon;/g, ":")
     .replace(/&(Tab|NewLine);|[\t\n\r]/g, "");
-  return UNSAFE_MARK.test(mark) || /[/"']on[a-z]+\s*=/i.test(attributes) || /javascript:/i.test(read);
+  return UNSAFE_MARK.test(mark) || /<[a-z][^<>]*[/"']on[a-z]+\s*=/i.test(attributes) || /javascript:/i.test(read);
 }
 
 /** `pick` is called after the date is checked and before the size is: it names the theme (and may refuse an unknown one). */

@@ -369,4 +369,6 @@ test("a mark is refused however its script or event attribute is written", () =>
     '<a href="&#x6A;avascript:alert(1)"/>', '<a href="&#106avascript&colon;alert(1)"/>', '<a href="java&#10;script:alert(1)"/>', '<a href="java&Tab;script:alert(1)"/>',
   ]) assert.throws(() => draw(bad), /mark/, bad);
   for (const fine of ['<a data-note="one=1"><circle r="9"/></a>', '<path d="M0 0h9" data-on="on"/>', "<text>Moon &#38; sun</text>", "<svg:circle r=\"9\"/>"]) assert.ok(draw(fine).includes(fine), fine);
+  // Words between tags are not an attribute, whatever they look like.
+  assert.ok(draw(`<text>and/on = "off"</text><a data-a="one=1"/>`).startsWith("<svg"));
 });
