@@ -380,3 +380,9 @@ test("a mark is refused however its script or event attribute is written", () =>
     '<text>set onclick="x" here</text>', "<title>Learn JavaScript: the guide</title>", "<style-guide/>", "<objective/>", '<text>and/on = "off"</text>',
   ]) assert.ok(draw(fine).includes(fine), fine);
 });
+
+test("a long mark is checked in a time that grows with its length only", () => {
+  const started = performance.now();
+  for (const piece of ["<a ", "<a b=c ", '<a b="']) calendarIcon({ theme: "sun", month: 3, day: 20, mark: piece.repeat(30_000) });
+  assert.ok(performance.now() - started < 3000);
+});

@@ -15,18 +15,21 @@ const ATTRIBUTE = /[\s/]*([^\s/>][^\s/>=]*)(?:\s*=\s*("[^"]*"|'[^']*'|[^\s>]+))?
 /** True for markup that could run code. A check against mistakes, not a sanitizer: `mark` is the caller's own drawing. */
 function unsafeMark(mark: string): boolean {
   // Every "<name" is read as a tag, also one in a comment or a quoted value, so that nothing before a tag can hide it.
+  // Where the reading of one tag comes to a place that an earlier one reached, the rest is already checked.
+  const reached = new Set<number>();
   for (const tag of mark.matchAll(/<([^\s<>/!?][^\s<>/]*)/g)) {
     if (UNSAFE_ELEMENT.test(tag[1]!)) return true;
     ATTRIBUTE.lastIndex = tag.index + tag[0].length;
     for (let found = ATTRIBUTE.exec(mark); found; found = ATTRIBUTE.exec(mark)) {
       const [, name, value] = found;
-      if (value === undefined) continue;
       // An address may be written with character references, tabs or line breaks.
-      const read = value
+      const read = (value ?? "")
         .replace(/&#(x[0-9a-f]+|\d+);?/gi, (_, code: string) => String.fromCharCode(Number(code[0]!.toLowerCase() === "x" ? `0${code}` : code)))
         .replace(/&colon;/g, ":")
         .replace(/&(Tab|NewLine);|[\t\n\r]/g, "");
-      if (/^on[a-z]+$/i.test(name!) || /javascript:/i.test(read)) return true;
+      if (value !== undefined && (/^on[a-z]+$/i.test(name!) || /javascript:/i.test(read))) return true;
+      if (reached.has(ATTRIBUTE.lastIndex)) break;
+      reached.add(ATTRIBUTE.lastIndex);
     }
   }
   return false;
