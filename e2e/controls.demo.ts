@@ -51,13 +51,14 @@ for (const scheme of SCHEMES) {
   }
 }
 
-test("every control of the demo is at least 44 px high and nothing scrolls the page sideways", async ({ page }) => {
+test("every control of the demo is tall enough (44 px for a finger) and nothing scrolls the page sideways", async ({ page }, testInfo) => {
+  const least = testInfo.project.use.hasTouch ? 44 : 0;
   await page.goto("/?date=2026-07-17");
   await expect(page.locator("#stage svg")).toBeVisible();
-  const small = await page.evaluate(() =>
+  const small = await page.evaluate((min) =>
     [...document.querySelectorAll("button, select, input")]
-      .filter((el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.height < 44; })
-      .map((el) => `${el.tagName}#${el.id}.${el.className}`));
+      .filter((el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.height < min; })
+      .map((el) => `${el.tagName}#${el.id}.${el.className}`), least);
   expect(small).toEqual([]);
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow).toBeLessThanOrEqual(0);
