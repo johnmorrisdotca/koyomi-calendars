@@ -32,6 +32,8 @@ export const theme: Def = {
     // A long month name is fitted to the card. Its width is stated too, because fonts differ by a third.
     const letters = p.monthUp.replace(/\p{M}/gu, "").length;
     const long = letters > 9;
+    // Stacked Tibetan letters are narrower than reckoned, and stretching them pushes their strokes off the card.
+    const stretch = long && !/\p{sc=Tibetan}/u.test(p.monthUp);
     return (
       `<defs><linearGradient id="${uid}-t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${k.from}"/><stop offset="1" stop-color="${k.to}"/></linearGradient>` +
       `<linearGradient id="${uid}-s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="${dark ? ".1" : ".28"}"/><stop offset=".55" stop-color="#ffffff" stop-opacity="0"/></linearGradient></defs>` +
@@ -41,7 +43,7 @@ export const theme: Def = {
       rect(44, 56, 168, 156, 26, k.paper) +
       topRound(44, 56, 168, 58, 26, k.band) +
       (rings ? "" : tab(92) + tab(164)) +
-      part("month", tx(x + w / 2, 106, p.monthUp, long ? 150 / (letters * 0.74) : 22, "#ffffff", 800, { spacing: 1.5, width: long ? 160 : undefined })) +
+      part("month", tx(x + w / 2, 106, p.monthUp, long ? 150 / (letters * 0.74) : 22, "#ffffff", 800, { spacing: 1.5, width: stretch ? 160 : undefined })) +
       part("day", dayText(x + w / 2, db!, p.day, size, k.ink, 800)) +
       part("year", tx(x + w / 2, yb!, p.year, 18, k.muted, 700))
     );

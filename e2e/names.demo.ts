@@ -32,6 +32,8 @@ test("every language's month and weekday stay on the card", async ({ page, isMob
       const toDrawing = root.getScreenCTM()!.inverse();
       return [...root.querySelectorAll(name!.startsWith("squircle") ? '[data-part="month"] text, text[data-part="month"]' : '[data-part="side"] text')].flatMap((text) => {
         const box = text.getBoundingClientRect();
+        // A script with no font on this machine is not drawn, and has no box to measure.
+        if (box.width === 0) return [];
         const from = new DOMPoint(box.left, box.top).matrixTransform(toDrawing);
         const to = new DOMPoint(box.right, box.bottom).matrixTransform(toDrawing);
         const by = Math.max(card.left - from.x, to.x - card.right, card.top - from.y, to.y - card.bottom);
