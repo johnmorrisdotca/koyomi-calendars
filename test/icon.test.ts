@@ -340,3 +340,10 @@ test("the desk's month grid is right in the years 1 to 99", () => {
   const cells = (year: number) => [...calendarIcon({ theme: "desk", month: 2, day: 1, year }).matchAll(/<text x="([\d.]+)" y="([\d.]+)" text-anchor="middle" font-size="7.2"[^>]*>(\d+)</g)].map((m) => m.slice(1).join(" "));
   for (const year of [1, 4, 99]) assert.deepEqual(cells(year), cells(year + 400), String(year));
 });
+
+test("a holiday on a page with no weekday has a place to stand", () => {
+  for (const date of [{ month: 1, day: 1 }, { month: 2, day: 30, year: 2026 }]) {
+    const svg = calendarIcon({ theme: "plain", ...date, holidays: { "01-01": "Holiday", "02-30": "Holiday" } });
+    assert.ok(svg.includes(">Holiday<") && !svg.includes("NaN"), `${date.month}/${date.day}`);
+  }
+});

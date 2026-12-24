@@ -49,7 +49,7 @@ export const theme: Def = {
     const label = x.ja
       ? `<text x="60" y="326" font-size="${size}" font-family="${SANS}" font-weight="500" fill="${k.ink}">${p.year ? `<tspan data-part="year">${p.year}</tspan><tspan font-size="${size - 4}">年</tspan>` : ""}<tspan data-part="month" font-size="${p.year ? size - 4 : size}">${month}月</tspan></text>`
       : `<text x="60" y="326" font-size="${r2(size)}" font-family="${SANS}" font-weight="500" fill="${k.ink}"><tspan data-part="month">${esc(p.monthShort)}</tspan>${p.year ? `<tspan data-part="year" dx="${r2(size * 0.3)}">${esc(p.year)}</tspan>` : ""}</text>`;
-    const holiday = x.day.holiday ? tx(cx, wb! + 6 + 14 * CAP + 8, x.day.holiday, fit(x.day.holiday, 14, pw, x.ja ? 1 : 0.6), k.red, 600) : "";
+    const holiday = x.day.holiday ? tx(cx, (wb ?? db!) + 6 + 14 * CAP + 8, x.day.holiday, fit(x.day.holiday, 14, pw, x.ja ? 1 : 0.6), k.red, 600) : "";
     const moon = x.moon && yearNo !== undefined && p.weekday !== "" ? moonGlyph(236, 316, 12, calendarMoon(yearNo, month, dayNo), k.ink, k.paper) : "";
     return (
       `<defs><linearGradient id="${uid}-m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${k.stripHi}"/><stop offset="1" stop-color="${k.strip}"/></linearGradient></defs>` +
