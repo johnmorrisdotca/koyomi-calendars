@@ -53,7 +53,7 @@ Icons made from the same theme, date, year and scheme share their internal ids, 
 
 ## Size and bundles
 
-If a page loads more than it needs, check the import: the main import carries all 18 designs (about 49 kB), and each design is available from `themes/<name>`. See [Sizes and bundles](sizes-and-bundles.md).
+If a page loads more than it needs, check the import: the main import carries all 18 designs (about 50 kB), and each design is available from `themes/<name>`. See [Sizes and bundles](sizes-and-bundles.md).
 
 ## Questions
 

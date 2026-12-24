@@ -31,7 +31,7 @@ A page with no bundler can import the package's ES modules straight from a CDN. 
 </html>
 ```
 
-`calendarIcon` returns text, and `innerHTML` is safe for what the library draws: note and holiday text is escaped. Your code reads the date, once, and passes it in; the library never reads the clock. This page imports all 18 designs, which is about 49 kB minified.
+`calendarIcon` returns text, and `innerHTML` is safe for what the library draws: note and holiday text is escaped. Your code reads the date, once, and passes it in; the library never reads the clock. This page imports all 18 designs, which is about 50 kB minified.
 
 ## One design alone, from unpkg
 
