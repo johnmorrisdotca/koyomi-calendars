@@ -5,6 +5,22 @@
 ### Fixed
 
 - The demo and the builder open in Japanese for a visitor who asks for it: with `?lang=ja` in the address, with a saved choice, or with a browser set to Japanese. They always opened in English before.
+- A circle housing no longer hides the header of `cartoon` or the banner of `desk`, and rings on `roll` keep their metal colour. / 丸い枠を付けても `cartoon` の見出しと `desk` の帯が消えず、`roll` のリングは金属の色のままになります。
+- A holiday with no room in a weekend side column is left out instead of being drawn very large across the page. / 週末ページの両脇の欄に入らない祝日名は、大きな文字で重ねて描かず、表示しないようにしました。
+- A long month name no longer runs off the bottom of the `sun` and `roll` weekend pages. / `sun` と `roll` の週末ページで、長い月の名前が下にはみ出さなくなりました。
+- A long month name stays inside the `squircle` icon. / `squircle` で、長い月の名前がアイコンからはみ出さなくなりました。
+- `desk` draws the right small month for the years 1 to 99. / `desk` の小さな月の表が、1年から99年でも正しくなりました。
+- `plain` places a holiday correctly on a page with no weekday. / `plain` で、曜日のないページの祝日名が正しい位置に出るようになりました。
+- Weekdays in capitals follow the icon's language, so Turkish keeps its dotted İ. / 大文字の曜日はアイコンの言語の決まりに従うので、トルコ語の点のある İ が残ります。
+- Characters that SVG cannot hold are left out of holidays and notes, so a saved picture still opens. / SVG に入れられない文字は祝日名やメモから取り除くので、保存した画像が開けなくなりません。
+- `mark` refuses more ways of writing a script. / `mark` は、スクリプトの書き方をさらに多く受け付けないようになりました。
+- `addDays` counts a day past the end of December, or month 13, into the next year. / `addDays` は、12月の終わりを過ぎた日や13月を次の年として数えます。
+- The builder opens when the size in its address is out of range. / アドレスの大きさが範囲の外でも、ビルダーが開くようになりました。
+- In the demo, a design chosen while the page is turning stays on the stage. / デモで、ページをめくっている間に選んだデザインが、そのまま表示されるようになりました。
+
+### Changed
+
+- Icons and month pages are drawn many times faster after the first one. / アイコンと月のページは、2つ目からずっと速く描けるようになりました。
 
 ## [0.5.0] - 2026-12-22
 
