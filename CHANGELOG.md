@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-25
+
 ### Fixed
 
 - The demo and the builder open in Japanese for a visitor who asks for it: with `?lang=ja` in the address, with a saved choice, or with a browser set to Japanese. They always opened in English before.
