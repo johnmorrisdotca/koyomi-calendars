@@ -52,6 +52,9 @@ export function checkFrame(o: CalendarIconOptions): { housing: CalendarHousing; 
   return { housing, rings, turn, colour: o.housingColour };
 }
 
+/** The id prefix for a part added round a drawing: `uid`, or `uid-f` where the drawing itself already has an id of that ending. */
+export const freeUid = (drawing: string, uid: string, ending: string): string => (drawing.includes(`id="${uid}-${ending}"`) ? `${uid}-f` : uid);
+
 /** Spiral rings standing across the top edge `at` (x, y, width) of a page: a dark hole in the page and a silver loop rising from it. */
 export function ringsMarkup(at: readonly [number, number, number], count: number, dark: boolean, uid: string): { markup: string; top: number } {
   const [x, y, w] = at;
@@ -90,9 +93,10 @@ export function frame(inner: string, box: Rect, o: { housing: CalendarHousing; t
     const cy = y + h / 2;
     const r = Math.hypot(w, h) / 2 / 0.88;
     const fill = o.colour ?? (o.dark ? "#2e4b5d" : "#80b8d6");
+    const id = `${freeUid(inner, o.uid, "h")}-h`;
     const disc =
-      `<defs><linearGradient id="${o.uid}-h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="${o.dark ? ".1" : ".3"}"/><stop offset=".6" stop-color="#ffffff" stop-opacity="0"/></linearGradient></defs>` +
-      `<circle cx="${r2(cx)}" cy="${r2(cy)}" r="${r2(r)}" fill="${fill}"/><circle cx="${r2(cx)}" cy="${r2(cy)}" r="${r2(r)}" fill="url(#${o.uid}-h)"/>`;
+      `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="${o.dark ? ".1" : ".3"}"/><stop offset=".6" stop-color="#ffffff" stop-opacity="0"/></linearGradient></defs>` +
+      `<circle cx="${r2(cx)}" cy="${r2(cy)}" r="${r2(r)}" fill="${fill}"/><circle cx="${r2(cx)}" cy="${r2(cy)}" r="${r2(r)}" fill="url(#${id})"/>`;
     markup = disc + markup;
     [x, y, w, h] = [cx - r, cy - r, 2 * r, 2 * r];
   }

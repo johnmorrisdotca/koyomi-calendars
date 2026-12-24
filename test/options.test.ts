@@ -81,3 +81,12 @@ test("bad options are refused", () => {
   bad({ housing: "circle", housingColour: "<script>" });
   bad({ preset: "nope" });
 });
+
+test("no option gives one icon two things with the same id", () => {
+  for (const theme of CALENDAR_THEMES) for (const scheme of ["light", "dark"] as const) {
+    const svg = calendarIcon({ theme, ...base, scheme, housing: "circle", rings: true, weekend: "split" });
+    const ids = [...svg.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]!);
+    assert.equal(new Set(ids).size, ids.length, `${theme}: ${ids}`);
+    for (const [, id] of svg.matchAll(/url\(#([^)]+)\)/g)) assert.ok(ids.includes(id!), `${theme}: ${id}`);
+  }
+});

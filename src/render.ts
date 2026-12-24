@@ -5,7 +5,7 @@ import type { CalendarIconOptions, Def, Extras } from "./types.ts";
 import type { CalendarTheme } from "./names.ts";
 import { calendarWeekend, dateParts, localeOf } from "./date.ts";
 import { esc, r1, r2 } from "./kit.ts";
-import { checkFrame, frame, ringsMarkup } from "./frame.ts";
+import { checkFrame, frame, freeUid, ringsMarkup } from "./frame.ts";
 import { CALENDAR_PRESETS, calendarPresetOf } from "./presets.ts";
 
 const UNSAFE_MARK = /<\s*(script|style|foreignObject|iframe|object|embed)|\son[a-z]+\s*=|javascript:/i;
@@ -42,7 +42,7 @@ export function renderIcon(given: CalendarIconOptions, pick: (theme: string | un
   const ringsOn = framed !== null && framed.rings !== 0 && def.rings !== undefined;
   const body = def.draw({ p: parts, dark, uid, month, dayNo: day, yearNo: options.year, l: def.layout(parts.year !== "", pair !== null), x: extras, rings: ringsOn });
   if (framed !== null && (ringsOn || framed.housing !== "square" || framed.turn !== 0)) {
-    const rings = ringsOn ? ringsMarkup(def.rings!, framed.rings, dark, uid) : null;
+    const rings = ringsOn ? ringsMarkup(def.rings!, framed.rings, dark, freeUid(body, uid, "r")) : null;
     const done = frame(rings ? body + rings.markup : body, def.box, { housing: framed.housing, turn: framed.turn, colour: framed.colour, dark, uid, ringsTop: rings?.top });
     const [fx, fy, fw, fh] = done.box;
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${r2(fx)} ${r2(fy)} ${r2(fw)} ${r2(fh)}" width="${r1(size)}" height="${Math.round((size * fh) / fw)}" role="img" aria-label="${esc(label)}"><title>${esc(label)}</title>${done.markup}</svg>`;
