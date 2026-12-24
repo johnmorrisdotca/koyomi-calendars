@@ -56,7 +56,7 @@ export function renderDemo(lang: Lang, sizeRows: string): string {
   let body = readFileSync(new URL("../demo/index.html", import.meta.url), "utf8");
   body = body.slice(body.indexOf("<!--family:header-->") + "<!--family:header-->".length, body.indexOf("<!--family:footer-->"));
   body = body.replace("{{sizeRows}}", sizeRows).replace(/\{\{(\w+)\}\}/g, (whole, key: string) => (key in w && typeof (w as Record<string, unknown>)[key] === "string" ? ((w as unknown as Record<string, string>)[key] as string) : whole));
-  const links = [{ href: "builder.html", say: "builderLink" }, { href: lang === "ja" ? "../docs/ja/index.html" : "docs/index.html", say: "docs" }];
+  const links = [{ href: "builder.html", say: "builderLink" }, { href: lang === "ja" ? "../docs/ja/index.html" : "docs/index.html", say: "docs" }, { href: `${root}api.html`, say: "api" }];
   return shell(lang, root, "index.html", links, body, "demo.js");
 }
 
@@ -67,7 +67,7 @@ export function renderBuilder(lang: Lang): string {
   let body = readFileSync(new URL("../demo/builder.html", import.meta.url), "utf8");
   body = body.slice(body.indexOf("<!--family:header-->") + "<!--family:header-->".length, body.indexOf("<!--family:footer-->"));
   body = body.replace(/\{\{(\w+)\}\}/g, (whole, key: string) => (key in w && typeof (w as Record<string, unknown>)[key] === "string" ? ((w as unknown as Record<string, string>)[key] as string) : whole));
-  const links = [{ href: "index.html", say: "demoLink" }, { href: lang === "ja" ? "../docs/ja/index.html" : "docs/index.html", say: "docs" }];
+  const links = [{ href: "index.html", say: "demoLink" }, { href: lang === "ja" ? "../docs/ja/index.html" : "docs/index.html", say: "docs" }, { href: `${root}api.html`, say: "api" }];
   return shell(lang, root, "builder.html", links, body, "builder.js");
 }
 
