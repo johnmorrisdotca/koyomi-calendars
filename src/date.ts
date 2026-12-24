@@ -89,14 +89,28 @@ export function localeOf(value: string | undefined): string {
   }
 }
 
+// Building a formatter takes far longer than using one, and every icon and month page asks for the same few.
+const formats = new Map<string, Intl.DateTimeFormat>();
+
+export function formatWord(locale: string, field: "month" | "weekday", width: "long" | "short" | "narrow", date: Date): string {
+  const key = `${locale} ${field} ${width}`;
+  let format = formats.get(key);
+  if (!format) {
+    // A locale comes from outside, so the store is emptied rather than left to grow.
+    if (formats.size >= 200) formats.clear();
+    format = new Intl.DateTimeFormat(locale, { [field]: width, calendar: "gregory", timeZone: "UTC" });
+    formats.set(key, format);
+  }
+  return format.format(date);
+}
+
 export function dateParts(month: number, day: number, year: number | undefined, locale: string): Parts {
   const first = utc(year ?? 2000, month, 1);
   const date = utc(year ?? 2000, month, day);
-  const fmt = (when: Date, o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(locale, { ...o, calendar: "gregory", timeZone: "UTC" }).format(when);
-  const monthLong = fmt(first, { month: "long" });
-  const monthShort = fmt(first, { month: "short" });
+  const monthLong = formatWord(locale, "month", "long", first);
+  const monthShort = formatWord(locale, "month", "short", first);
   // A day the month does not have (30 February) has no weekday.
-  const weekday = year === undefined || date.getUTCMonth() !== month - 1 ? "" : fmt(date, { weekday: "long" });
+  const weekday = year === undefined || date.getUTCMonth() !== month - 1 ? "" : formatWord(locale, "weekday", "long", date);
   const yearText = year === undefined ? "" : String(year);
   const up = (s: string) => s.toLocaleUpperCase(locale);
   const label = new Intl.Locale(locale).language === "ja"

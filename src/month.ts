@@ -4,7 +4,7 @@
 
 import { BLACK, CJK, esc, fit, part, r2, rect, SANS, topRound, tx } from "./kit.ts";
 import { ringsMarkup } from "./frame.ts";
-import { localeOf, utc } from "./date.ts";
+import { formatWord, localeOf, utc } from "./date.ts";
 import type { Rect } from "./types.ts";
 
 /**
@@ -208,13 +208,12 @@ function words(year: number, month: number, weekStart: WeekStart, locale: string
   const language = new Intl.Locale(locale).language;
   const ja = language === "ja";
   const yearFirst = YEAR_FIRST.has(language);
-  const fmt = (o: Intl.DateTimeFormatOptions, d: Date) => new Intl.DateTimeFormat(locale, { ...o, calendar: "gregory", timeZone: "UTC" }).format(d);
   const m = utc(year, month, 1);
   const up = (s: string) => s.toLocaleUpperCase(locale);
-  const monthShort = up(fmt({ month: "short" }, m));
-  const monthLong = fmt({ month: "long" }, m);
+  const monthShort = up(formatWord(locale, "month", "short", m));
+  const monthLong = formatWord(locale, "month", "long", m);
   const yearText = ja ? `${year}年` : String(year);
-  const list = (width: "short" | "narrow") => Array.from({ length: 7 }, (_, i) => fmt({ weekday: width }, new Date(Date.UTC(2023, 0, 1 + ((i + (weekStart === "monday" ? 1 : 0)) % 7)))));
+  const list = (width: "short" | "narrow") => Array.from({ length: 7 }, (_, i) => formatWord(locale, "weekday", width, new Date(Date.UTC(2023, 0, 1 + ((i + (weekStart === "monday" ? 1 : 0)) % 7)))));
   const title = ja ? `${year}年${month}月` : yearFirst ? `${year} ${monthLong}` : `${monthLong} ${year}`;
   return { ja, yearFirst, monthShort, monthLong, year: yearText, weekdays: list("short").map(up), narrow: list("narrow").map(up), title, label: title };
 }

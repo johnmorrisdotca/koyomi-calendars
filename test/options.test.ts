@@ -90,3 +90,9 @@ test("no option gives one icon two things with the same id", () => {
     for (const [, id] of svg.matchAll(/url\(#([^)]+)\)/g)) assert.ok(ids.includes(id!), `${theme}: ${id}`);
   }
 });
+
+test("the words stay right after more locales than are kept have been asked for", () => {
+  const first = calendarIcon({ year: 2026, month: 11, day: 3, locale: "fr" });
+  for (let i = 0; i < 260; i++) calendarIcon({ year: 2026, month: 11, day: 3, locale: `en-x-${String(i).padStart(3, "0")}` });
+  assert.equal(calendarIcon({ year: 2026, month: 11, day: 3, locale: "fr" }), first);
+});
