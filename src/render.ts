@@ -8,7 +8,18 @@ import { esc, r1, r2 } from "./kit.ts";
 import { checkFrame, frame, freeUid, ringsMarkup } from "./frame.ts";
 import { CALENDAR_PRESETS, calendarPresetOf } from "./presets.ts";
 
-const UNSAFE_MARK = /<\s*(script|style|foreignObject|iframe|object|embed)|\son[a-z]+\s*=|javascript:/i;
+const UNSAFE_MARK = /<\s*(?:[\w-]+:)?(?:script|style|foreignObject|iframe|object|embed)|\son[a-z]+\s*=|javascript:/i;
+
+/** True for markup that could run code. A check against mistakes, not a sanitizer: `mark` is the caller's own drawing. */
+function unsafeMark(mark: string): boolean {
+  // A browser also reads an attribute that follows a slash or a quote, and an address written with character references, tabs or line breaks.
+  const attributes = mark.replace(/=\s*("[^"]*"|'[^']*')/g, '=""');
+  const read = mark
+    .replace(/&#(x[0-9a-f]+|\d+);?/gi, (_, code: string) => String.fromCharCode(Number(code[0]!.toLowerCase() === "x" ? `0${code}` : code)))
+    .replace(/&colon;/g, ":")
+    .replace(/&(Tab|NewLine);|[\t\n\r]/g, "");
+  return UNSAFE_MARK.test(mark) || /[/"']on[a-z]+\s*=/i.test(attributes) || /javascript:/i.test(read);
+}
 
 /** `pick` is called after the date is checked and before the size is: it names the theme (and may refuse an unknown one). */
 export function renderIcon(given: CalendarIconOptions, pick: (theme: string | undefined) => readonly [CalendarTheme, Def]): string {
@@ -26,7 +37,7 @@ export function renderIcon(given: CalendarIconOptions, pick: (theme: string | un
   const size = options.size ?? 96;
   if (!Number.isFinite(size) || size < 16 || size > 1024) throw new RangeError("size must be 16–1024");
   if (options.weekend !== undefined && options.weekend !== "split") throw new RangeError(`unknown weekend page: ${String(options.weekend)}`);
-  if (options.mark !== undefined && UNSAFE_MARK.test(options.mark)) throw new RangeError("mark must be plain SVG shapes: no script, style, event attribute or foreign object");
+  if (options.mark !== undefined && unsafeMark(options.mark)) throw new RangeError("mark must be plain SVG shapes: no script, style, event attribute or foreign object");
   const parts = dateParts(month, day, options.year, locale);
   const ja = new Intl.Locale(locale).language === "ja";
   const pair = options.weekend === "split" && def.weekend && options.year !== undefined ? calendarWeekend(options.year, month, day) : null;
