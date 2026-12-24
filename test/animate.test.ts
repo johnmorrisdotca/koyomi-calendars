@@ -152,3 +152,9 @@ test("an unknown flip or a failed render or animation setup leaves the existing 
   assert.deepEqual(host.style, { position: "", perspective: "120px" });
   assert.equal(host.replaceChildren.mock.calls.length, 0);
 });
+
+test("a day past the end of its month or year counts on, as the calendar does", () => {
+  assert.deepEqual(addDays({ year: 2026, month: 12, day: 32 }, 0), { year: 2027, month: 1, day: 1 });
+  assert.deepEqual(addDays({ year: 2026, month: 13, day: 1 }, 0), { year: 2027, month: 1, day: 1 });
+  assert.deepEqual(addDays({ year: 2027, month: 2, day: 29 }, 0), { year: 2027, month: 3, day: 1 });
+});

@@ -4,7 +4,7 @@
 
 import { BLACK, CJK, esc, fit, part, r2, rect, SANS, topRound, tx } from "./kit.ts";
 import { ringsMarkup } from "./frame.ts";
-import { localeOf } from "./date.ts";
+import { localeOf, utc } from "./date.ts";
 import type { Rect } from "./types.ts";
 
 /**
@@ -151,12 +151,6 @@ export function daysInMonth(year: number, month: number): number {
   return [4, 6, 9, 11].includes(month) ? 30 : 31;
 }
 
-function at(year: number, month: number, day: number): Date {
-  const date = new Date(Date.UTC(2000, month - 1, day));
-  date.setUTCFullYear(year);
-  return date;
-}
-
 /**
  * The weeks of a month: whole weeks of seven, from the week of the 1st to the week of the last day.
  *
@@ -177,10 +171,10 @@ export function monthGrid(year: number, month: number, weekStart: WeekStart = "s
   if (!Number.isInteger(month) || month < 1 || month > 12) throw new RangeError("month must be an integer 1–12");
   if (weekStart !== "sunday" && weekStart !== "monday") throw new RangeError(`unknown week start: ${String(weekStart)}`);
   const count = daysInMonth(year, month);
-  const first = at(year, month, 1).getUTCDay();
+  const first = utc(year, month, 1).getUTCDay();
   const offset = (first - (weekStart === "monday" ? 1 : 0) + 7) % 7;
   const rows = Math.ceil((offset + count) / 7);
-  const start = at(year, month, 1).getTime() - offset * 86400000;
+  const start = utc(year, month, 1).getTime() - offset * 86400000;
   const weeks: MonthDay[][] = [];
   for (let w = 0; w < rows; w += 1) {
     const week: MonthDay[] = [];
@@ -215,7 +209,7 @@ function words(year: number, month: number, weekStart: WeekStart, locale: string
   const ja = language === "ja";
   const yearFirst = YEAR_FIRST.has(language);
   const fmt = (o: Intl.DateTimeFormatOptions, d: Date) => new Intl.DateTimeFormat(locale, { ...o, calendar: "gregory", timeZone: "UTC" }).format(d);
-  const m = at(year, month, 1);
+  const m = utc(year, month, 1);
   const up = (s: string) => s.toLocaleUpperCase(locale);
   const monthShort = up(fmt({ month: "short" }, m));
   const monthLong = fmt({ month: "long" }, m);

@@ -3,6 +3,8 @@
 // (any theme, any option, `calendarIcon` from the whole library or from one theme alone), and it moves the sheet. The whole icon is the sheet.
 // `prefers-reduced-motion` is respected: the new date just appears.
 
+import { utc } from "./date.ts";
+
 /**
  * The four ways a page turns: `tear-down`, `fly-up`, `rip-corner` and `flip-down`.
  * @example
@@ -57,12 +59,6 @@ export interface FlipDate {
   day: number;
 }
 
-function at(date: FlipDate): Date {
-  const d = new Date(Date.UTC(2000, date.month - 1, date.day));
-  d.setUTCFullYear(date.year);
-  return d;
-}
-
 /**
  * The date `days` after (or before, when negative) `date`: across months, years and leap days.
  *
@@ -77,7 +73,7 @@ function at(date: FlipDate): Date {
  * ```
  */
 export function addDays(date: FlipDate, days: number): FlipDate {
-  const d = at(date);
+  const d = utc(date.year, date.month, date.day);
   d.setUTCDate(d.getUTCDate() + days);
   return { year: d.getUTCFullYear(), month: d.getUTCMonth() + 1, day: d.getUTCDate() };
 }
@@ -122,8 +118,8 @@ export const previousDay = (date: FlipDate): FlipDate => addDays(date, -1);
  * ```
  */
 export function compareDays(from: FlipDate, to: FlipDate): -1 | 0 | 1 {
-  const a = at(from).getTime();
-  const b = at(to).getTime();
+  const a = utc(from.year, from.month, from.day).getTime();
+  const b = utc(to.year, to.month, to.day).getTime();
   return b < a ? -1 : b > a ? 1 : 0;
 }
 
