@@ -1,5 +1,5 @@
 import type { CalendarIconOptions, Def, Rect } from "../types.ts";
-import { fit, tx, dayText, CAP, stack, part, rect, topRound } from "../kit.ts";
+import { tx, dayText, CAP, stack, part, rect, topRound } from "../kit.ts";
 import { renderIcon } from "../render.ts";
 
 const SQUIRCLE: Rect = [44, 118, 168, 94];
@@ -29,6 +29,9 @@ export const theme: Def = {
     const size = p.year ? 80 : 90;
     const [db, yb] = stack(y, y + h, [[size * CAP, 0], ...(p.year ? [[18 * CAP, 7] as const] : [])]);
     const tab = (cx: number) => rect(cx - 9.5, 36, 19, 44, 9.5, k.tab) + rect(cx - 5, 44, 10, 28, 5, k.slot);
+    // A long month name is fitted to the card. Its width is stated too, because fonts differ by a third.
+    const letters = p.monthUp.replace(/\p{M}/gu, "").length;
+    const long = letters > 9;
     return (
       `<defs><linearGradient id="${uid}-t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${k.from}"/><stop offset="1" stop-color="${k.to}"/></linearGradient>` +
       `<linearGradient id="${uid}-s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="${dark ? ".1" : ".28"}"/><stop offset=".55" stop-color="#ffffff" stop-opacity="0"/></linearGradient></defs>` +
@@ -38,7 +41,7 @@ export const theme: Def = {
       rect(44, 56, 168, 156, 26, k.paper) +
       topRound(44, 56, 168, 58, 26, k.band) +
       (rings ? "" : tab(92) + tab(164)) +
-      part("month", tx(x + w / 2, 106, p.monthUp, fit(p.monthUp, 22, 230, 0.74), "#ffffff", 800, { spacing: 1.5 })) +
+      part("month", tx(x + w / 2, 106, p.monthUp, long ? 150 / (letters * 0.74) : 22, "#ffffff", 800, { spacing: 1.5, width: long ? 160 : undefined })) +
       part("day", dayText(x + w / 2, db!, p.day, size, k.ink, 800)) +
       part("year", tx(x + w / 2, yb!, p.year, 18, k.muted, 700))
     );

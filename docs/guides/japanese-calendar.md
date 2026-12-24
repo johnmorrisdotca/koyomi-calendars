@@ -126,7 +126,7 @@ console.log(named.includes("Canada Day"));
 
 ## The sun's disc, the columns and the moon
 
-`mark` replaces the red disc behind the day on `sun` with your own SVG shapes, drawn in a box from -100,-100 to 100,100: your own markup, written as given, with no scripts, styles, event attributes or foreign objects. `columns: false` leaves the side columns off `sun` and `roll`. `moon: false` leaves the moon phase off `plain`, which draws it when a year is given. `calendarMoon(year, month, day)` gives the phase in eighths of a lunation (0 new, 2 first quarter, 4 full, 6 last quarter), a mean lunation that can be a day out near the turn of a phase.
+`mark` replaces the red disc behind the day on `sun` with your own SVG shapes, drawn in a box from -100,-100 to 100,100: your own markup, written as given, with no scripts, styles, event attributes or foreign objects. That check catches mistakes and is not a sanitizer, so clean a mark from someone you do not trust with a sanitizer first. `columns: false` leaves the side columns off `sun` and `roll`. `moon: false` leaves the moon phase off `plain`, which draws it when a year is given. `calendarMoon(year, month, day)` gives the phase in eighths of a lunation (0 new, 2 first quarter, 4 full, 6 last quarter), a mean lunation that can be a day out near the turn of a phase.
 
 ```js
 import { calendarIcon, calendarMoon } from "@johnmorrisdotca/koyomi-calendars";

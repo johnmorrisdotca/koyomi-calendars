@@ -62,7 +62,7 @@ export function japaneseCells(box: Rect, d: DayInfo, ja: boolean, k: TearColours
   let y = bottom;
   let markup = "";
   if (d.oldDate) {
-    const value = d.oldDate.replace(/^(旧|OLD )/, "");
+    const value = d.oldDate.replace(/^(\u65e7|OLD )/, "");
     const size = fit(value, 20, box[2] - 2, 0.62);
     markup += tx(cx, y - 2, value, size, k.muted, 900);
     markup += tx(cx, y - 2 - size * 1.2, ja ? "旧暦" : "OLD", 11, k.muted, 800);
@@ -136,8 +136,9 @@ export function sideColumns(c: Ctx, k: TearColours, left: Rect, right: Rect, dat
       let m = monthCell(box, e, ja, k, 28, w.end + 14);
       // A long weekday and month would run off the paper: both shrink by the same share.
       if (m.end > foot) {
-        const share = (foot - box[1] - 14) / (m.end - box[1] - 14);
-        w = weekdayCell(box, e, ja, k, 32 * share);
+        // The letters can be wider than reckoned, so a little room is left over.
+        const share = (0.95 * (foot - box[1] - 14)) / (m.end - box[1] - 14);
+        w = weekdayCell([box[0], box[1], box[2], (w.end - box[1]) * share + 4], e, ja, k, 32 * share);
         m = monthCell(box, e, ja, k, 28 * share, w.end + 14);
       }
       return w.markup + m.markup + holidayCell(box, e, ja, k, 20, m.end + 14);

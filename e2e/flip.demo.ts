@@ -119,7 +119,10 @@ test.describe("reduced motion", () => {
 test("a design chosen while the page turns stays on the stage", async ({ page }) => {
   await page.goto("/?date=2026-07-17&theme=pins");
   await page.getByTestId("next").click();
+  // The turn's end is what would put the old design back, so the checks wait for it. It is kept in an object, or the call would wait for it here.
+  const turn = await page.locator('#stage [data-koyomi="sheet"]').evaluateHandle((sheet) => ({ ended: sheet.getAnimations()[0]!.finished.then(() => true, () => false) }));
   await page.locator('#gallery .tile[data-theme="roll"]').click();
+  await turn.evaluate((kept) => kept.ended);
   await expect(page.locator("#stage [data-koyomi]")).toHaveCount(0);
   await expect(page.locator("#stage svg")).toHaveAttribute("viewBox", "0 0 320 450");
 });

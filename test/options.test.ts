@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "vitest";
 import { CALENDAR_PRESETS, CALENDAR_THEMES, calendarIcon, calendarPresetOf } from "../src/index.ts";
-import { CJK } from "../src/kit.ts";
+import { formatWord } from "../src/date.ts";
 import type { CalendarTheme } from "../src/index.ts";
 
 const base = { month: 11, day: 2, year: 2026 } as const;
@@ -98,7 +98,26 @@ test("the words stay right after more locales than are kept have been asked for"
   assert.equal(calendarIcon({ year: 2026, month: 11, day: 3, locale: "fr" }), first);
 });
 
-// A bundler keeps a pattern's characters as they are written, and a page with no charset reads them as other ones: the script does not start.
-test("the pattern for wide characters is written in ASCII", () => {
-  assert.match(CJK.source, /^[\x20-\x7e]+$/);
+test("no more than 200 formatters are kept", () => {
+  const Real = Intl.DateTimeFormat;
+  let built = 0;
+  Intl.DateTimeFormat = class extends Real {
+    constructor(...args: ConstructorParameters<typeof Real>) {
+      super(...args);
+      built += 1;
+    }
+  } as typeof Real;
+  try {
+    const word = (locale: string) => formatWord(locale, "month", "long", new Date(0));
+    word("fr-x-first");
+    built = 0;
+    word("fr-x-first");
+    assert.equal(built, 0);
+    for (let i = 0; i < 200; i++) word(`en-x-more${i}`);
+    built = 0;
+    word("fr-x-first");
+    assert.equal(built, 1);
+  } finally {
+    Intl.DateTimeFormat = Real;
+  }
 });

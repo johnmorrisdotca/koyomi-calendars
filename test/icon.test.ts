@@ -335,6 +335,8 @@ test("a month name too long for the squircle is made smaller, any other keeps it
   const size = (month: number, locale: string) => Number(/data-part="month"><text [^>]*font-size="([\d.]+)"/.exec(calendarIcon({ theme: "squircle", month, day: 1, locale }))![1]);
   assert.equal(size(9, "en"), 22);
   assert.ok(size(12, "mn") < 17, "Mongolian December has 19 letters");
+  assert.match(calendarIcon({ theme: "squircle", month: 12, day: 1, locale: "mn" }), /textLength="160" lengthAdjust="spacingAndGlyphs"/);
+  assert.doesNotMatch(calendarIcon({ theme: "squircle", month: 9, day: 1 }), /textLength/);
 });
 
 test("the desk's month grid is right in the years 1 to 99", () => {
@@ -367,8 +369,14 @@ test("a mark is refused however its script or event attribute is written", () =>
   for (const bad of [
     '<image href="x"/onerror=alert(1)>', '<rect x="1"onload="a()"/>', "<img/src/onerror=alert(1)>", "<svg:script>a()</svg:script>",
     '<a href="&#x6A;avascript:alert(1)"/>', '<a href="&#106avascript&colon;alert(1)"/>', '<a href="java&#10;script:alert(1)"/>', '<a href="java&Tab;script:alert(1)"/>',
+    // Nothing before a tag hides it: not a quote in text, in a comment or in another tag that is never closed.
+    '<title>a="</title><image href="x"onerror="alert(1)"/>', '<!-- size=" --><image href="x"onerror="alert(1)"/>',
+    `<!--<a x='--><image onerror="alert(1)" y="'"/>`, '<!--><image href=x onerror=alert(1)>-->', '<image alt=a"b onerror=alert(1) href=x>',
+    "<image href=x <x onerror=alert(1)>", "<image =x onerror=alert(1)>",
+    '<x.y:script xmlns:x.y="http://www.w3.org/2000/svg">a()</x.y:script>', '<é:script xmlns:é="http://www.w3.org/2000/svg">a()</é:script>',
   ]) assert.throws(() => draw(bad), /mark/, bad);
-  for (const fine of ['<a data-note="one=1"><circle r="9"/></a>', '<path d="M0 0h9" data-on="on"/>', "<text>Moon &#38; sun</text>", "<svg:circle r=\"9\"/>"]) assert.ok(draw(fine).includes(fine), fine);
-  // Words between tags are not an attribute, whatever they look like.
-  assert.ok(draw(`<text>and/on = "off"</text><a data-a="one=1"/>`).startsWith("<svg"));
+  for (const fine of [
+    '<a data-note="one=1"><circle r="9"/></a>', '<path d="M0 0h9" data-on="on"/>', "<text>Moon &#38; sun</text>", '<svg:circle r="9"/>',
+    '<text>set onclick="x" here</text>', "<title>Learn JavaScript: the guide</title>", "<style-guide/>", "<objective/>", '<text>and/on = "off"</text>',
+  ]) assert.ok(draw(fine).includes(fine), fine);
 });

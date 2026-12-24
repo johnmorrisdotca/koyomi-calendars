@@ -8,17 +8,28 @@ import { esc, r1, r2 } from "./kit.ts";
 import { checkFrame, frame, freeUid, ringsMarkup } from "./frame.ts";
 import { CALENDAR_PRESETS, calendarPresetOf } from "./presets.ts";
 
-const UNSAFE_MARK = /<\s*(?:[\w-]+:)?(?:script|style|foreignObject|iframe|object|embed)|\son[a-z]+\s*=|javascript:/i;
+const UNSAFE_ELEMENT = /^(?:[^:]*:)?(?:script|style|foreignObject|iframe|object|embed)$/i;
+/** One attribute of a tag as an HTML parser reads it: after a space, a slash or nothing, with its value in quotes, bare or left out. */
+const ATTRIBUTE = /[\s/]*([^\s/>][^\s/>=]*)(?:\s*=\s*("[^"]*"|'[^']*'|[^\s>]+))?/y;
 
 /** True for markup that could run code. A check against mistakes, not a sanitizer: `mark` is the caller's own drawing. */
 function unsafeMark(mark: string): boolean {
-  // A browser also reads an attribute that follows a slash or a quote, and an address written with character references, tabs or line breaks.
-  const attributes = mark.replace(/=\s*("[^"]*"|'[^']*')/g, '=""');
-  const read = mark
-    .replace(/&#(x[0-9a-f]+|\d+);?/gi, (_, code: string) => String.fromCharCode(Number(code[0]!.toLowerCase() === "x" ? `0${code}` : code)))
-    .replace(/&colon;/g, ":")
-    .replace(/&(Tab|NewLine);|[\t\n\r]/g, "");
-  return UNSAFE_MARK.test(mark) || /<[a-z][^<>]*[/"']on[a-z]+\s*=/i.test(attributes) || /javascript:/i.test(read);
+  // Every "<name" is read as a tag, also one in a comment or a quoted value, so that nothing before a tag can hide it.
+  for (const tag of mark.matchAll(/<([^\s<>/!?][^\s<>/]*)/g)) {
+    if (UNSAFE_ELEMENT.test(tag[1]!)) return true;
+    ATTRIBUTE.lastIndex = tag.index + tag[0].length;
+    for (let found = ATTRIBUTE.exec(mark); found; found = ATTRIBUTE.exec(mark)) {
+      const [, name, value] = found;
+      if (value === undefined) continue;
+      // An address may be written with character references, tabs or line breaks.
+      const read = value
+        .replace(/&#(x[0-9a-f]+|\d+);?/gi, (_, code: string) => String.fromCharCode(Number(code[0]!.toLowerCase() === "x" ? `0${code}` : code)))
+        .replace(/&colon;/g, ":")
+        .replace(/&(Tab|NewLine);|[\t\n\r]/g, "");
+      if (/^on[a-z]+$/i.test(name!) || /javascript:/i.test(read)) return true;
+    }
+  }
+  return false;
 }
 
 /** `pick` is called after the date is checked and before the size is: it names the theme (and may refuse an unknown one). */

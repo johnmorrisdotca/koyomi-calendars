@@ -21,6 +21,8 @@ export interface TextOptions {
   stroke?: string;
   strokeWidth?: number;
   opacity?: number;
+  /** The width the text is drawn in, whatever the font: its letters and their spacing are fitted to it. */
+  width?: number;
 }
 
 export function tx(x: number, y: number, value: string, size: number, fill: string, weight: number, o: TextOptions = {}): string {
@@ -38,6 +40,7 @@ export function tx(x: number, y: number, value: string, size: number, fill: stri
   if (o.spacing) attrs.push(`letter-spacing="${r2(o.spacing)}"`);
   if (o.stroke) attrs.push(`stroke="${o.stroke}" stroke-width="${r2(o.strokeWidth ?? 1)}" paint-order="stroke" stroke-linejoin="round"`);
   if (o.opacity !== undefined) attrs.push(`opacity="${o.opacity}"`);
+  if (o.width) attrs.push(`textLength="${o.width}" lengthAdjust="spacingAndGlyphs"`);
   return `<text ${attrs.join(" ")}>${esc(value)}</text>`;
 }
 

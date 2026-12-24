@@ -8,20 +8,21 @@
 - A circle housing no longer hides the header of `cartoon` or the banner of `desk`, and rings on `roll` keep their metal colour.
 - A holiday with no room in a weekend side column is left out instead of being drawn very large across the page.
 - A long month name no longer runs off the bottom of the `sun` and `roll` weekend pages.
-- A long month name stays inside the `squircle` icon.
+- A long month name stays inside the card of the `squircle` icon.
 - `desk` draws the right small month for the years 1 to 99.
 - `plain` places a holiday correctly on a page with no weekday.
 - Weekdays in capitals follow the icon's language, so Turkish keeps its dotted İ and Greek drops its accent marks.
 - Characters that SVG cannot hold are left out of holidays and notes, so a saved picture still opens.
-- `mark` refuses more ways of writing a script.
-- A script bundled with webpack starts on a page that does not name its character set.
-- `addDays` counts a day past the end of December, or month 13, into the next year.
+- `mark` refuses more ways of writing a script, and takes text and element names that only look like one.
+- A bundled script works on a page that does not name its character set: it starts, and a side column shows the old date without its mark.
+- `addDays` and `compareDays` count a day past the end of any month, February included, on into the next month, day 0 back into the month before, and month 13 into the next year. For a day with a missing field or NaN, `addDays` now gives NaN fields where it gave 1 January.
 - The builder opens when the size in its address is out of range.
 - In the demo, a design chosen while the page is turning stays on the stage.
 
 ### Changed
 
 - Icons and month pages are drawn many times faster after the first one.
+- The site has a site map, so search engines can find every page.
 
 ## [0.5.0] - 2026-12-22
 
