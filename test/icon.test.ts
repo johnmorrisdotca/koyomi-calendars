@@ -12,6 +12,7 @@ test("localized icon words name the Gregorian date", () => {
   assert.match(calendarIcon({ ...date, locale: "en-u-ca-hebrew" }), /aria-label="Monday Nov 2 2026"/);
 });
 import type { CalendarTheme } from "../src/index.ts";
+import { monthCalendar } from "../src/month.ts";
 
 const FORBIDDEN = /google|apple|microsoft|android|ios|material|fluent|samsung|icons8|flaticon|shutterstock/i;
 const MONTH_DAYS = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
@@ -352,4 +353,11 @@ test("the weekday is put in capitals by the rules of the icon's own language", (
   const monday = { month: 7, day: 13, year: 2026, locale: "tr" } as const;
   assert.match(calendarIcon({ theme: "plain", ...monday }), />PAZARTESİ</);
   for (const theme of WEEKEND_THEMES) assert.match(calendarIcon({ theme, ...monday }), />PAZARTESİ</, theme);
+});
+
+test("characters that XML cannot hold are left out of holidays and notes", () => {
+  const given = "a\u0000b\u0001\ud800c\ufffe🎌";
+  for (const svg of [calendarIcon({ theme: "plain", month: 1, day: 1, holidays: { "01-01": given } }), monthCalendar({ year: 2026, month: 1, notes: { "01-01": given } })]) {
+    assert.match(svg, />abc🎌</);
+  }
 });

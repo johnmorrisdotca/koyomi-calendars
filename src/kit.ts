@@ -190,8 +190,9 @@ export function topRound(x: number, y: number, w: number, h: number, r: number, 
 // ---------- the tear-off pages (sun, roll, plain) ----------
 
 
+/** Text made safe for SVG: the marks of markup are written as entities, and the characters XML cannot hold are left out. */
 export function esc(value: string): string {
-  return value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+  return value.replace(/[^\t\n\r\u0020-\ud7ff\ue000-\ufffd\u{10000}-\u{10ffff}]/gu, "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 }
 
 export function r1(n: number): number {
