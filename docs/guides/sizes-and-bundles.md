@@ -11,11 +11,11 @@ Each part of the package is its own import, so a page pays only for what it uses
 
 | Import | Minified | Gzipped |
 |---|---|---|
-| one design alone, `themes/pins` | 9.4 kB | 4.3 kB |
+| one design alone, `themes/pins` | 9.5 kB | 4.3 kB |
 | one design alone, `themes/squircle` | 10.1 kB | 4.5 kB |
 | one tear-off design alone, `themes/sun` | 25.3 kB | 11.3 kB |
-| all 18 designs, the main import | 49.4 kB | 19.8 kB |
-| the month pages, `/month` | 11.2 kB | 4.9 kB |
+| all 18 designs, the main import | 49.5 kB | 19.8 kB |
+| the month pages, `/month` | 11.2 kB | 4.8 kB |
 | the page turning, `/animate` | 3.2 kB | 1.5 kB |
 
 The sizes are of the entry bundled with esbuild and minified, with nothing else added; the tear-off designs carry the Japanese calendar they can draw. The demo's table shows the figures of the current build.
