@@ -26,3 +26,7 @@ kazoku-embed-panel { --kazoku-ink: var(--ink); --kazoku-surface: var(--surface);
 .more .fam-row { margin-bottom: 4px; }
 .more .fam-seg { margin-right: 10px; }
 td code, th code { font-size: .8rem; }
+/* The links sit beside the title on a wide window and take a row of their own on a narrow one, in both languages. */
+header .intro { flex: 1 1 0; }
+@media (max-width: 999px) { header .intro { flex-basis: 100%; } }
+@media (max-width: 480px) { header nav a { padding: 0 2px; } }
