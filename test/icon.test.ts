@@ -329,3 +329,9 @@ test("long weekday and month names of a weekend page shrink to stay on the paper
   assert.equal(spines.length, 4);
   for (const [, top, size, word] of spines) assert.ok(Number(top) + [...word!].length * 0.7 * Number(size) <= 342, `${word} starts at ${top} at size ${size}`);
 });
+
+test("a month name too long for the squircle is made smaller, any other keeps its size", () => {
+  const size = (month: number, locale: string) => Number(/data-part="month"><text [^>]*font-size="([\d.]+)"/.exec(calendarIcon({ theme: "squircle", month, day: 1, locale }))![1]);
+  assert.equal(size(9, "en"), 22);
+  assert.ok(size(12, "mn") < 17, "Mongolian December has 19 letters");
+});

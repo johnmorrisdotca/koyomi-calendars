@@ -1,5 +1,5 @@
 import type { CalendarIconOptions, Def, Rect } from "../types.ts";
-import { tx, dayText, CAP, stack, part, rect, topRound } from "../kit.ts";
+import { fit, tx, dayText, CAP, stack, part, rect, topRound } from "../kit.ts";
 import { renderIcon } from "../render.ts";
 
 const SQUIRCLE: Rect = [44, 118, 168, 94];
@@ -38,7 +38,7 @@ export const theme: Def = {
       rect(44, 56, 168, 156, 26, k.paper) +
       topRound(44, 56, 168, 58, 26, k.band) +
       (rings ? "" : tab(92) + tab(164)) +
-      part("month", tx(x + w / 2, 106, p.monthUp, 22, "#ffffff", 800, { spacing: 1.5 })) +
+      part("month", tx(x + w / 2, 106, p.monthUp, fit(p.monthUp, 22, 230, 0.74), "#ffffff", 800, { spacing: 1.5 })) +
       part("day", dayText(x + w / 2, db!, p.day, size, k.ink, 800)) +
       part("year", tx(x + w / 2, yb!, p.year, 18, k.muted, 700))
     );
