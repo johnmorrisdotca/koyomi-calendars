@@ -24,8 +24,10 @@ export const theme: Def = {
     const k = dark
       ? { paper: "#2d343b", paperEdge: "#46515b", head1: "#a8321f", head2: "#d44a30", grid: "#7fa3d6", gridLine: "#4a6a95", wk: "#e86a56", num: "#ffffff", stack: "#242a30", stack2: "#1b2025", shadow: "#000000" }
       : { paper: "#fbfcfd", paperEdge: "#c9d0d6", head1: "#b83a24", head2: "#e55a3c", grid: "#3d6bab", gridLine: "#7db7ec", wk: "#d6402d", num: "#ffffff", stack: "#cfd7de", stack2: "#8a99a6", shadow: "#33414d" };
-    const first = new Date(Date.UTC(yearNo ?? 2000, month - 1, 1)).getUTCDay();
-    const count = new Date(Date.UTC(yearNo ?? 2000, month, 0)).getUTCDate();
+    // The calendar repeats every 400 years, and Date.UTC reads a year 0 to 99 as 1900 to 1999.
+    const year = (yearNo ?? 2000) + 400;
+    const first = new Date(Date.UTC(year, month - 1, 1)).getUTCDay();
+    const count = new Date(Date.UTC(year, month, 0)).getUTCDate();
     let cells = "";
     for (let n = 1; n <= count; n += 1) {
       const slot = first + n - 1;

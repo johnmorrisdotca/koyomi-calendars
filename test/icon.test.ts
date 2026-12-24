@@ -335,3 +335,8 @@ test("a month name too long for the squircle is made smaller, any other keeps it
   assert.equal(size(9, "en"), 22);
   assert.ok(size(12, "mn") < 17, "Mongolian December has 19 letters");
 });
+
+test("the desk's month grid is right in the years 1 to 99", () => {
+  const cells = (year: number) => [...calendarIcon({ theme: "desk", month: 2, day: 1, year }).matchAll(/<text x="([\d.]+)" y="([\d.]+)" text-anchor="middle" font-size="7.2"[^>]*>(\d+)</g)].map((m) => m.slice(1).join(" "));
+  for (const year of [1, 4, 99]) assert.deepEqual(cells(year), cells(year + 400), String(year));
+});
