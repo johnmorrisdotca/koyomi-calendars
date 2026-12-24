@@ -102,7 +102,7 @@ export function dateParts(month: number, day: number, year: number | undefined, 
   const label = new Intl.Locale(locale).language === "ja"
     ? `${year === undefined ? "" : `${year}年`}${month}月${day}日${weekday ? `（${weekday}）` : ""}`
     : [weekday, monthShort, String(day), yearText].filter(Boolean).join(" ");
-  return { month: monthLong, monthUp: up(monthLong), monthShort, monthShortUp: up(monthShort), weekday, day: String(day), year: yearText, label };
+  return { month: monthLong, monthUp: up(monthLong), monthShort, monthShortUp: up(monthShort), weekday, weekdayUp: up(weekday), day: String(day), year: yearText, label };
 }
 
 // ---------- helpers ----------

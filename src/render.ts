@@ -51,7 +51,7 @@ export function renderIcon(given: CalendarIconOptions, pick: (theme: string | un
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} ${y} ${w} ${h}" width="${r1(size)}" height="${height}" role="img" aria-label="${esc(label)}"><title>${esc(label)}</title>${body}</svg>`;
 }
 
-const NO_DAY = { year: undefined, month: 1, day: 1, weekdayNo: undefined, weekday: "", monthShortUp: "", holiday: "", oldDate: "", rokuyo: "", ink: "black", label: "" } as const;
+const NO_DAY = { year: undefined, month: 1, day: 1, weekdayNo: undefined, weekday: "", weekdayUp: "", monthShortUp: "", holiday: "", oldDate: "", rokuyo: "", ink: "black", label: "" } as const;
 
 /** The options with a named preset laid under them: what the caller set wins. */
 function withPreset(o: CalendarIconOptions): CalendarIconOptions {

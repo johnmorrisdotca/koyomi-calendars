@@ -36,7 +36,7 @@ export function weekdayCell(box: Rect, d: DayInfo, ja: boolean, k: TearColours, 
   const fill = inkOf(k, d.ink);
   const cx = box[0] + box[2] / 2;
   if (ja) return stacked(cx, top, [...d.weekday], Math.min(size, box[2] * 0.84), fill, 900);
-  const word = d.weekday.toLocaleUpperCase();
+  const word = d.weekdayUp;
   return spine(cx, top, word, fit(word, Math.min(size, box[2] * 0.62), Math.max(20, box[3] - (top - box[1]) - 4), 0.72), fill, 900);
 }
 
@@ -208,5 +208,5 @@ function dayInfoOf(year: number | undefined, month: number, day: number, locale:
   const oldDate = old && jp.oldDate ? (ja ? `旧${old.leap ? "閏" : ""}${old.month}.${old.day}` : `OLD ${old.leap ? "L" : ""}${old.month}.${old.day}`) : "";
   const six = old && jp.rokuyo ? ROKUYO[(old.month + old.day) % 6]! : null;
   const rokuyo = six ? (ja ? six.ja : six.reading.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase()) : "";
-  return { year, month, day, weekdayNo, weekday: p.weekday, monthShortUp: p.monthShortUp, holiday, oldDate, rokuyo, ink, label: p.label };
+  return { year, month, day, weekdayNo, weekday: p.weekday, weekdayUp: p.weekdayUp, monthShortUp: p.monthShortUp, holiday, oldDate, rokuyo, ink, label: p.label };
 }

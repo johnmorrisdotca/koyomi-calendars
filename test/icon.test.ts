@@ -347,3 +347,9 @@ test("a holiday on a page with no weekday has a place to stand", () => {
     assert.ok(svg.includes(">Holiday<") && !svg.includes("NaN"), `${date.month}/${date.day}`);
   }
 });
+
+test("the weekday is put in capitals by the rules of the icon's own language", () => {
+  const monday = { month: 7, day: 13, year: 2026, locale: "tr" } as const;
+  assert.match(calendarIcon({ theme: "plain", ...monday }), />PAZARTESİ</);
+  for (const theme of WEEKEND_THEMES) assert.match(calendarIcon({ theme, ...monday }), />PAZARTESİ</, theme);
+});

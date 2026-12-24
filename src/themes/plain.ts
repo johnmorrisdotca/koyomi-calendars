@@ -41,7 +41,7 @@ export const theme: Def = {
     const [px, py, pw, ph] = l.page;
     const cx = px + pw / 2;
     const ink = bigInk(n.h, n.sw);
-    const word = x.ja ? p.weekday : p.weekday.toLocaleUpperCase();
+    const word = x.ja ? p.weekday : p.weekdayUp;
     const wordSize = fit(word, n.word, pw, x.ja ? 1.3 : 0.74);
     const [db, wb] = stack(py, py + ph, [[ink, 0], ...(word ? [[wordSize * CAP, n.gap] as const] : [])]);
     const colour = inkOf(k, x.day.ink === "blue" ? "black" : x.day.ink);

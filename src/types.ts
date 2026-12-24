@@ -63,6 +63,7 @@ export interface Parts {
   monthShort: string;
   monthShortUp: string;
   weekday: string;
+  weekdayUp: string;
   day: string;
   year: string;
   label: string;
@@ -123,6 +124,7 @@ export interface DayInfo {
   /** 0 Sunday to 6 Saturday; undefined without a year or for a day the month does not have. */
   weekdayNo: number | undefined;
   weekday: string;
+  weekdayUp: string;
   monthShortUp: string;
   holiday: string;
   /** The old calendar date and the rokuyō, as the side column writes them; empty where not asked for or not sure. */
