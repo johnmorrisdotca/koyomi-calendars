@@ -1,4 +1,9 @@
 {
+  "credits": {
+    "en": "MIT code. Every drawing is our own: no logo, no image, no font file.",
+    "ja": "コードはMITライセンスです。デザインはすべてオリジナルで、ロゴ・画像・フォントファイルは使っていません。",
+    "href": "https://github.com/johnmorrisdotca/koyomi-calendars/blob/main/NOTICE.md"
+  },
   "job": "calendar-page icons as SVG",
   "pitch": {
     "en": "Calendar pages as SVG: a day as an icon in 18 original designs, a whole month as a poster or a desk pad, and the page turning from one day to the next.",

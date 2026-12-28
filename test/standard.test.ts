@@ -9,7 +9,7 @@ import { renderBuilder, renderDemo, renderEmbed } from "../scripts/page.ts";
 
 const standard = (await import(new URL("../scripts/check-standard.mjs", import.meta.url).href)) as { STANDARD_VERSION: string; standardProblems(root: string): string[] };
 
-const RECORDED = { version: "2026-12-09", sha256: "77ac81c32432494aec041f817c4c67c7231d807c1106f4f64b5b240e2ba4ee1e" };
+const RECORDED = { version: "2026-12-28", sha256: "92606382af40e00e2bc7066de3eea9b834cdf6882caa6e28d7f483fb122b8da4" };
 
 test("the check is kazoku-ui's, byte for byte", () => {
   assert.equal(standard.STANDARD_VERSION, RECORDED.version);
@@ -22,11 +22,17 @@ test("this package has every item of the family's must-have list", () => {
 
 test("every rendered demo page has its frame and the embed has the compact credits", () => {
   for (const [lang, root] of [["en", ""], ["ja", "../"]] as const) {
-    for (const page of [renderDemo(lang, ""), renderBuilder(lang)]) {
-      assert.deepEqual(pageProblems(page), []);
-      assert.match(page, /<kazoku-page-header [^>]*home="index\.html"/);
-      assert.ok(page.includes(`src="${root}kazoku-parts.js"`));
-    }
+    const demo = renderDemo(lang, "");
+    assert.match(demo, /<title>[^<]+<\/title>/);
+    assert.match(demo, /<header>[\s\S]*<h1>[^<]*Koyomi Calendars/);
+    assert.match(demo, /<a href="builder.html"/);
+    assert.match(demo, /data-family-tabs/);
+    assert.match(demo, /<footer class="fam-foot">[\s\S]*NOTICE.md/);
+    assert.ok(demo.includes(`src="${root}kazoku-parts.js"`));
+    const builder = renderBuilder(lang);
+    assert.deepEqual(pageProblems(builder), []);
+    assert.match(builder, /<kazoku-page-header [^>]*home="index\.html"/);
+    assert.ok(builder.includes(`src="${root}kazoku-parts.js"`));
   }
   const embed = renderEmbed();
   assert.deepEqual(pageProblems(embed, { embed: true }), []);
