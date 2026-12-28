@@ -135,6 +135,31 @@ dateField.addEventListener("change", () => {
   if (d) turnTo(d);
 });
 
+const views = document.querySelectorAll<HTMLButtonElement>(".calendar-views button");
+function showView(id: string): void {
+  for (const button of views) {
+    const target = button.getAttribute("aria-controls")!;
+    button.setAttribute("aria-pressed", String(target === id));
+    $(target).hidden = target !== id;
+  }
+}
+for (const button of views) {
+  button.addEventListener("click", () => {
+    const target = button.getAttribute("aria-controls")!;
+    showView(target);
+    address.set("view", target);
+  });
+}
+function followView(): void {
+  const target = document.getElementById(location.hash.slice(1))?.closest("#day-view, #month-view, #size-view");
+  const view = address.get("view");
+  const initial = address.has("week") || address.has("notes") ? "month-view" : "day-view";
+  showView(target?.id ?? (view === "size-view" || view === "month-view" || view === "day-view" ? view : initial));
+}
+window.addEventListener("hashchange", followView);
+followView();
+if (!location.hash && (address.get("embed") || address.get("size"))) $("tab-use").click();
+
 // ----- the gallery: designs in light and dark -----
 const gallerySearch = $<HTMLInputElement>("gallery-search");
 gallerySearch.addEventListener("input", drawGallery);
@@ -146,7 +171,7 @@ function drawGallery(): void {
   host.replaceChildren(...themes.map((t) => {
     const button = document.createElement("button");
     button.type = "button";
-    button.className = "tile";
+    button.className = "fam-chip tile";
     button.dataset.theme = t;
     button.setAttribute("aria-pressed", String(t === active));
     const half = (s: "light" | "dark") => `<span class="half ${s}">${calendarIcon(options(shown, t, { scheme: s, size: 80 }))}</span>`;

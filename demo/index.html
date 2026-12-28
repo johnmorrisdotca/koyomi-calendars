@@ -1,7 +1,14 @@
 <!doctype html>
 <html lang="{{lang}}"><head><!--family:head--><link rel="stylesheet" href="{{root}}family.css"><link rel="stylesheet" href="{{root}}koyomi.css"></head>
 <body><main><!--family:header-->
-<!--frame:header-->
+<!--family:tabs-->
+<!--tab:browse-->
+<div class="fam-row calendar-views" role="group" aria-label="{{heading}}">
+  <button class="fam-chip" type="button" aria-controls="day-view" aria-pressed="true" data-say="calendarView">{{calendarView}}</button>
+  <button class="fam-chip" type="button" aria-controls="month-view" aria-pressed="false" data-say="monthView">{{monthView}}</button>
+  <button class="fam-chip" type="button" aria-controls="size-view" aria-pressed="false" data-say="sizeView">{{sizeView}}</button>
+</div>
+<div id="day-view">
 <section class="stage-panel" aria-labelledby="heading">
   <h2 id="heading" data-say="heading">{{heading}}</h2>
   <p data-say="intro">{{intro}}</p>
@@ -26,20 +33,26 @@
   <div id="gallery-status" role="status"></div>
   <div id="gallery" class="gallery" data-testid="gallery"></div>
 </section>
-<section class="more" aria-labelledby="code-heading">
-  <h2 id="code-heading" data-say="codeHeading">{{codeHeading}}</h2>
-  <kazoku-embed-panel id="embed-panel" sizes="64 96 160 256" size="96" data-testid="panel"></kazoku-embed-panel>
-</section>
+</div>
+<div id="month-view" hidden>
 <section class="more" aria-labelledby="month-heading">
   <h2 id="month-heading" data-say="monthHeading">{{monthHeading}}</h2>
   <p data-say="monthIntro">{{monthIntro}}</p>
   <div class="fam-row"><span class="fam-label" data-say="weekStart">{{weekStart}}</span><span class="fam-seg" id="seg-week" role="group" aria-label="{{weekStart}}"></span><span class="fam-label" data-say="notes">{{notes}}</span><span class="fam-seg" id="seg-notes" role="group" aria-label="{{notes}}"></span></div>
   <div id="months" class="months" data-testid="months"></div>
 </section>
+</div>
+<div id="size-view" hidden>
 <section class="more" aria-labelledby="size-heading">
   <h2 id="size-heading" data-say="sizeHeading">{{sizeHeading}}</h2>
   <p data-say="sizeIntro">{{sizeIntro}}</p>
   <div class="fam-table-box"><table><thead><tr><th>{{sizeImport}}</th><th data-number="true">{{sizeMin}}</th><th data-number="true">{{sizeGzip}}</th></tr></thead><tbody>{{sizeRows}}</tbody></table></div>
 </section>
-<!--frame:credits-->
+</div>
+<!--tab:use-->
+<section class="more" aria-labelledby="code-heading">
+  <h2 id="code-heading" data-say="codeHeading">{{codeHeading}}</h2>
+  <kazoku-embed-panel id="embed-panel" sizes="64 96 160 256" size="96" data-testid="panel"></kazoku-embed-panel>
+</section>
+<!--/family:tabs-->
 <!--family:footer--></main><!--family:scripts--></body></html>

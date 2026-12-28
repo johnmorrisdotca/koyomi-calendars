@@ -3,6 +3,12 @@
 .stage-panel > p { margin: 0 0 14px; color: var(--muted); font-size: .9rem; }
 .stage-grid { display: grid; gap: 18px; grid-template-columns: 1fr; align-items: start; }
 @media (min-width: 760px) { .stage-grid { grid-template-columns: minmax(260px, 340px) 1fr; } }
+@media (max-width: 480px) {
+  .stage-grid .stage-box { padding: 8px; }
+  .stage-grid { grid-template-columns: minmax(0, 1fr); }
+  .stage svg { max-width: 100%; height: auto; }
+  .stage { max-width: 100%; }
+}
 .stage-box { border: 1px solid var(--rule); border-radius: var(--radius); background: var(--surface); display: grid; place-items: center; min-height: 320px; padding: 20px; }
 .stage { display: inline-block; line-height: 0; }
 .stage svg { display: block; }
@@ -13,30 +19,15 @@
 .months figure { margin: 0; display: grid; gap: 6px; }
 .months figcaption { font-size: .85rem; color: var(--muted); font-weight: 600; }
 .months svg { width: 100%; height: auto; border-radius: 8px; box-shadow: 0 2px 10px rgba(0, 0, 0, .15); }
-.tile { border: 1px solid var(--rule); border-radius: 12px; background: var(--surface); padding: 6px; display: grid; gap: 6px; text-align: center; min-height: 48px; }
-.tile:hover { border-color: var(--ink); }
-.tile[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+.tile { display: grid; gap: 6px; padding: 6px; text-align: center; place-content: start stretch; }
+.calendar-views { margin-bottom: 16px; }
 .tile .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
 .tile .half { display: grid; place-items: center; border-radius: 8px; padding: 6px 2px; min-height: 108px; line-height: 0; }
 .tile .half.light { background: #f4efe4; }
 .tile .half.dark { background: #1b1d1b; }
 .tile .half svg { max-width: 100%; height: auto; max-height: 92px; }
-.tile .name { font-size: .85rem; font-weight: 600; }
+.tile .name { color: var(--ink); font-size: .85rem; font-weight: 600; }
 kazoku-embed-panel { --kazoku-ink: var(--ink); --kazoku-surface: var(--surface); --kazoku-line: var(--rule); --kazoku-accent: var(--accent); }
 .more .fam-row { margin-bottom: 4px; }
 .more .fam-seg { margin-right: 10px; }
 td code, th code { font-size: .8rem; }
-/* The links sit beside the title on a wide window and take a row of their own on a narrow one, in both languages. */
-header .intro { flex: 1 1 0; min-height: 6.75rem; }
-header .name a { white-space: nowrap; }
-@media (max-width: 999px) { header .intro { flex-basis: 100%; } }
-@media (max-width: 599px) { header .intro { min-height: 8.25rem; } }
-@media (max-width: 480px) { header nav a { padding: 0 2px; } }
-/* On a small phone the links take one row, and the language and the menu the next. */
-@media (max-width: 429px) {
-  header .intro { min-height: 9.5rem; }
-  header nav { display: grid; grid-template-columns: auto auto 1fr; justify-items: start; }
-  kazoku-page-header { display: block; margin-bottom: 12px; }
-  header nav kazoku-language-picker { grid-area: 2 / 1 / 3 / 3; }
-  header nav kazoku-menu { grid-area: 2 / 3 / 3 / 4; }
-}

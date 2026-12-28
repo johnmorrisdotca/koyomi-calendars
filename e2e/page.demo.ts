@@ -100,6 +100,7 @@ test("the gallery searches tags in either page language", async ({ page }) => {
 test("the code to copy matches the choices, and Copy answers", async ({ page, context }, testInfo) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]).catch(() => undefined);
   await page.goto("/?date=2026-07-17&theme=squircle&housing=circle&turn=-8");
+  await page.locator("#tab-use").click();
   const code = page.locator('#embed-panel [part="code"]');
   await expect(code).toContainText('from "@johnmorrisdotca/koyomi-calendars/themes/squircle"');
   await expect(code).toContainText('housing: "circle"');
@@ -114,9 +115,11 @@ test("the copied turn uses the size, language and scheme of the Japanese demo", 
   await page.goto("/ja/?date=9999-12-31&embed=turn&size=160");
   await expect(page.getByTestId("next")).toBeDisabled();
   await expect(page.getByTestId("prev")).toBeEnabled();
+  await page.locator("#tab-use").click();
   const code = page.locator('#embed-panel [part="code"]');
   await expect(code).toContainText('scheme: "dark", size: 160, locale: "ja"');
   await expect(code).toContainText('to: previousDay(from), // 9999-12-30');
+  await page.locator("#tab-browse").click();
   await page.getByTestId("prev").click();
   await expect(page.getByTestId("next")).toBeEnabled();
   await page.goto("/?date=0001-01-01");
@@ -126,6 +129,7 @@ test("the copied turn uses the size, language and scheme of the Japanese demo", 
 
 test("nothing the code section had is gone: Draw it and Turn it, six more ways, four sizes, a picture, Copy, the embed page, the docs and the credit", async ({ page }) => {
   await page.goto("/?date=2026-07-17&theme=squircle&housing=circle&turn=-8");
+  await page.locator("#tab-use").click();
   const panel = page.locator("#embed-panel");
   await expect(panel.locator('[role="tab"][aria-selected="true"]')).toHaveText("Draw it");
   await expect(panel.locator('[role="tab"]')).toHaveText(["Draw it", "Turn it", "HTML", "React", "Vue", "Angular", "Svelte", "iframe"]);
@@ -150,6 +154,7 @@ test("nothing the code section had is gone: Draw it and Turn it, six more ways, 
 
 test("the month pages: four designs, the week start and the notes follow the choices", async ({ page }) => {
   await page.goto("/?date=2026-11-02");
+  await page.locator('[aria-controls="month-view"]').click();
   await expect(page.locator("#months figure")).toHaveCount(4);
   await expect(page.locator("#months figure").first().locator("svg")).toHaveAttribute("aria-label", "November 2026");
   await expect(page.locator("#months").getByText("Dentist 14:00").first()).toBeAttached();
@@ -163,17 +168,27 @@ test("the month pages: four designs, the week start and the notes follow the cho
 
 test("the Japanese page draws the months in Japanese, the year before the month", async ({ page }) => {
   await page.goto("/ja/?date=2026-11-02");
+  await page.locator('[aria-controls="month-view"]').click();
   await expect(page.locator("#months figure").first().locator("svg")).toHaveAttribute("aria-label", "2026年11月");
   await expect(page.locator("#months").getByText("歯医者 14:00").first()).toBeAttached();
 });
 
 test("the docs link leads to the documentation site, in the page's language", async ({ page }) => {
   await page.goto("/");
-  await page.locator('a[href="docs/index.html"]').first().click();
+  const docs = async (href: string) => {
+    const link = page.locator(`header nav > a[href="${href}"]`);
+    if (await link.isVisible()) await link.click();
+    else {
+      const menu = page.locator("header kazoku-menu.fam-menu");
+      await menu.locator("button.opener").click();
+      await menu.locator(`a[href="${href}"]`).click();
+    }
+  };
+  await docs("docs/index.html");
   await expect(page).toHaveURL(/\/docs\/index\.html$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await page.goto("/ja/");
-  await page.locator('a[href="../docs/ja/index.html"]').first().click();
+  await docs("../docs/ja/index.html");
   await expect(page).toHaveURL(/\/docs\/ja\/index\.html$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "ja");
 });

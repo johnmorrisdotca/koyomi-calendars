@@ -1,6 +1,6 @@
 {
   "name": "@johnmorrisdotca/koyomi-calendars",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "description": "Koyomi 暦: calendar-page icons as SVG, 18 original designs in light and dark, in any language through Intl. No image, no font, no dependency; import one design alone for a few kilobytes.",
   "keywords": [
     "calendar",
@@ -221,7 +221,7 @@
     "@angular/platform-browser": "^22.2.4",
     "@axe-core/playwright": "^4.14.1",
     "@biomejs/biome": "2.6.10",
-    "@johnmorrisdotca/kazoku-ui": "^1.18.1",
+    "@johnmorrisdotca/kazoku-ui": "^2.1.3",
     "@playwright/test": "1.64.0",
     "@sveltejs/vite-plugin-svelte": "^7.3.1",
     "@types/node": "^24.0.0",

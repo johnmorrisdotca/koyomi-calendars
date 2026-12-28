@@ -1,11 +1,12 @@
 // The pages: the demo and each doc, once in English and once in Japanese. A page is one language; the header's language picker goes to the same page in the other.
 import { readFileSync } from "node:fs";
-import { FAMILY_SCRIPT, FAMILY_WORDS, familyFooter, familyHead, familyHeader, type HeaderLink } from "@johnmorrisdotca/kazoku-ui/family-template";
+import { FAMILY_SCRIPT, FAMILY_WORDS, familyFooter, familyHead, familyHeader, type HeaderLink, withFamilyTabs } from "@johnmorrisdotca/kazoku-ui/family-template";
 import { pageCreditsHtml, pageHeadHtml, pageHeaderHtml, pageTitle } from "@johnmorrisdotca/kazoku-ui/page-frame";
+import site from "../docs/site.json" with { type: "json" };
 import { EMBED_TEXTS, PACKAGE_NAME, WORDS, type Lang } from "./words.ts";
 
 export const id = "koyomi-calendars";
-const NOTICE = "https://github.com/johnmorrisdotca/koyomi-calendars/blob/main/NOTICE.md";
+const { credits } = site;
 
 /** Puts each element's words in it, from the data-say it carries: the page is complete before any script runs. */
 function filled(html: string, lang: Lang): string {
@@ -54,10 +55,16 @@ function shell(lang: Lang, root: string, here: string, links: HeaderLink[], body
     ja: { name: PACKAGE_NAME, what: WORDS.ja[what], description: WORDS.ja[description] },
   };
   const head = familyHead({ id, title: pageTitle(texts[lang], lang), description: texts[lang].description });
-  const framed = body
-    .replace("<!--frame:header-->", pageHeaderHtml(texts, { language: lang }))
-    .replace("<!--frame:credits-->", pageCreditsHtml({ en: WORDS.en.foot, ja: WORDS.ja.foot }, { language: lang, href: NOTICE }));
-  const page = `<!doctype html>\n<html lang="${lang}"><head>${head}${languageScript(lang, root, here)}<link rel="stylesheet" href="${root}family.css"><link rel="stylesheet" href="${root}koyomi.css"></head>\n<body><main>${familyHeader({ id, links })}\n${framed}\n${familyFooter({ id })}</main>${scripts(lang, root, here, entry)}</body></html>\n`;
+  const framed = builder
+    ? body
+        .replace("<!--frame:header-->", pageHeaderHtml(texts, { language: lang }))
+        .replace("<!--frame:credits-->", pageCreditsHtml(undefined, { language: lang, href: credits.href }))
+    : withFamilyTabs(body, {
+        id,
+        docs: lang === "ja" ? "../docs/ja/index.html" : "docs/index.html",
+        api: `${root}api.html`,
+      });
+  const page = `<!doctype html>\n<html lang="${lang}"><head>${head}${languageScript(lang, root, here)}<link rel="stylesheet" href="${root}family.css"><link rel="stylesheet" href="${root}koyomi.css"></head>\n<body><main>${familyHeader({ id, links })}\n${framed}\n${familyFooter({ id, credits: credits.en, creditsJa: credits.ja, creditsHref: credits.href })}</main>${scripts(lang, root, here, entry)}</body></html>\n`;
   return filled(page, lang);
 }
 
@@ -87,5 +94,5 @@ export function renderBuilder(lang: Lang): string {
 export function renderEmbed(): string {
   return readFileSync(new URL("../demo/embed.html", import.meta.url), "utf8")
     .replace("<!--frame:head-->", pageHeadHtml(EMBED_TEXTS))
-    .replace("<!--frame:credits-->", pageCreditsHtml(undefined, { embed: true, href: NOTICE }));
+    .replace("<!--frame:credits-->", pageCreditsHtml(undefined, { embed: true, href: credits.href }));
 }
